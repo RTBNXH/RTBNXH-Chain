@@ -1,0 +1,137 @@
+{
+  "phase": "A",
+  "label": "LOCAL SIMULATION",
+  "rpc": "http://127.0.0.1:8549",
+  "chainId": 31337,
+  "blockTimeSec": 1,
+  "startedAt": "2026-12-01T22:53:49.310Z",
+  "gasPriceWei": "1000000007",
+  "blockGasLimit": 30000000,
+  "rpcLatency": {
+    "eth_blockNumber": {
+      "n": 200,
+      "p50": 1,
+      "p95": 2.4,
+      "p99": 35.81,
+      "max": 51.42,
+      "mean": 1.84
+    },
+    "eth_getBalance": {
+      "n": 200,
+      "p50": 0.96,
+      "p95": 4.5,
+      "p99": 41.44,
+      "max": 49.43,
+      "mean": 2.03
+    },
+    "eth_call_totalSupply": {
+      "n": 200,
+      "p50": 0.8,
+      "p95": 6.58,
+      "p99": 36.59,
+      "max": 56.17,
+      "mean": 2.27
+    },
+    "eth_getTransactionReceipt": {
+      "n": 200,
+      "p50": 0.63,
+      "p95": 1.24,
+      "p99": 4.67,
+      "max": 15.17,
+      "mean": 0.75
+    }
+  },
+  "rpcLatency8547ReadOnly": {
+    "eth_blockNumber": {
+      "n": 50,
+      "p50": 0.62,
+      "p95": 10.87,
+      "p99": 54.73,
+      "max": 54.73,
+      "mean": 2.62
+    }
+  },
+  "inclusion1s": {
+    "wallMs": {
+      "n": 50,
+      "p50": 986.28,
+      "p95": 1011.44,
+      "p99": 1025.18,
+      "max": 1025.18,
+      "mean": 983.41
+    },
+    "blockDelta": {
+      "n": 50,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1,
+      "max": 1,
+      "mean": 1
+    }
+  },
+  "inscriptionCost": [
+    {
+      "payloadBytes": 1024,
+      "gasUsed": 61960,
+      "txHash": "0x1af2b658180cde6adf3877bb23e89f507e413f2c1ee733952d86c6f27d366454",
+      "block": 222
+    },
+    {
+      "payloadBytes": 16384,
+      "gasUsed": 676360,
+      "txHash": "0xc47be8894e36cf3fcd4dcdc3eaa6170dbc1644ba41273f5e42b1ec808e5c3b6e",
+      "block": 223
+    },
+    {
+      "payloadBytes": 32768,
+      "gasUsed": 1331720,
+      "txHash": "0xd305dfb0572fa5273897cc73dd95341dc85e6fccafd39d6417813877127786dc",
+      "block": 224
+    },
+    {
+      "payloadBytes": 65536,
+      "gasUsed": 2642440,
+      "txHash": "0x87dfe07916ac02720e458c77c45295ee0f32f30998a64fb18f6d0bac1fa96f48",
+      "block": 225
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "after genesis+latency+inclusion+inscriptions",
+      "headBlock": 231,
+      "totalTxsOnChain": 61,
+      "stateFileBytes": 1272515
+    },
+    {
+      "label": "after burst+sustained",
+      "headBlock": 301,
+      "totalTxsOnChain": 7660,
+      "stateFileBytes": 16417850
+    }
+  ],
+  "signRate": {
+    "signs": 300,
+    "seconds": 1.32,
+    "signsPerSec": 227.3,
+    "msPerSign": 4.4
+  },
+  "burst500": {
+    "submitted": 500,
+    "sendErrors": 0,
+    "submitWallMs": 1224,
+    "submitRatePerSec": 408.6,
+    "minedCounted": 500,
+    "blocksUsed": 2,
+    "maxTxsInOneBlock": 374
+  },
+  "sustained60s": {
+    "windowSec": 60.3,
+    "submitted": 7099,
+    "sendErrors": 0,
+    "minedCounted": 7099,
+    "blocksInWindow": 59,
+    "achievedMinedTps": 117.7,
+    "submittedTps": 117.7
+  },
+  "finishedAt": "2026-12-01T22:56:03.842Z"
+}
