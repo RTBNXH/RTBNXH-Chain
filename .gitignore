@@ -1,0 +1,46 @@
+# Dependencies and build outputs
+node_modules/
+artifacts/
+cache/
+forge-out/
+forge-cache/
+
+# Indexer runtime data (the DB and scan logs are generated locally;
+# only the directory placeholder is tracked)
+indexer/data/*
+!indexer/data/.gitkeep
+
+# Environment files — never commit real values. Examples live in
+# .env.example (repo root) and infrastructure/.env.example.
+.env
+.env.*
+!.env.example
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Backup files left beside edited originals during build passes
+# (e.g. *.bak-20261201-align) — local working copies, never content
+*.bak-*
+
+# Database files — runtime state generated locally (SQLite stores and
+# their journals). The indexer's DB lives under indexer/data/ (ignored
+# above); this pattern covers any other location.
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Local node / service runtime state — generated locally, never content
+chain/local-activation/state/
+chain/local-activation/build/
+benchmarks/state-*/
+services/ops-center/data/*
+!services/ops-center/data/.gitkeep
+*.pid
+
+# Note: contracts/lib/ (vendored forge-std) is intentionally TRACKED so
+# `forge test` works from a fresh clone without a separate install step.
