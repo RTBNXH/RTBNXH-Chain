@@ -1,0 +1,189 @@
+{
+  "panel": "security",
+  "status": "ok",
+  "generatedAt": "2026-12-01T23:51:41.925Z",
+  "source": [
+    "docs/security-scans-phase4.md",
+    "docs/phase5/contract-fuzz-report.md"
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "High",
+      "finding": "`debug` RPC namespace enabled on both Nitro nodes with ports published on all interfaces — fix before any public deployment",
+      "evidence": "`infrastructure/docker-compose.yml:79,143`",
+      "status": "closed"
+    },
+    {
+      "id": "F-02",
+      "severity": "Medium",
+      "finding": "36/36/33/3 known-vulnerable toolchain dependencies (undici, adm-zip, ws, …) in the three Hardhat trees + developers",
+      "evidence": "§1 table (osv-scanner, OSV live)",
+      "status": "open"
+    },
+    {
+      "id": "F-03",
+      "severity": "Medium",
+      "finding": "Indexer serves inscribed content under its own origin without CSP/nosniff",
+      "evidence": "`indexer/src/server.js:67-76`",
+      "status": "open"
+    },
+    {
+      "id": "F-04",
+      "severity": "Medium",
+      "finding": "Tx-monitor binds all interfaces while logging localhost; unauthenticated relay",
+      "evidence": "`services/tx-monitor/server.js:344,317-340`",
+      "status": "closed"
+    },
+    {
+      "id": "F-05",
+      "severity": "Medium",
+      "finding": "Faucet fails open to a publicly known key; unbounded request-body read",
+      "evidence": "`developers/faucet/faucet.js:37-38`, POST handler",
+      "status": "closed"
+    },
+    {
+      "id": "F-06",
+      "severity": "Low",
+      "finding": "Slither `incorrect-equality` in vesting release guard — assessed benign",
+      "evidence": "`contracts/src/VestingVault.sol:116`",
+      "status": "closed"
+    },
+    {
+      "id": "F-07",
+      "severity": "Low",
+      "finding": "AMM Slither cluster = documented V2 design patterns (router ETH-out, TWAP timestamp, lock-guarded flash callback)",
+      "evidence": "`contracts/market/src/amm/*` (§3.2)",
+      "status": "open"
+    },
+    {
+      "id": "F-08",
+      "severity": "Low",
+      "finding": "Wildcard CORS/vhosts/WS origins on public RPC nodes",
+      "evidence": "`infrastructure/docker-compose.yml:80-85,144-145`",
+      "status": "open"
+    },
+    {
+      "id": "F-09",
+      "severity": "Low",
+      "finding": "Sequencer/validator keys passed as CLI flags (visible via docker inspect / process list)",
+      "evidence": "`infrastructure/docker-compose.yml:67,70`",
+      "status": "open"
+    },
+    {
+      "id": "F-10",
+      "severity": "Low",
+      "finding": "RPC node's sequencer feed published on all interfaces; sequencer's own feed is localhost-bound",
+      "evidence": "`infrastructure/docker-compose.yml:104,156`",
+      "status": "open"
+    },
+    {
+      "id": "F-11",
+      "severity": "Low",
+      "finding": "Faucet IP rate limit trusts `X-Forwarded-For` unconditionally",
+      "evidence": "`developers/faucet/faucet.js` POST handler",
+      "status": "open"
+    },
+    {
+      "id": "F-12",
+      "severity": "Low",
+      "finding": "Images version-pinned, not digest-pinned; default Nitro tag lacks the build-hash suffix",
+      "evidence": "`infrastructure/docker-compose.yml` image lines; `infrastructure/.env.example:31`",
+      "status": "open"
+    },
+    {
+      "id": "F-13",
+      "severity": "Info",
+      "finding": "Public dev keys/mnemonic present, all labeled DEV-ONLY; must never hold value",
+      "evidence": "§2 table",
+      "status": "open"
+    },
+    {
+      "id": "F-14",
+      "severity": "Info",
+      "finding": "Ops-center ack/resolve POSTs unauthenticated (localhost-bound by code)",
+      "evidence": "`services/ops-center/server.js:700-701,747`",
+      "status": "open"
+    },
+    {
+      "id": "F-15",
+      "severity": "Info",
+      "finding": "Indexer API and bridge tracker bind all interfaces (read-only, public by design; tracker lacks rate limiting)",
+      "evidence": "`indexer/src/server.js:83`, `bridge/tracker/server.js:497`",
+      "status": "open"
+    }
+  ],
+  "bySeverity": {
+    "High": {
+      "total": 1,
+      "open": 0,
+      "closed": 1
+    },
+    "Medium": {
+      "total": 4,
+      "open": 2,
+      "closed": 2
+    },
+    "Low": {
+      "total": 7,
+      "open": 6,
+      "closed": 1
+    },
+    "Info": {
+      "total": 3,
+      "open": 3,
+      "closed": 0
+    }
+  },
+  "openCount": 11,
+  "closedCount": 4,
+  "releaseGate": "F-01 (the only pre-launch blocker) is closed. Remaining open: F-02 (toolchain dependency bumps), F-03 (indexer content headers), and the Low/Info items.",
+  "fuzz": {
+    "verdict": "No contract bugs found. Every suite passed at full depth:",
+    "suites": [
+      {
+        "suite": "Token fuzz (`RTBNXHFuzzTest`)",
+        "tests": "7",
+        "depth": "10,000 runs each",
+        "result": "✅ 7/7"
+      },
+      {
+        "suite": "VestingVault fuzz (`VestingVaultFuzzTest`)",
+        "tests": "4",
+        "depth": "10,000 runs each",
+        "result": "✅ 4/4"
+      },
+      {
+        "suite": "Token invariant (`RTBNXHInvariantTest`)",
+        "tests": "5 invariants",
+        "depth": "128 runs × 64 depth, 8,192 calls, 0 reverts",
+        "result": "✅ 5/5"
+      },
+      {
+        "suite": "Market fuzz (`MarketFuzzTest`)",
+        "tests": "6 (5 fuzz + 1 unit)",
+        "depth": "10,000 runs each",
+        "result": "✅ 6/6"
+      },
+      {
+        "suite": "Market invariant (`MarketInvariantTest`)",
+        "tests": "3 invariants",
+        "depth": "256 runs × 500 depth, 128,000 calls, 0 reverts",
+        "result": "✅ 3/3"
+      },
+      {
+        "suite": "AMM fuzz (`AMMFuzzTest`)",
+        "tests": "8",
+        "depth": "10,000 runs each",
+        "result": "✅ 8/8"
+      },
+      {
+        "suite": "Full contracts regression (pre-existing 20 + new)",
+        "tests": "32",
+        "depth": "default + invariant 128×64",
+        "result": "✅ 32/32"
+      }
+    ],
+    "source": "docs/phase5/contract-fuzz-report.md"
+  }
+}

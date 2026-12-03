@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTBNXH — Network Operations Center</title>
+<style>
+  :root {
+    --red: #d92323;
+    --red-dark: #a11212;
+    --black: #0b0b0d;
+    --panel: #16161a;
+    --panel-2: #1e1e24;
+    --line: #2c2c34;
+    --text: #f2f2f4;
+    --muted: #9a9aa5;
+    --ok: #2fbf71;
+    --warn: #e8a13a;
+    --crit: #e23b3b;
+    --unknown: #7a7a88;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--black); color: var(--text); font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  header { background: linear-gradient(180deg, #141416, #0b0b0d); border-bottom: 3px solid var(--red); padding: 18px 22px; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 0.06em; }
+  header h1 .brand { color: var(--red); }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; max-width: 900px; }
+  main { padding: 18px 22px 40px; max-width: 1180px; margin: 0 auto; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; margin: 26px 0 10px; color: var(--text); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .tile .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .tile .v { font-size: 20px; font-weight: 650; margin-top: 2px; word-break: break-all; }
+  .tile .s { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: #0b0b0d; }
+  .chip.OK { background: var(--ok); }
+  .chip.WARN { background: var(--warn); }
+  .chip.CRIT { background: var(--crit); color: #fff; }
+  .chip.UNKNOWN { background: var(--unknown); color: #fff; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+  .detector { display: flex; gap: 12px; align-items: flex-start; }
+  .detector .body { flex: 1; }
+  .detector .name { font-weight: 650; }
+  .detector .msg { color: var(--muted); font-size: 13px; }
+  .detector .meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .incident .head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .incident .id { font-weight: 700; }
+  .incident .title { font-weight: 600; }
+  .incident .time { color: var(--muted); font-size: 12px; }
+  .incident .expl { margin-top: 6px; }
+  .rec { margin-top: 8px; background: var(--panel-2); border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 6px; padding: 10px 12px; font-size: 13px; }
+  .rec .rb { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .banner { margin-top: 8px; background: var(--red-dark); color: #fff; font-weight: 700; padding: 6px 10px; border-radius: 4px; font-size: 12px; letter-spacing: 0.04em; }
+  .actions { margin-top: 10px; display: flex; gap: 8px; }
+  button { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+  button:hover { border-color: var(--red); }
+  button.primary { background: var(--red); border-color: var(--red); color: #fff; font-weight: 650; }
+  .empty { color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 8px; padding: 16px; text-align: center; }
+  .state-open { color: var(--warn); font-weight: 700; }
+  .state-acknowledged { color: var(--warn); font-weight: 700; }
+  .state-resolved { color: var(--ok); font-weight: 700; }
+  pre.report { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; white-space: pre-wrap; word-break: break-word; font-size: 12.5px; max-height: 560px; overflow: auto; }
+  footer { color: var(--muted); font-size: 12px; padding: 0 22px 24px; max-width: 1180px; margin: 0 auto; }
+  .err { color: var(--crit); }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="brand">RTBNXH</span> — Network Operations Center</h1>
+  <p>Read-only diagnostics for the RTBNXH network. This center detects, analyzes, recommends, and notifies.
+     It <strong>never executes infrastructure actions</strong>: privileged recovery steps appear only as documented
+     recommendations that require explicit owner authorization.</p>
+</header>
+<main>
+  <h2>Status</h2>
+  <div class="tiles" id="tiles"><div class="empty">Loading status…</div></div>
+
+  <h2>Detectors</h2>
+  <div id="detectors"><div class="empty">Loading detectors…</div></div>
+
+  <h2>Incidents</h2>
+  <div id="incidents"><div class="empty">Loading incidents…</div></div>
+
+  <h2>Task assignments</h2>
+  <div id="assignments"><div class="empty">Loading assignments…</div></div>
+
+  <h2>Owner dashboard</h2>
+  <div id="panels"><div class="empty">Loading panels…</div></div>
+
+  <h2>Network status report</h2>
+  <div class="actions" style="margin: 0 0 10px;">
+    <button class="primary" id="btn-report">Generate report</button>
+    <button id="btn-write">Write daily report file</button>
+    <span id="write-note" style="color: var(--muted); font-size: 12px; align-self: center;"></span>
+  </div>
+  <pre class="report" id="report" style="display:none;"></pre>
+  <div class="empty" id="report-empty">No report generated yet in this view. Reports are also written to the ops-center data directory on startup and on the configured interval.</div>
+</main>
+<footer>
+  Signals are RPC-observable only: head/finality progression, endpoint health, monitor and indexer APIs, and local disk.
+  No sequencer-internal metrics exist on this interface. Incident acknowledgement records human awareness only — it changes nothing on the network.
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chip = (level) => `<span class="chip ${esc(level)}">${esc(level)}</span>`;
+
+async function load() {
+  let st;
+  try {
+    const res = await fetch('/api/status');
+    st = await res.json();
+  } catch (e) {
+    $('tiles').innerHTML = `<div class="empty err">Ops center API unreachable: ${esc(e.message)}. The page cannot show network status until the service responds.</div>`;
+    return;
+  }
+  const openTxt = st.openIncidents === 0 ? 'none' : String(st.openIncidents);
+  const tiles = [
+    ['Overall', st.overall, st.chainLabel || ''],
+    ['Head block', st.chain.head ?? '—', st.chain.rpcOk ? `finalized ${st.chain.finalized ?? '—'}` : 'RPC down'],
+    ['Chain ID', st.chain.chainId ?? '—', `expected ${st.chain.expectedChainId ?? '—'}`],
+    ['RPC', st.chain.rpcOk ? 'answering' : 'DOWN', st.chain.rpcOk ? `${st.chain.rpcLatencyMs ?? '—'} ms` : esc(st.chain.rpcError || '')],
+    ['Indexer lag', st.indexer.configured ? (st.indexer.lag === null ? '—' : `${st.indexer.lag} blocks`) : 'not configured', st.indexer.configured ? `indexer head ${st.indexer.head ?? '—'}` : 'set INDEXER_URL to monitor'],
+    ['Disk (data volume)', st.disk.usedPct === null ? '—' : `${st.disk.usedPct}% full`, esc(st.disk.path || '')],
+    ['Open incidents', openTxt, `${st.totalIncidents} total recorded`],
+    ['Uptime', `${st.uptimeSec}s`, `last poll ${st.at || '—'}`],
+  ];
+  $('tiles').innerHTML = tiles.map(([k, v, s]) =>
+    `<div class="tile"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="s">${s}</div></div>`).join('');
+
+  $('detectors').innerHTML = st.detectors.map((d) => `
+    <div class="card detector">
+      <div>${chip(d.level)}</div>
+      <div class="body">
+        <div class="name">${esc(d.name)}</div>
+        <div class="msg">${esc(d.message)}</div>
+        <div class="meta">since ${esc(d.since)} · runbook ${esc(d.runbook)}${d.privileged ? ' · recommendation is privileged (owner authorization required)' : ' · recommendation is read-only diagnosis'}</div>
+      </div>
+    </div>`).join('');
+
+  let incidents = [];
+  try {
+    const res = await fetch('/api/incidents');
+    incidents = await res.json();
+  } catch { /* leave empty; status already showed */ }
+  if (!incidents.length) {
+    $('incidents').innerHTML = '<div class="empty">No incidents recorded. When a detector leaves OK, an incident with a runbook recommendation will appear here.</div>';
+  } else {
+    $('incidents').innerHTML = incidents.map((inc) => `
+      <div class="card incident">
+        <div class="head">
+          ${chip(inc.severity)}
+          <span class="id">${esc(inc.id)}</span>
+          <span class="title">${esc(inc.title)}</span>
+          <span class="state-${esc(inc.state)}">${esc(inc.state).toUpperCase()}</span>
+          <span class="time">opened ${esc(inc.openedAt)}${inc.resolvedAt ? ` · resolved ${esc(inc.resolvedAt)}` : ''}</span>
+        </div>
+        <div class="expl">${esc(inc.explanation)}</div>
+        <div class="rec">
+          <strong>Recommended recovery</strong> — ${esc(inc.recommendation)}
+          <div class="rb">Runbook: ${esc(inc.runbook.path)}</div>
+          ${inc.recoveryAction ? `<div class="rb">Registry action: ${esc(inc.recoveryAction.id)} — classified <strong>${esc(inc.recoveryAction.class)}</strong>${inc.assignmentId ? ` · assignment ${esc(inc.assignmentId)}` : ''}</div>` : ''}
+          ${inc.privileged ? '<div class="banner">OWNER AUTHORIZATION REQUIRED — not executed</div>' : ''}
+        </div>
+        ${inc.state !== 'resolved' ? `
+        <div class="actions">
+          ${inc.state === 'open' ? `<button onclick="ack('${esc(inc.id)}')">Acknowledge</button>` : ''}
+          <button onclick="resolveInc('${esc(inc.id)}')">Mark resolved</button>
+        </div>` : `<div class="meta" style="color: var(--muted); font-size: 12px; margin-top: 6px;">Resolution: ${esc(inc.resolution || '')}</div>`}
+      </div>`).join('');
+  }
+}
+
+async function ack(id) {
+  await fetch(`/api/incidents/${encodeURIComponent(id)}/ack`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ by: 'ops-ui' }) });
+  load();
+}
+async function resolveInc(id) {
+  await fetch(`/api/incidents/${encodeURIComponent(id)}/resolve`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ note: 'Manually resolved from the ops center UI.' }) });
+  load();
+}
+
+const classChip = (cls) => cls === 'NEVER-AUTO' ? '<span class="chip CRIT">NEVER-AUTO</span>'
+  : cls === 'OWNER-GATED' ? '<span class="chip WARN">OWNER-GATED</span>'
+  : '<span class="chip OK">AUTO-SAFE</span>';
+
+async function loadAssignments() {
+  let list = [];
+  try {
+    const res = await fetch('/api/assignments');
+    list = await res.json();
+  } catch { $('assignments').innerHTML = '<div class="empty err">Assignments API unreachable.</div>'; return; }
+  if (!list.length) {
+    $('assignments').innerHTML = '<div class="empty">No task assignments. When an incident opens, a structured assignment for the owning specialist role will appear here.</div>';
+    return;
+  }
+  $('assignments').innerHTML = list.map((a) => `
+    <div class="card incident">
+      <div class="head">
+        <span class="id">${esc(a.id)}</span>
+        <span class="title">${esc(a.detectorName)} — incident ${esc(a.incidentId)}</span>
+        <span class="state-${esc(a.status === 'completed' ? 'resolved' : 'open')}">${esc(a.status).toUpperCase()}</span>
+        <span class="time">created ${esc(a.createdAt)}</span>
+      </div>
+      <div class="expl">Assigned role: <strong>${esc(a.assignedRole)}</strong> · severity ${esc(a.severity)} · runbook ${esc(a.recommendedRunbook)}</div>
+      ${a.recoveryAction ? `<div class="rec"><strong>${esc(a.recoveryAction.action)}</strong><div class="rb">${classChip(a.recoveryAction.class)} registry action ${esc(a.recoveryAction.id)}</div><div class="rb">${esc(a.authorizationNote)}</div></div>` : `<div class="rec">${esc(a.authorizationNote)}</div>`}
+    </div>`).join('');
+}
+
+function panelShell(title, p, inner) {
+  const src = Array.isArray(p.source) && p.source.length ? p.source.join(', ') : 'no source connected';
+  const meta = `source: ${esc(src)} · generated ${esc(p.generatedAt || '—')}${p.stale ? ' · <strong>STALE</strong>' : ''}`;
+  if (p.status !== 'ok') {
+    return `<div class="card"><div class="name" style="font-weight:650;">${esc(title)}</div><div class="empty" style="margin-top:8px;">${esc(p.message || p.reason || 'unavailable')}</div><div class="meta" style="color: var(--muted); font-size: 11px; margin-top: 6px;">${meta}</div></div>`;
+  }
+  return `<div class="card"><div style="font-weight:650;">${esc(title)}</div>${inner}<div style="color: var(--muted); font-size: 11px; margin-top: 8px;">${meta}</div></div>`;
+}
+
+async function loadPanels() {
+  let panels;
+  try {
+    const res = await fetch('/api/panels');
+    panels = await res.json();
+  } catch { $('panels').innerHTML = '<div class="empty err">Panels API unreachable.</div>'; return; }
+  const out = [];
+  const sec = panels.security;
+  if (sec && sec.status === 'ok') {
+    const sev = Object.entries(sec.bySeverity).map(([k, v]) => `${esc(k)}: ${v.open} open / ${v.closed} closed`).join(' · ');
+    const fuzz = sec.fuzz && sec.fuzz.verdict ? `<div class="expl" style="margin-top:6px;">Contract fuzz: ${esc(sec.fuzz.verdict)}</div>` : '';
+    out.push(panelShell('Security findings', sec, `<div class="expl" style="margin-top:6px;">${sec.openCount} open / ${sec.closedCount} closed of ${sec.findings.length} findings — ${sev}</div>${fuzz}<div class="expl" style="margin-top:6px;">${esc(sec.releaseGate || '')}</div>`));
+  } else if (sec) out.push(panelShell('Security findings', sec, ''));
+  const dep = panels.deployments;
+  if (dep && dep.status === 'ok') {
+    const contracts = dep.local ? dep.local.contracts.map((c) => `<div class="rb" style="color: var(--muted); font-size: 12px;">${esc(c.name)} — ${esc(c.address)} · block ${c.block}</div>`).join('') : '';
+    const tn = dep.testnet ? `<div class="expl" style="margin-top:6px;">Public testnet (chain ${dep.testnet.proposedChainId}, PROPOSED): <strong>${esc(dep.testnet.status)}</strong> · deployer balance ${esc(dep.testnet.deployerBalance)} · shortfall ${esc(dep.testnet.fundingShortfall || '—')}</div>` : '';
+    out.push(panelShell('Deployment history', dep, `<div class="expl" style="margin-top:6px;">Local simulation (chain 31337 — LOCAL PLACEHOLDER): token ${esc(dep.local.tokenAddress)}, supply ${esc(dep.local.totalSupply)}. Restart test: ${esc(dep.local.restartTest)}</div>${contracts}${tn}`));
+  } else if (dep) out.push(panelShell('Deployment history', dep, ''));
+  const ag = panels.agents;
+  if (ag && ag.status === 'ok') {
+    const counts = {};
+    for (const w of ag.workstreams) counts[w.status] = (counts[w.status] || 0) + 1;
+    const summary = Object.entries(counts).map(([k, v]) => `${v} ${esc(k)}`).join(' · ');
+    const rows = ag.workstreams.map((w) => `<div class="rb" style="color: var(--muted); font-size: 12px;">${w.status === 'delivered' ? '✅' : w.status === 'gated' ? '🔒' : '🔄'} ${esc(w.name)} — ${esc(w.status)}</div>`).join('');
+    out.push(panelShell('Agent task status', ag, `<div class="expl" style="margin-top:6px;">${summary}</div>${rows}`));
+  } else if (ag) out.push(panelShell('Agent task status', ag, ''));
+  if (panels.costs) out.push(panelShell('Infrastructure costs', panels.costs, ''));
+  $('panels').innerHTML = out.join('') || '<div class="empty">No panels available.</div>';
+}
+
+const _load = load;
+load = async function () { await _load(); loadAssignments(); loadPanels(); };
+
+$('btn-report').addEventListener('click', async () => {
+  const res = await fetch('/api/report');
+  const md = await res.text();
+  $('report').textContent = md;
+  $('report').style.display = 'block';
+  $('report-empty').style.display = 'none';
+});
+$('btn-write').addEventListener('click', async () => {
+  const res = await fetch('/api/report/write', { method: 'POST' });
+  const j = await res.json();
+  $('write-note').textContent = j.written ? `Written: ${j.written}` : `Failed: ${j.error || 'unknown error'}`;
+});
+
+load();
+setInterval(load, 3000);
+</script>
+</body>
+</html>

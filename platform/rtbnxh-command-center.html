@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTBNXH — Command Center</title>
+<style>
+:root{--bg:#0a0a0f;--bg2:#12121a;--panel:#14141e;--line:#262635;--txt:#f2ede6;--dim:#a7a3b8;--faint:#6f6b84;
+--acc:#ff7a18;--acc2:#ffb347;--cyan:#57d7ff;--ok:#3ecf6f;--bad:#ff5d5d;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45}
+header{padding:22px 18px 6px;max-width:1060px;margin:0 auto}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2)}
+h1{margin:4px 0 6px;font-size:27px}
+h2{font-size:19px;margin:0 0 4px}
+h3{font-size:15px;margin:16px 0 6px}
+.lede{color:var(--dim);margin:0 0 6px;font-size:14px}
+main{max-width:1060px;margin:0 auto;padding:6px 18px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
+.readonly{border:1px solid var(--acc);background:rgba(255,122,24,.08);border-radius:var(--r);padding:12px 14px;margin-top:14px;font-size:14px}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.stat:last-child{border-bottom:0}
+.stat b{font-family:var(--mono);font-weight:600;text-align:right;word-break:break-all}
+.stat span{color:var(--dim);flex:none}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11.5px;font-family:var(--mono);color:var(--dim);margin:2px 4px 2px 0}
+.badge.acc{color:#1a1005;background:var(--acc);border-color:var(--acc);font-weight:700}
+.badge.ok{color:var(--ok);border-color:var(--ok)}
+.badge.bad{color:var(--bad);border-color:var(--bad)}
+.badge.warn{color:var(--acc2);border-color:var(--acc2)}
+.srcnote{font-size:12px;color:var(--faint);margin-top:8px}
+.unavail{border:1px dashed var(--line);border-radius:var(--r);padding:16px;color:var(--dim);margin-top:10px;font-size:14px}
+.queue .qitem{border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;margin-top:10px;background:var(--bg2)}
+.queue .qitem h3{margin:0 0 4px}
+.queue .blocks{font-family:var(--mono);font-size:12.5px;color:var(--acc2)}
+a{color:var(--cyan)}
+button.btn{font-family:inherit;font-size:14px;font-weight:700;color:var(--txt);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer}
+button.btn:hover{border-color:var(--acc)}
+pre.report{white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:12px;color:var(--dim);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:420px;overflow:auto}
+.stage{display:inline-block;font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:2px 3px 2px 0;color:var(--dim)}
+.stage.ok{color:var(--ok);border-color:var(--ok)}
+footer{max-width:1060px;margin:0 auto;padding:0 18px 34px;color:var(--faint);font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">RTBNXH · Owner</div>
+  <h1>Command Center</h1>
+  <p class="lede">One read-only board for the whole build: what is waiting on your decision, what the services report, what the factory has built, and where every workstream stands.</p>
+  <div class="readonly"><b>Read-only.</b> This page only reads — it fetches with GET requests and renders what it finds. It cannot approve, sign, send, deploy, fund, or change anything. Approvals happen in the places each item links to, never here.</div>
+</header>
+<main>
+  <section class="panel queue">
+    <div class="kicker">Decisions</div>
+    <h2>Owner-approval queue</h2>
+    <p class="lede">Every pending owner decision, collected in one list with what it blocks. Compiled from <span style="font-family:var(--mono)">docs/release-readiness.md</span> §5 (2026-12-01). Showing a decision here does not move it — each card links to where the decision actually gets made.</p>
+    <div id="queueList"></div>
+  </section>
+
+  <section class="panel">
+    <div class="kicker">Live · services/ops-center</div>
+    <h2>Network health &amp; incidents</h2>
+    <p class="lede">Read live from the ops center's <span style="font-family:var(--mono)">/api/status</span>, <span style="font-family:var(--mono)">/api/incidents</span>, and <span style="font-family:var(--mono)">/api/report</span>. When the service cannot be reached, this panel says so — it never fills silence with invented health.</p>
+    <div id="opsBody"><p class="lede">Loading…</p></div>
+  </section>
+
+  <section class="panel">
+    <div class="kicker">Factory · repo/factory</div>
+    <h2>Application factory ledger</h2>
+    <p class="lede">Build records written by the application factory itself (status + release manifest per app). Packages stop at <b style="color:var(--txt)">READY_FOR_OWNER_APPROVAL</b> — the factory never inscribes, registers, or publishes on its own.</p>
+    <div id="factoryBody"><p class="lede">Loading…</p></div>
+  </section>
+
+  <section class="panel">
+    <div class="kicker">Snapshot · not live</div>
+    <h2>Workstream roster</h2>
+    <p class="lede">A point-in-time snapshot of every workstream and its verified state — embedded in this page when it was generated, labeled with its source. It does not refresh itself; regenerate it with <span style="font-family:var(--mono)">platform/build-command-center-snapshot.cjs</span>.</p>
+    <div id="rosterBody"></div>
+  </section>
+
+  <p style="margin-top:16px"><button class="btn" id="refreshBtn" type="button">Re-read live sources</button></p>
+</main>
+<footer>
+  <p><b>RTBNXH Command Center</b> — a window, not a control panel. Data sources are labeled on every panel: live read (with the time it was read), embedded snapshot (with its generation time), or unavailable (with the reason). Nothing on this page executes an action.</p>
+</footer>
+
+<script>
+'use strict';
+/* ================= CONFIG =================
+   opsCenterBase: the ops-center service (services/ops-center, default
+   bind 127.0.0.1:8790). Empty string = not configured, and the health
+   panel says exactly that. factoryRecords: the factory's own record
+   files, read with GET when this page is served alongside the repo;
+   when they cannot be read, the embedded snapshot below is shown and
+   labeled as a snapshot. */
+const CC_CONFIG = {
+  opsCenterBase: 'http://127.0.0.1:8790',
+  factoryRecords: [
+    { statusUrl: '../factory/samples/pocket-drums/status.json',
+      manifestUrl: '../factory/samples/pocket-drums/release/manifest.json' }
+  ]
+};
+
+/* ================= OWNER-APPROVAL QUEUE =================
+   Static by nature: these are decisions, not telemetry. Compiled from
+   docs/release-readiness.md §5 (2026-12-01). */
+const OWNER_QUEUE = [
+  { id: 'testnet-funding', title: 'Fund the testnet deployer — 1.5 Sepolia ETH on Arbitrum Sepolia',
+    detail: 'Deployer 0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5 — balance 0 at last check. The deploy script refuses to run below the requirement (the funding gate is proven, not advisory).',
+    blocks: 'BLOCKS TESTNET — the createRollup deployment itself',
+    link: { href: '../chain/testnet/DEPLOYMENT-MANIFEST.md', label: 'Deployment manifest' } },
+  { id: 'docker-host', title: 'Provision a Docker host (≥4 cores / ≥16 GB RAM / ≥100 GB)',
+    detail: 'The compose stack is authored and config-validated but has never run — this VM cannot execute containers (proven by real attempt). A host is paid infrastructure, so it is an owner call.',
+    blocks: 'BLOCKS TESTNET (running the node) + all runtime acceptance',
+    link: { href: '../docs/deployment-readiness.md', label: 'Deployment readiness report' } },
+  { id: 'github-app-selection', title: 'Add RTBNXH-Chain to the Muse GitHub App repository selection',
+    detail: 'The publication tree is ready; pushes return 403 until the repo is in the app’s repository access list. The same step unblocks CI execution and GitHub Pages.',
+    blocks: 'BLOCKS PUBLICATION',
+    link: { href: 'https://github.com/apps/meta-muse-ai/installations/new', label: 'GitHub App installations' } },
+  { id: 'adr-001-ratification', title: 'Ratify ADR-001 — production settlement parent',
+    detail: 'Recommendation on record: Arbitrum One-parent L3 with ETH gas (0% Arbitrum Expansion Program fee vs 10% forever for an Ethereum-parent L2). The testnet’s parent (Arbitrum Sepolia) is already selected and does not wait on this.',
+    blocks: 'BLOCKS PRODUCTION ONLY — the production configuration freeze',
+    link: { href: '../chain/ADR-001-settlement.md', label: 'ADR-001' } },
+  { id: 'founder-allocation', title: 'Founder allocation — 1% vs 0.5% (FOUNDER_BPS)',
+    detail: 'The contract constant currently reads 100 (1% = 210,000 RTBNXH). At 50 (0.5% = 105,000) the freed share routes to Ecosystem automatically; the total stays exactly 21,000,000 either way. Both settings are test-proven.',
+    blocks: 'BLOCKS PRODUCTION ONLY — genesis token issuance',
+    link: { href: '../docs/tokenomics.md', label: 'Tokenomics' } },
+  { id: 'market-fee-treasury', title: 'Market protocol fee (final value) + treasury address',
+    detail: 'The escrow contract carries PROTOCOL_FEE_BPS = 200 (2%) as an explicit placeholder and the treasury as a constructor argument. Public trading is additionally gated on independent security review.',
+    blocks: 'BLOCKS PRODUCTION ONLY — market deployment',
+    link: { href: '../docs/release-readiness.md', label: 'Release readiness §5' } },
+  { id: 'production-keys', title: 'Production key management — multisig + custody ceremony',
+    detail: 'Today the only operator key is a single testnet key file on the build VM. Production needs a multisig, a documented custody ceremony, and separated poster/validator keys before any real funds or mainnet contracts exist.',
+    blocks: 'BLOCKS PRODUCTION ONLY — production launch',
+    link: { href: '../docs/security.md', label: 'Security posture' } },
+  { id: 'walletconnect-id', title: 'WalletConnect project ID (your own project)',
+    detail: 'A config value (CHAIN_CONFIG.walletConnectProjectId) — it swaps in with zero code change. Until it is set, the platform connects injected wallets only.',
+    blocks: 'BLOCKS NEITHER — public-launch polish only',
+    link: { href: '../platform/README.md', label: 'Platform notes' } },
+  { id: 'site-name-domain', title: 'Platform site name / production domain',
+    detail: 'The platform ships under the working name “RTBNXH Inscriptions”. A production name and domain are presentation decisions only — nothing technical waits on them.',
+    blocks: 'BLOCKS PRODUCTION ONLY — launch presentation',
+    link: { href: '../docs/release-readiness.md', label: 'Release readiness §5' } }
+];
+
+/* ================= EMBEDDED SNAPSHOTS =================
+   Generated by platform/build-command-center-snapshot.cjs from the
+   repo's own records. Labeled snapshots — never presented as live. */
+const ROSTER_SNAPSHOT = /*__ROSTER__*/{
+ "generatedAt": "2026-12-02T13:17:20.631Z",
+ "source": "docs/release-readiness.md (2026-12-01) + the completion artifacts cited per entry",
+ "entries": [
+  {
+   "workstream": "Inscription protocol spec v1",
+   "status": "RATIFIED",
+   "tone": "ok",
+   "evidence": "protocol/RTBNXH-INSCRIPTION-PROTOCOL-v1.md — rules exercised by the contract, platform, and indexer suites"
+  },
+  {
+   "workstream": "Governance token + vesting (contracts/)",
+   "status": "VERIFIED",
+   "tone": "ok",
+   "evidence": "Hardhat 20/20 and Foundry 20/20, re-executed for docs/release-readiness.md §1"
+  },
+  {
+   "workstream": "Market escrow + AMM (contracts/market)",
+   "status": "VERIFIED",
+   "tone": "ok",
+   "evidence": "Hardhat 26/26 incl. the reentrancy-attack test; fuzz/invariant report at docs/phase5/contract-fuzz-report.md"
+  },
+  {
+   "workstream": "Application registry (contracts/registry)",
+   "status": "VERIFIED LOCALLY",
+   "tone": "ok",
+   "evidence": "18/18 tests; local deployment + first registration recorded in contracts/registry/DEPLOYMENT-LOCAL.md (local simulation)"
+  },
+  {
+   "workstream": "Platform (platform/rtbnxh-inscriptions.html)",
+   "status": "VERIFIED",
+   "tone": "ok",
+   "evidence": "jsdom harness green at snapshot time (platform/test-harness.cjs); counts in docs/phase6/creator-command-center.md"
+  },
+  {
+   "workstream": "Reference indexer",
+   "status": "IN FLIGHT",
+   "tone": "warn",
+   "evidence": "Live-chain scan delivered locally; final verification numbers pending in indexer/README.md — not quoted until they land"
+  },
+  {
+   "workstream": "Local network (Anvil simulation, chain 31337)",
+   "status": "VERIFIED — LOCAL ONLY",
+   "tone": "ok",
+   "evidence": "chain/local-activation/ACTIVATION-REPORT.md — full battery + restart PASS; a simulation, never a public network"
+  },
+  {
+   "workstream": "Public testnet deployment package",
+   "status": "READY — OWNER-GATED",
+   "tone": "warn",
+   "evidence": "chain/testnet/DEPLOYMENT-MANIFEST.md — SDK-validated config; execution waits on the funding gate (see the queue above)"
+  },
+  {
+   "workstream": "Infrastructure (Docker compose stack)",
+   "status": "BUILT — NEVER RUN",
+   "tone": "warn",
+   "evidence": "docs/deployment-readiness.md — config-validated; this VM cannot execute containers, a Docker host is an owner decision"
+  },
+  {
+   "workstream": "Bridge package",
+   "status": "REHEARSAL-VERIFIED",
+   "tone": "ok",
+   "evidence": "bridge/REHEARSAL.md — deposit/redeem/challenge/refund proven on rehearsal contracts; canonical activation awaits a real rollup"
+  },
+  {
+   "workstream": "Developer SDK, examples, faucet",
+   "status": "VERIFIED",
+   "tone": "ok",
+   "evidence": "developers/EXAMPLES-VERIFIED.md — all examples ran against a live local chain; faucet rate limits proven"
+  },
+  {
+   "workstream": "Operations center (services/ops-center)",
+   "status": "VERIFIED LOCALLY",
+   "tone": "ok",
+   "evidence": "services/ops-center/VERIFICATION.md — incident lifecycle exercised live (fire → acknowledge → resolve)"
+  },
+  {
+   "workstream": "HA / RPC failover",
+   "status": "VERIFIED LOCALLY",
+   "tone": "ok",
+   "evidence": "infrastructure/ha/FAILOVER-TEST.md — proxy failover PASS on two local nodes; the Nitro replica layer is design-only"
+  },
+  {
+   "workstream": "Application factory + Pocket Drums",
+   "status": "AWAITING OWNER APPROVAL",
+   "tone": "acc",
+   "evidence": "factory/samples/pocket-drums/status.json — the factory stopped at the gate by design; owner approved on 2026-12-02 (status OWNER_APPROVED)"
+  },
+  {
+   "workstream": "Security scans + fix pass",
+   "status": "DELIVERED — 2 FINDINGS OPEN",
+   "tone": "warn",
+   "evidence": "docs/security-scans-phase4.md — F-01/F-04/F-05/F-06 fixed and retested; F-02 (toolchain deps) and F-03 (indexer headers) tracked open"
+  },
+  {
+   "workstream": "Performance baselines",
+   "status": "DELIVERED",
+   "tone": "ok",
+   "evidence": "benchmarks/BASELINES.md — local-simulation figures, labeled as such; the 65,536-byte inscription cost reproduced exactly (2,642,440 gas)"
+  },
+  {
+   "workstream": "CI/CD workflows",
+   "status": "AUTHORED — NOT RUN ON GITHUB",
+   "tone": "warn",
+   "evidence": "docs/phase5/ci-cd.md — workflows execute locally as proof; GitHub runs wait on publication (see the queue above)"
+  },
+  {
+   "workstream": "GitHub publication",
+   "status": "BLOCKED — OWNER ACTION",
+   "tone": "bad",
+   "evidence": "Pushes return 403 until RTBNXH-Chain is added to the Muse GitHub App repository selection; the tree is ready"
+  }
+ ]
+}/*__END_ROSTER__*/;
+const FACTORY_SNAPSHOT = /*__FACTORY__*/{
+ "capturedAt": "2026-12-02T13:17:20.631Z",
+ "source": "factory/samples/pocket-drums/status.json + release/manifest.json",
+ "entries": [
+  {
+   "app": "RTBNXH Pocket Drums",
+   "slug": "rtbnxh-pocket-drums",
+   "status": "OWNER_APPROVED",
+   "bytes": 14370,
+   "sha256": "b8faa865cb781b7dc06df2b2b3fdc09d41fb0c0af3f732f8d9b4409e4f6bee76",
+   "history": [
+    {
+     "stage": "INTAKE",
+     "ok": true,
+     "at": "2026-12-01T22:54:42.449Z"
+    },
+    {
+     "stage": "SCAFFOLD",
+     "ok": true,
+     "at": "2026-12-01T22:54:42.508Z"
+    },
+    {
+     "stage": "BUILD",
+     "ok": true,
+     "at": "2026-12-01T22:54:42.511Z"
+    },
+    {
+     "stage": "TEST",
+     "ok": true,
+     "at": "2026-12-01T22:54:44.704Z"
+    },
+    {
+     "stage": "SECURITY",
+     "ok": true,
+     "at": "2026-12-01T22:54:44.706Z"
+    },
+    {
+     "stage": "PACKAGE",
+     "ok": true,
+     "at": "2026-12-01T22:54:44.708Z"
+    },
+    {
+     "stage": "OWNER_APPROVAL",
+     "ok": true,
+     "at": "2026-12-02T13:16:04.036Z"
+    }
+   ],
+   "testResults": {
+    "passed": 7,
+    "total": 7
+   },
+   "securityResults": {
+    "passed": 9,
+    "total": 9
+   }
+  }
+ ]
+}/*__END_FACTORY__*/;
+
+/* ================= UTILS ================= */
+const $ = s => document.querySelector(s);
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function stat(k, v){ return '<div class="stat"><span>' + esc(k) + '</span><b>' + v + '</b></div>'; }
+function shortHash(h){ return h ? h.slice(0, 10) + '…' + h.slice(-6) : '—'; }
+async function getJson(url){
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+async function getText(url){
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.text();
+}
+
+/* ================= OWNER QUEUE RENDER ================= */
+function renderQueue(){
+  $('#queueList').innerHTML = OWNER_QUEUE.map(q =>
+    '<div class="qitem" data-queue="' + esc(q.id) + '"><h3>' + esc(q.title) + '</h3>' +
+    '<p class="lede">' + esc(q.detail) + '</p>' +
+    '<span class="blocks">' + esc(q.blocks) + '</span>' +
+    (q.link ? '<p style="margin:8px 0 0"><a href="' + esc(q.link.href) + '">' + esc(q.link.label) + ' →</a></p>' : '') +
+    '</div>').join('');
+}
+
+/* ================= OPS CENTER (LIVE, GET-ONLY) ================= */
+async function loadOps(){
+  const box = $('#opsBody'); if (!box) return;
+  const base = (CC_CONFIG.opsCenterBase || '').replace(/\/+$/, '');
+  if (!base){
+    box.innerHTML = '<div class="unavail"><b>Not configured.</b> CC_CONFIG.opsCenterBase is empty, so there is no ops center to read. Set it to the service base URL (default http://127.0.0.1:8790) and re-read.</div>';
+    return;
+  }
+  box.innerHTML = '<p class="lede">Reading ' + esc(base) + '…</p>';
+  let status = null, incidents = null, report = null; const errs = [];
+  try { status = await getJson(base + '/api/status'); } catch (e) { errs.push('status: ' + e.message); }
+  try { const r = await getJson(base + '/api/incidents'); if (Array.isArray(r)) incidents = r; } catch (e) { errs.push('incidents: ' + e.message); }
+  try { const r = await getJson(base + '/api/report?format=json'); if (r && typeof r.markdown === 'string') report = r.markdown; } catch (e) { errs.push('report: ' + e.message); }
+  if (!status && !incidents && report === null){
+    box.innerHTML = '<div class="unavail"><b>Ops center unavailable.</b> No response from ' + esc(base) +
+      ' (' + esc(errs.join('; ')) + '). The service may not be running, or this page is open somewhere that cannot reach it. Nothing about network health is inferred from its silence.</div>';
+    return;
+  }
+  let h = '<p class="srcnote">Live read from ' + esc(base) + ' at ' + esc(new Date().toLocaleTimeString()) + '.</p>';
+  if (status){
+    const lvl = String(status.overall || 'UNKNOWN');
+    h += stat('Overall', '<span class="badge ' + (lvl === 'OK' ? 'ok' : lvl === 'CRIT' ? 'bad' : 'warn') + '">' + esc(lvl) + '</span>') +
+      stat('Chain', esc(status.chainLabel || '') + ' · chain ID ' + esc(status.chain && status.chain.chainId != null ? status.chain.chainId : '—')) +
+      stat('Head / finalized', esc(status.chain ? String(status.chain.head != null ? status.chain.head : '—') + ' / ' + String(status.chain.finalized != null ? status.chain.finalized : '—') : '—')) +
+      stat('Open incidents', String(status.openIncidents != null ? status.openIncidents : '—') + ' of ' + String(status.totalIncidents != null ? status.totalIncidents : '—') + ' total') +
+      (Array.isArray(status.detectors) ? status.detectors.map(d =>
+        stat('Detector: ' + d.name, '<span class="badge ' + (d.level === 'OK' ? 'ok' : d.level === 'CRIT' ? 'bad' : d.level === 'WARN' ? 'warn' : '') + '">' + esc(d.level) + '</span>')).join('') : '');
+  }
+  if (incidents){
+    const open = incidents.filter(i => i.state !== 'resolved');
+    h += '<h3>Incidents (' + open.length + ' open, ' + incidents.length + ' recorded)</h3>';
+    h += open.length ? open.slice(0, 10).map(i =>
+      stat(esc(i.id || 'incident') + ' — ' + esc(i.detectorName || i.detectorId || ''), esc(i.level || '') + ' · ' + esc(i.state || '') + ' · opened ' + esc(i.openedAt || ''))).join('')
+      : '<p class="lede">No open incidents in the ops center’s log.</p>';
+    h += '<p class="srcnote">Acknowledging or resolving an incident happens in the ops center itself — this page only displays them.</p>';
+  }
+  if (report !== null) h += '<h3>Latest ops report</h3><pre class="report">' + esc(report) + '</pre>';
+  if (errs.length) h += '<p class="srcnote">Partial read — some endpoints did not answer: ' + esc(errs.join('; ')) + '.</p>';
+  box.innerHTML = h;
+}
+
+/* ================= FACTORY LEDGER ================= */
+function factoryEntryHtml(e, sourceLabel){
+  const stages = (e.history || []).map(s =>
+    '<span class="stage' + (s.ok ? ' ok' : '') + '">' + esc(s.stage) + (s.ok ? ' ✓' : ' ✗') + '</span>').join('');
+  let h = '<div style="margin-top:12px"><h3 style="margin-top:0">' + esc(e.app || e.name || 'Factory app') + '</h3>' +
+    '<span class="badge ' + (e.status === 'READY_FOR_OWNER_APPROVAL' ? 'acc' : '') + '">' + esc(e.status || 'unknown status') + '</span>' +
+    (e.bytes != null ? '<span class="badge">' + Number(e.bytes).toLocaleString() + ' bytes</span>' : '') +
+    (e.sha256 ? '<span class="badge">sha256 ' + esc(shortHash(e.sha256)) + '</span>' : '') +
+    '<div style="margin-top:8px">' + stages + '</div>';
+  if (e.testResults) h += stat('Factory tests', e.testResults.passed + ' / ' + e.testResults.total + ' passed');
+  if (e.securityResults) h += stat('Factory security checks', e.securityResults.passed + ' / ' + e.securityResults.total + ' passed');
+  if (e.status === 'READY_FOR_OWNER_APPROVAL')
+    h += '<p class="lede" style="margin-top:8px"><b style="color:var(--acc2)">Waiting on the owner.</b> This package cleared every factory gate and stopped. Inscribing or registering it is an owner decision, taken outside this page.</p>';
+  h += '<p class="srcnote">' + esc(sourceLabel) + '</p></div>';
+  return h;
+}
+async function loadFactory(){
+  const box = $('#factoryBody'); if (!box) return;
+  const sets = Array.isArray(CC_CONFIG.factoryRecords) ? CC_CONFIG.factoryRecords : [];
+  const entries = [];
+  for (const s of sets){
+    try {
+      const st = await getJson(s.statusUrl);
+      let man = null;
+      try { man = await getJson(s.manifestUrl); } catch (e) { /* manifest optional; status alone still renders */ }
+      entries.push({ live: true, url: s.statusUrl, data: Object.assign({}, st,
+        man ? { testResults: man.testResults, securityResults: man.securityResults } : {}) });
+    } catch (e) { /* fall through to the snapshot for this entry */ }
+  }
+  if (entries.length){
+    box.innerHTML = entries.map(en => factoryEntryHtml(en.data, 'Live read from ' + en.url + ' at ' + new Date().toLocaleTimeString() + '.')).join('');
+    return;
+  }
+  if (FACTORY_SNAPSHOT && Array.isArray(FACTORY_SNAPSHOT.entries) && FACTORY_SNAPSHOT.entries.length){
+    box.innerHTML = '<div class="unavail"><b>Snapshot — live read unavailable.</b> The factory record files could not be read from this page’s location (they are readable when the page is served alongside the repo). Showing the embedded copy instead, captured ' +
+      esc(FACTORY_SNAPSHOT.capturedAt) + ' from ' + esc(FACTORY_SNAPSHOT.source) + '. It does not refresh itself.</div>' +
+      FACTORY_SNAPSHOT.entries.map(e => factoryEntryHtml(e, 'Embedded snapshot — see the notice above.')).join('');
+    return;
+  }
+  box.innerHTML = '<div class="unavail"><b>Factory ledger unavailable.</b> No record files could be read and no snapshot is embedded in this page.</div>';
+}
+
+/* ================= ROSTER (EMBEDDED SNAPSHOT) ================= */
+function renderRoster(){
+  const box = $('#rosterBody'); if (!box) return;
+  if (!ROSTER_SNAPSHOT || !Array.isArray(ROSTER_SNAPSHOT.entries)){
+    box.innerHTML = '<div class="unavail"><b>Roster snapshot unavailable.</b> No snapshot is embedded in this page.</div>';
+    return;
+  }
+  box.innerHTML = '<p class="srcnote">Snapshot generated ' + esc(ROSTER_SNAPSHOT.generatedAt) + ' from ' + esc(ROSTER_SNAPSHOT.source) + '.</p>' +
+    ROSTER_SNAPSHOT.entries.map(e =>
+      stat(esc(e.workstream), '<span class="badge ' + (e.tone || '') + '">' + esc(e.status) + '</span>') +
+      '<p class="srcnote" style="margin:2px 0 8px">' + esc(e.evidence) + '</p>').join('');
+}
+
+/* ================= INIT ================= */
+function refresh(){ renderQueue(); loadOps(); loadFactory(); renderRoster(); }
+document.addEventListener('DOMContentLoaded', () => {
+  const b = $('#refreshBtn');
+  if (b) b.addEventListener('click', refresh);
+  refresh();
+});
+
+/* Test/inspection hooks (used by the automated verification harness). */
+window.__CC = { CC_CONFIG, OWNER_QUEUE, ROSTER_SNAPSHOT, FACTORY_SNAPSHOT, refresh, renderQueue, loadOps, loadFactory, renderRoster };
+</script>
+</body>
+</html>

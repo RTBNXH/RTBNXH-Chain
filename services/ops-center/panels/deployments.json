@@ -1,0 +1,93 @@
+{
+  "panel": "deployments",
+  "status": "ok",
+  "generatedAt": "2026-12-01T23:51:41.925Z",
+  "source": [
+    "chain/local-activation/ACTIVATION-REPORT.md",
+    "chain/testnet/DEPLOYMENT-MANIFEST.md"
+  ],
+  "local": {
+    "environment": "Local simulation (Anvil) — NOT a public testnet, NOT a Nitro node",
+    "chainId": 31337,
+    "chainIdNote": "LOCAL PLACEHOLDER",
+    "rpc": "http://127.0.0.1:8547",
+    "tokenAddress": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+    "totalSupply": "21,000,000 RTBNXH (exact, across 5 vesting vaults + liquidity + test wallets)",
+    "restartTest": "PASS — node relaunched from its state file; supply, balances, votes and the inscription record verified intact",
+    "inscriptionTx": "0xc7f12113f318cf26eda19992167b98b89dde266964ab45157a53619125778543",
+    "contracts": [
+      {
+        "name": "VestingVault (Ecosystem)",
+        "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "tx": "0x5faa7121ad39ee9e8bf0c5aa45f172726032c55488f693587867ac6bc646c4f8",
+        "block": 53
+      },
+      {
+        "name": "VestingVault (Treasury)",
+        "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "tx": "0xf61e8e3cb37bf39d6555c14017067580e7fc3440c20aecbb34afeb4caaede34b",
+        "block": 69
+      },
+      {
+        "name": "VestingVault (Community)",
+        "address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+        "tx": "0xb6bc470d9ef2b7433dccb9b2890b2dcdcca6a599f9cc8d039eb7d1d5c92784cb",
+        "block": 80
+      },
+      {
+        "name": "VestingVault (Grants)",
+        "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+        "tx": "0x6720a1ec7aee22a9e9a46cef18d324d3f47f5ea08fac4b79efc48efe7c129932",
+        "block": 81
+      },
+      {
+        "name": "VestingVault (Founder)",
+        "address": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+        "tx": "0xa4a2e8485e013edac42eecfaa3359bae2f1851f4a2c22715bca2889fe1b776fc",
+        "block": 82
+      },
+      {
+        "name": "RTBNXH token",
+        "address": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+        "tx": "0x3264b0ac3600a87bbd06ba17cd8a5da2baafaa618d3c55379700ada933c10dc0",
+        "block": 91
+      },
+      {
+        "name": "InscriptionMarket",
+        "address": "0x0165878A594ca255338adfa4d48449f69242Eb8F",
+        "tx": "0xb6f71c945c40a81073752c7aa7f6249bf207d5e5f26e2d26f02c9c32cbbb83e4",
+        "block": 100
+      },
+      {
+        "name": "WETH",
+        "address": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
+        "tx": "0xe87d91e5d5a57daf5478b009b792fafad635c2629dd79d80fa04217d6de865da",
+        "block": 102
+      },
+      {
+        "name": "RtbnxhFactory",
+        "address": "0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6",
+        "tx": "0x427660eb0cd64d1884740d14c8eeb7debefafb5e56c11b30c0ac5212449bc953",
+        "block": 105
+      },
+      {
+        "name": "RtbnxhRouter",
+        "address": "0x8A791620dd6260079BF849Dc5567aDC3F2FdC318",
+        "tx": "0xc662548d3d0222d4b765e4db465a24345abd28c6861bbbaf9b0720a19af2d2aa",
+        "block": 114
+      }
+    ]
+  },
+  "testnet": {
+    "environment": "Public testnet (Orbit L3, parent Arbitrum Sepolia 421614)",
+    "status": "not deployed — funding gate",
+    "proposedChainId": 782694,
+    "proposedChainIdNote": "PROPOSED — becomes real only at createRollup execution",
+    "deployer": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+    "deployerKeyVerified": "MATCH (address re-derived locally from the key file; key never printed)",
+    "deployerBalance": "0 Sepolia ETH",
+    "fundingShortfall": "1.5 Sepolia ETH",
+    "gate": "Gate A (testnet funding) is the ONLY gate on this deployment — currently OPEN (unfunded). Gates B–E are production decisions and do not block it.",
+    "predictedRollupAddress": "0xe846fd11F3f0F99049D0851f490237405b2CB23D (PREDICTED via CREATE2 from the validated config; the RollupCreated event at execution is authoritative)"
+  }
+}

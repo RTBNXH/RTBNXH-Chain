@@ -1,0 +1,151 @@
+{
+  "panel": "agents",
+  "status": "ok",
+  "generatedAt": "2026-12-01T23:51:41.925Z",
+  "source": [
+    "docs/release-readiness.md",
+    "deliverable artifacts in the repo tree (existence-checked at generation time)"
+  ],
+  "workstreams": [
+    {
+      "name": "protocol spec",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "token contracts",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "market + AMM contracts",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "platform",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "local network activation",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "tx-monitor",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "bridge rehearsal",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "developer ecosystem",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "ops center",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "testnet deployment package",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "security scan battery",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "HA failover",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "factory + sample app",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "Phase 5 audit set",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "ecosystem architecture + standards",
+      "status": "delivered",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "Nitro/Blockscout runtime",
+      "status": "gated",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "public testnet",
+      "status": "gated",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "canonical bridge",
+      "status": "gated",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "GitHub CI execution",
+      "status": "gated",
+      "evidence": "docs/release-readiness.md"
+    },
+    {
+      "name": "Reference indexer verification + hardening (Phase 5 M7)",
+      "status": "delivered",
+      "evidence": "docs/phase5/indexer-hardening.md"
+    },
+    {
+      "name": "Contract fuzz + invariant suites (Phase 5 M4)",
+      "status": "delivered",
+      "evidence": "docs/phase5/contract-fuzz-report.md"
+    },
+    {
+      "name": "Performance benchmarks (Phase 5 M5)",
+      "status": "delivered",
+      "evidence": "benchmarks/BASELINES.md"
+    },
+    {
+      "name": "CI automation report (Phase 5 M10)",
+      "status": "delivered",
+      "evidence": "docs/phase5/ci-cd.md"
+    },
+    {
+      "name": "Ecosystem manifest (Phase 6 WS1)",
+      "status": "delivered",
+      "evidence": "docs/phase6/ecosystem-manifest.json"
+    },
+    {
+      "name": "Application registry deployment + SDK (Phase 6 WS3)",
+      "status": "delivered",
+      "evidence": "contracts/registry/DEPLOYMENT-LOCAL.md"
+    },
+    {
+      "name": "Ops center v2 + DR drills (Phase 5 M2/M12/M8)",
+      "status": "delivered",
+      "evidence": "docs/phase5/ops-center-v2.md"
+    },
+    {
+      "name": "Public testnet deployment",
+      "status": "gated",
+      "evidence": "chain/testnet/DEPLOYMENT-MANIFEST.md — Gate A funding open"
+    },
+    {
+      "name": "GitHub publication",
+      "status": "gated",
+      "evidence": "docs/release-readiness.md §5 — owner must add the repo to the GitHub App selection"
+    }
+  ]
+}

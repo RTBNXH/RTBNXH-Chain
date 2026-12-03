@@ -1,0 +1,8 @@
+{
+  "panel": "costs",
+  "status": "unavailable",
+  "generatedAt": "2026-12-01T23:51:41.925Z",
+  "source": [],
+  "message": "unavailable — no billing source connected",
+  "detail": "No cloud billing account, host invoice feed, or cost API is connected to this ops center, and no infrastructure is running on paid hosting yet (the Docker host is an open owner gate). Research estimates exist in the Phase 1 report (Hetzner-class bare metal ≈ €360–520/mo vs AWS ≈ $1,200–1,800/mo) but they are estimates, not costs, and are not presented as figures here."
+}

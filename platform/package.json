@@ -1,0 +1,1 @@
+{"description":"RTBNXH inscription platform — single-file HTML app (rtbnxh-inscriptions.html) plus its jsdom verification harness.","devDependencies":{"jsdom":"^26.1.0"},"name":"rtbnxh-platform","private":true,"scripts":{"test":"node test-harness.cjs"},"version":"0.1.0"}

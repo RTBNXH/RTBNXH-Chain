@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTBNXH — Transaction Monitor</title>
+<style>
+  :root{
+    --red:#e10600; --red-dark:#8f0400; --black:#0b0b0d; --panel:#151518;
+    --panel2:#1d1d21; --line:#2c2c31; --white:#f5f5f5; --grey:#9a9aa2;
+    --green:#2fbf71; --amber:#f0a020; --blue:#3d8bff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--black);color:var(--white);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{background:linear-gradient(180deg,#141416,#0b0b0d);border-bottom:3px solid var(--red);
+    padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:38px;height:38px;border-radius:8px;background:var(--red);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:.5px}
+  .brand h1{margin:0;font-size:19px;letter-spacing:1px}
+  .brand h1 span{color:var(--red)}
+  .brand small{display:block;color:var(--grey);font-size:12px;letter-spacing:.4px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-width:110px}
+  .stat b{display:block;font-size:16px}
+  .stat span{color:var(--grey);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+  main{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+  .explainer{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);
+    border-radius:8px;padding:12px 14px;color:#d8d8de;font-size:14px;line-height:1.55}
+  .explainer b{color:#fff}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:16px;overflow:hidden}
+  .card h2{margin:0;padding:12px 14px;font-size:14px;letter-spacing:.8px;text-transform:uppercase;
+    border-bottom:1px solid var(--line);background:var(--panel2);display:flex;justify-content:space-between;align-items:center}
+  .card h2 .dot{font-size:12px;color:var(--grey);text-transform:none;letter-spacing:0}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:880px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--grey);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+  td.mono,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+  tr:hover td{background:#19191d}
+  .chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.4px}
+  .chip.submitted{background:#3a2c07;color:var(--amber);border:1px solid var(--amber)}
+  .chip.sequenced{background:#0d2c52;color:var(--blue);border:1px solid var(--blue)}
+  .chip.confirmed{background:#0d3a24;color:var(--green);border:1px solid var(--green)}
+  .chip.finalized{background:var(--red);color:#fff;border:1px solid var(--red-dark)}
+  .chip.failed{background:#3d0a0a;color:#ff6b60;border:1px solid #ff6b60}
+  .est{color:var(--grey);font-size:11px}
+  .empty{padding:26px;text-align:center;color:var(--grey)}
+  form{padding:14px;display:grid;gap:10px}
+  label{font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:.6px}
+  textarea,input[type=text]{width:100%;background:#0e0e10;color:var(--white);border:1px solid var(--line);
+    border-radius:8px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+  button{background:var(--red);color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:700;
+    letter-spacing:.5px;cursor:pointer}
+  button:hover{background:var(--red-dark)}
+  button:disabled{opacity:.5;cursor:wait}
+  .msg{font-size:13px;padding:0 14px 14px;color:var(--grey)}
+  .msg b{color:#fff}
+  .err{color:#ff6b60}
+  footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--grey);font-size:12px;line-height:1.6}
+  a{color:var(--blue)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">R</div>
+    <div>
+      <h1>RTBNXH <span>TRANSACTION MONITOR</span></h1>
+      <small id="chainLabel">connecting…</small>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stChain">—</b><span>Chain ID</span></div>
+    <div class="stat"><b id="stHead">—</b><span>Head block</span></div>
+    <div class="stat"><b id="stFin">—</b><span>Finalized*</span></div>
+    <div class="stat"><b id="stLag">—</b><span>Monitor lag</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="explainer">
+    <b>How to read this page — honestly.</b>
+    RTBNXH is a sequencer chain (Arbitrum Orbit / Nitro). A sequencer chain has
+    <b>no public mempool</b>: transactions sent straight to the sequencer are not visible to
+    anyone until they land in a block, and this page does not pretend otherwise.
+    <b>Submitted</b> covers only transactions relayed through this page's relay box below.
+    <b>Sequenced</b> means the transaction appeared in a block. <b>Confirmed</b> means it is
+    buried under the configured number of later blocks. <b>Finalized*</b> is an
+    <b>estimate</b> unless the chain's RPC itself reports a finalized block — true finality
+    depends on the batch being posted to and finalized on the parent chain.
+  </div>
+
+  <div class="card">
+    <h2>Transactions <span class="dot" id="txMeta">live · refreshes every 2s</span></h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Status</th><th>Hash</th><th>From</th><th>To</th><th>Value (ETH)</th>
+            <th>Gas price (gwei)</th><th>Fee (ETH)</th><th>Block</th><th>Conf.</th>
+          </tr>
+        </thead>
+        <tbody id="txBody">
+          <tr><td colspan="9" class="empty">Waiting for transactions…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Relay a signed transaction</h2>
+    <form id="relayForm">
+      <label for="rawTx">Signed raw transaction (hex) — signed in your wallet/tool, never here</label>
+      <textarea id="rawTx" rows="3" placeholder="0xf86c…" spellcheck="false"></textarea>
+      <button type="submit" id="relayBtn">Relay &amp; track</button>
+    </form>
+    <div class="msg" id="relayMsg">This page never sees or asks for a private key. Relayed transactions are the only ones that can ever show as <b>Submitted</b>.</div>
+  </div>
+</main>
+
+<footer>
+  API base: <span class="mono" id="apiBase"></span> — when this file is opened standalone,
+  point it at a running monitor with <span class="mono">?api=http://host:port</span>.
+  Data source: the monitor polls the chain RPC's block stream; it invents nothing —
+  a transaction with no receipt yet shows no fee rather than a guessed one.
+</footer>
+
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  var API = (params.get('api') || '').replace(/\/$/,'');
+  document.getElementById('apiBase').textContent = API || '(same origin)';
+
+  function $(id){ return document.getElementById(id); }
+  function short(a){ return a ? a.slice(0,10) + '…' + a.slice(-6) : '—'; }
+  function gwei(wei){
+    if(wei == null) return '—';
+    var g = Number(BigInt(wei)) / 1e9;
+    return (Math.round(g * 1000) / 1000).toString();
+  }
+  function chip(t){
+    if(t.success === false) return '<span class="chip failed">REVERTED</span>';
+    switch(t.status){
+      case 'submitted': return '<span class="chip submitted">SUBMITTED</span>';
+      case 'sequenced': return '<span class="chip sequenced">SEQUENCED</span>';
+      case 'confirmed': return '<span class="chip confirmed">CONFIRMED</span>';
+      case 'finalized': return '<span class="chip finalized">FINALIZED</span>' +
+        (t.finalizedIsEstimate ? ' <span class="est">est.</span>' : '');
+      default: return t.status;
+    }
+  }
+
+  function refresh(){
+    fetch(API + '/api/status').then(function(r){ return r.json(); }).then(function(s){
+      $('chainLabel').textContent = s.chainLabel + ' · RPC ' + s.rpcUrl +
+        (s.lastError ? ' · RPC error: ' + s.lastError : '');
+      $('stChain').textContent = s.chainId == null ? '—' : s.chainId;
+      $('stHead').textContent = s.headBlock == null ? '—' : s.headBlock;
+      $('stFin').textContent = s.finalizedBlock == null ? '—' :
+        s.finalizedBlock + (s.finalizedSource === 'estimate' ? ' est.' : '');
+      $('stLag').textContent = s.lagBlocks + ' blk';
+    }).catch(function(){ $('chainLabel').textContent = 'monitor unreachable'; });
+
+    fetch(API + '/api/txs?limit=50').then(function(r){ return r.json(); }).then(function(d){
+      var body = $('txBody');
+      if(!d.txs || !d.txs.length){
+        body.innerHTML = '<tr><td colspan="9" class="empty">No transactions tracked yet. Relay one below, or wait for blocks containing transactions.</td></tr>';
+        return;
+      }
+      body.innerHTML = d.txs.map(function(t){
+        return '<tr>' +
+          '<td>' + chip(t) + (t.relayed ? ' <span class="est">via relay</span>' : '') + '</td>' +
+          '<td class="mono">' + short(t.hash) + '</td>' +
+          '<td class="mono">' + short(t.from) + '</td>' +
+          '<td class="mono">' + short(t.to) + '</td>' +
+          '<td>' + (t.valueEth == null ? '—' : t.valueEth) + '</td>' +
+          '<td>' + gwei(t.effectiveGasPriceWei || t.gasPriceWei) + '</td>' +
+          '<td>' + (t.feeEth == null ? '—' : t.feeEth) + '</td>' +
+          '<td>' + (t.blockNumber == null ? '—' : t.blockNumber) + '</td>' +
+          '<td>' + t.confirmations + '</td>' +
+        '</tr>';
+      }).join('');
+    }).catch(function(){});
+  }
+
+  $('relayForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var raw = $('rawTx').value.trim();
+    var btn = $('relayBtn'), msg = $('relayMsg');
+    if(!raw){ msg.innerHTML = '<span class="err">Paste a signed raw transaction first.</span>'; return; }
+    btn.disabled = true;
+    fetch(API + '/api/relay', {
+      method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({ rawTx: raw })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      btn.disabled = false;
+      if(d.error){ msg.innerHTML = '<span class="err">Relay rejected: ' + d.error + '</span>'; return; }
+      msg.innerHTML = 'Relaying — hash <b class="mono">' + d.hash + '</b>. Watch it move Submitted → Sequenced → Confirmed in the table above.';
+      $('rawTx').value = '';
+      refresh();
+    }).catch(function(e){
+      btn.disabled = false;
+      msg.innerHTML = '<span class="err">Relay failed: ' + e.message + '</span>';
+    });
+  });
+
+  refresh();
+  setInterval(refresh, 2000);
+})();
+</script>
+</body>
+</html>
