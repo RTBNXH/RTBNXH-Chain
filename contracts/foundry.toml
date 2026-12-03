@@ -1,0 +1,19 @@
+# Foundry profile for the RTBNXH contracts — SECONDARY toolchain.
+# The primary suite remains Hardhat (test/rtbnxh.test.js, `npm test`).
+# This profile ports the same assertions to Solidity under test-foundry/
+# (`forge test`). Sources are shared with Hardhat (src/); build outputs are
+# kept separate (forge-out/, forge-cache/) so the two toolchains never
+# clobber each other.
+[profile.default]
+src = "src"
+test = "test-foundry"
+out = "forge-out"
+cache_path = "forge-cache"
+libs = ["lib", "node_modules"]
+solc = "0.8.28"
+optimizer = true
+optimizer_runs = 200
+remappings = [
+    "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+    "forge-std/=lib/forge-std/src/",
+]

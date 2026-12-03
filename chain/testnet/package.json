@@ -1,0 +1,16 @@
+{
+  "name": "rtbnxh-testnet-deployment",
+  "version": "1.0.0",
+  "description": "RTBNXH public testnet (Arbitrum Orbit L3 on Arbitrum Sepolia) \u2014 validated createRollup config + gated deployment script. Not deployed: funding gate.",
+  "main": "index.js",
+  "scripts": {
+    "build-config": "node build-config.js",
+    "deploy:dry-run": "node deploy-testnet.js --dry-run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@arbitrum/chain-sdk": "^0.28.0"
+  }
+}

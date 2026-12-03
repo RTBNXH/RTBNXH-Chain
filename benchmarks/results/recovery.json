@@ -1,0 +1,11 @@
+{
+  "label": "LOCAL SIMULATION",
+  "instance": "Anvil A on :8549, state file state-a/anvil-state.json (16.4 MB, 7,660 txs, head 313 at kill)",
+  "method": "kill process, relaunch with same --state file, poll every 25 ms until eth_blockNumber answers and eth_call totalSupply() returns exactly 21000000000000000000000000",
+  "rpcRespondingSec": 1.695,
+  "stateAvailableSec": 1.703,
+  "headBeforeKill": 313,
+  "headAtRecovery": 319,
+  "totalSupplyOkAfterRecovery": true,
+  "secondDataPoint": "chain/local-activation/ACTIVATION-REPORT.md restart test on :8547: node stopped at block 141, relaunched from its state file, resumed advancing (block 186 at last check) with totalSupply, founder vault, votes and inscription tx intact"
+}

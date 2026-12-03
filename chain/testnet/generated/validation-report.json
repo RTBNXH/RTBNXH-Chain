@@ -1,0 +1,124 @@
+{
+  "generatedAt": "2026-12-01T22:47:12.544Z",
+  "sdk": {
+    "name": "@arbitrum/chain-sdk",
+    "version": "0.28.0"
+  },
+  "parentChain": {
+    "name": "Arbitrum Sepolia",
+    "chainId": 421614,
+    "rpc": "https://sepolia-rollup.arbitrum.io/rpc",
+    "blockNumber": "334294173",
+    "gasPriceWei": "20050000",
+    "gasPriceGwei": 0.02005
+  },
+  "deployer": {
+    "address": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+    "balanceWei": "0",
+    "balanceEth": "0",
+    "roles": [
+      "owner",
+      "initialChainOwner",
+      "batchPoster",
+      "validator (testnet only — production separates these)"
+    ]
+  },
+  "proposedChainId": "782694",
+  "chainConfig": {
+    "chainId": 782694,
+    "homesteadBlock": 0,
+    "daoForkBlock": null,
+    "daoForkSupport": true,
+    "eip150Block": 0,
+    "eip150Hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "eip155Block": 0,
+    "eip158Block": 0,
+    "byzantiumBlock": 0,
+    "constantinopleBlock": 0,
+    "petersburgBlock": 0,
+    "istanbulBlock": 0,
+    "muirGlacierBlock": 0,
+    "berlinBlock": 0,
+    "londonBlock": 0,
+    "clique": {
+      "period": 0,
+      "epoch": 0
+    },
+    "arbitrum": {
+      "EnableArbOS": true,
+      "AllowDebugPrecompiles": false,
+      "DataAvailabilityCommittee": false,
+      "InitialArbOSVersion": 51,
+      "InitialChainOwner": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+      "GenesisBlockNum": 0,
+      "MaxCodeSize": 24576,
+      "MaxInitCodeSize": 49152
+    }
+  },
+  "createRollupParams": {
+    "config": {
+      "anyTrustFastConfirmer": "0x0000000000000000000000000000000000000000",
+      "bufferConfig": {
+        "threshold": "4294967296",
+        "max": "4294967296",
+        "replenishRateInBasis": "500"
+      },
+      "dataCostEstimate": "0",
+      "genesisAssertionState": {
+        "globalState": {
+          "bytes32Vals": [
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "u64Vals": [
+            "0",
+            "0"
+          ]
+        },
+        "machineStatus": 1,
+        "endHistoryRoot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "genesisInboxCount": "0",
+      "layerZeroBlockEdgeHeight": "67108864",
+      "layerZeroBigStepEdgeHeight": "524288",
+      "layerZeroSmallStepEdgeHeight": "8388608",
+      "numBigStepLevel": 1,
+      "wasmModuleRoot": "0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c",
+      "stakeToken": "0x980B62Da83eFf3D4576C647993b0c1D7faf17c73",
+      "baseStake": "1000000000000000000",
+      "miniStakeValues": [
+        "0",
+        "1",
+        "1"
+      ],
+      "loserStakeEscrow": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+      "confirmPeriodBlocks": "150",
+      "challengeGracePeriodBlocks": "14400",
+      "minimumAssertionPeriod": "75",
+      "validatorAfkBlocks": "201600",
+      "sequencerInboxMaxTimeVariation": {
+        "delayBlocks": "28800",
+        "futureBlocks": "300",
+        "delaySeconds": "345600",
+        "futureSeconds": "3600"
+      },
+      "chainId": "782694",
+      "owner": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+      "chainConfig": "{\"chainId\":782694,\"homesteadBlock\":0,\"daoForkBlock\":null,\"daoForkSupport\":true,\"eip150Block\":0,\"eip150Hash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"eip155Block\":0,\"eip158Block\":0,\"byzantiumBlock\":0,\"constantinopleBlock\":0,\"petersburgBlock\":0,\"istanbulBlock\":0,\"muirGlacierBlock\":0,\"berlinBlock\":0,\"londonBlock\":0,\"clique\":{\"period\":0,\"epoch\":0},\"arbitrum\":{\"EnableArbOS\":true,\"AllowDebugPrecompiles\":false,\"DataAvailabilityCommittee\":false,\"InitialArbOSVersion\":51,\"InitialChainOwner\":\"0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5\",\"GenesisBlockNum\":0,\"MaxCodeSize\":24576,\"MaxInitCodeSize\":49152}}"
+    },
+    "batchPosters": [
+      "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5"
+    ],
+    "validators": [
+      "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5"
+    ],
+    "nativeToken": "0x0000000000000000000000000000000000000000",
+    "deployFactoriesToL2": true,
+    "maxDataSize": "104857"
+  },
+  "callValueWei": "125000000000000000",
+  "callValueEth": "0.125",
+  "createRollupGasEstimate": null,
+  "createRollupGasError": "Cannot read properties of undefined (reading 'chain')",
+  "createRollupDeploymentCostEth": null
+}

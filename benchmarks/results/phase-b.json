@@ -1,0 +1,47 @@
+{
+  "phase": "B",
+  "label": "LOCAL SIMULATION",
+  "rpc": "http://127.0.0.1:8549",
+  "chainId": 31337,
+  "mining": "instant automine (no --block-time)",
+  "startedAt": "2026-12-01T22:57:12.503Z",
+  "inclusionInstant": {
+    "wallMs": {
+      "n": 50,
+      "p50": 7.08,
+      "p95": 75.97,
+      "p99": 81.31,
+      "max": 81.31,
+      "mean": 19.08
+    },
+    "blockDelta": {
+      "n": 50,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1,
+      "max": 1,
+      "mean": 1
+    }
+  },
+  "inscriptionGeneration": {
+    "inscriptionsSent": 250,
+    "blocksProduced": 250,
+    "generationSeconds": 10.3,
+    "headBlock": 300
+  },
+  "indexerSync": {
+    "seconds": 0.52,
+    "blocksScanned": 301,
+    "txsScanned": 300,
+    "blocksPerSec": 580,
+    "txsPerSec": 578.1,
+    "candidates": 250,
+    "valid": 250,
+    "duplicates": 0,
+    "malformed": 0,
+    "statsValidInscriptions": 250,
+    "statsDistinctOwners": 1,
+    "method": "scanRange() library call from indexer/src/indexer.js (unmodified sources); cli.js not used — it hard-rejects chain IDs other than 4663"
+  },
+  "finishedAt": "2026-12-01T22:57:26.403Z"
+}

@@ -1,0 +1,14 @@
+{
+  "phase": "B2-dense",
+  "label": "LOCAL SIMULATION",
+  "headBlock": 352,
+  "seconds": 0.93,
+  "blocksScanned": 353,
+  "txsScanned": 7660,
+  "blocksPerSec": 379.7,
+  "txsPerSec": 8240,
+  "candidates": 0,
+  "valid": 0,
+  "duplicates": 0,
+  "malformed": 0
+}
