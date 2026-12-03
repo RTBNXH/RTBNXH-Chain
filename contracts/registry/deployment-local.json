@@ -1,0 +1,21 @@
+{
+  "label": "LOCAL SIMULATION",
+  "network": "anvil8547",
+  "chainId": 31337,
+  "rpcUrl": "http://127.0.0.1:8547",
+  "registryAddress": "0x59F2f1fCfE2474fD5F0b9BA1E73ca90b143Eb8d0",
+  "deployTxHash": "0x995f321e58611e5505521afa5046ca59e7340e4f4ac84f8df3ff36fba9897cfe",
+  "deployBlock": 760,
+  "inscriptionId": "0xc7f12113f318cf26eda19992167b98b89dde266964ab45157a53619125778543",
+  "inscriptionBlock": 135,
+  "inscriptionCreator": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "contentHash": "0xf1eeea55b6c21a94a832e4b60a51e837e96055235eab835814bb0acff8157756",
+  "payloadBytes": 146,
+  "payloadMime": "text/html",
+  "appName": "RTBNXH Local App 001",
+  "appType": "text/html",
+  "version": "1.0.0",
+  "registerTxHash": "0x3762bf02238804d18d4d81be1a60aa66958d2fd74c8acb1ad605a4fa6869513c",
+  "registerBlock": 761,
+  "registeredBy": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+}

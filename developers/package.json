@@ -1,0 +1,10 @@
+{
+  "name": "rtbnxh-developers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RTBNXH developer ecosystem: JavaScript SDK, runnable examples, project templates, and a local/testnet faucet. Local development only — chain ID 31337 examples are the placeholder devnet.",
+  "type": "commonjs",
+  "dependencies": {
+    "ethers": "6.16.0"
+  }
+}

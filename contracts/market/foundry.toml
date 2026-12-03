@@ -1,0 +1,24 @@
+# Foundry profile for the RTBNXH market contracts — SECONDARY toolchain,
+# mirroring hardhat.config.js (solc 0.8.28, optimizer 200 runs, viaIR —
+# the router's liquidity functions exceed the legacy codegen stack limit
+# without it). The primary suite remains Hardhat (test/*.test.js,
+# `npm test`). This profile exists for the Phase 5 fuzz/invariant suites
+# under test-foundry/ (`forge test`). Sources are shared with Hardhat
+# (src/); build outputs are kept separate (forge-out/, forge-cache/).
+# Requires dependencies in node_modules/ (`npm ci`) for the OpenZeppelin
+# remapping, and the sibling contracts project's forge-std checkout.
+[profile.default]
+src = "src"
+test = "test-foundry"
+out = "forge-out"
+cache_path = "forge-cache"
+libs = ["lib", "node_modules"]
+allow_paths = ["../lib"]
+solc = "0.8.28"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+remappings = [
+    "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+    "forge-std/=../lib/forge-std/src/",
+]

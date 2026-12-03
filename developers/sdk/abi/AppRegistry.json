@@ -1,0 +1,538 @@
+{
+  "contractName": "AppRegistry",
+  "source": "contracts/registry/src/AppRegistry.sol",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "AlreadyRegistered",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "EmptyName",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        }
+      ],
+      "name": "NotRecordOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "NotRegistered",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        }
+      ],
+      "name": "NotRegistrant",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAddress",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroContentHash",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroInscriptionId",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        }
+      ],
+      "name": "AppRecordTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "registeredBy",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "contentHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "appType",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "versionMajor",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "versionMinor",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "versionPatch",
+          "type": "uint256"
+        }
+      ],
+      "name": "AppRegistered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "updatedBy",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "versionIndex",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "contentHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "versionMajor",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "versionMinor",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "versionPatch",
+          "type": "uint256"
+        }
+      ],
+      "name": "AppUpdated",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "creator",
+          "type": "address"
+        }
+      ],
+      "name": "appsByCreator",
+      "outputs": [
+        {
+          "internalType": "bytes32[]",
+          "name": "",
+          "type": "bytes32[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "creator",
+          "type": "address"
+        }
+      ],
+      "name": "appsByCreatorCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getApp",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "registeredBy",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "recordOwner",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "registeredAt",
+              "type": "uint256"
+            },
+            {
+              "internalType": "string",
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "appType",
+              "type": "string"
+            },
+            {
+              "internalType": "bool",
+              "name": "exists",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct AppRegistry.AppRecord",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        }
+      ],
+      "name": "getVersion",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "contentHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint256",
+              "name": "versionMajor",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "versionMinor",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "versionPatch",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "recordedAt",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "recordedBy",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct AppRegistry.VersionRecord",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "isRegistered",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "latestVersion",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "contentHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint256",
+              "name": "versionMajor",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "versionMinor",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "versionPatch",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "recordedAt",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "recordedBy",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct AppRegistry.VersionRecord",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "contentHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "appType",
+          "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "versionMajor",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "versionMinor",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "versionPatch",
+          "type": "uint256"
+        }
+      ],
+      "name": "registerApp",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferAppRecord",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "newContentHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "versionMajor",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "versionMinor",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "versionPatch",
+          "type": "uint256"
+        }
+      ],
+      "name": "updateApp",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "inscriptionId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "versionCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x60808060405234601557610d7d908161001b8239f35b600080fdfe6080604052600436101561001257600080fd5b60003560e01c80631fd405d71461098057806327258b221461094c57806342c71f1d146108285780636d3691df146103fc5780638dbc5e7614610342578063af904a0614610307578063c39e4d22146102db578063e44cc809146102a1578063e9e10752146101d45763f9ebd50f1461008a57600080fd5b346101cf5760a03660031901126101cf576004356024356044359160643560843590826000526000602052604060002060ff600582015416156101ba57546001600160a01b031633036101a1578315610190578260005260016020526101216040600020604051906100fb82610ade565b8682528760208301528360408301528460608301524260808301523360a0830152610c16565b82600052600160205260406000205494600019860195861161017a576040519485526020850152604084015260608301527f9fa508221271df7e4a49a74166d8381f7502d636b66ec8c70c06f0390cd53a1760803393a4005b634e487b7160e01b600052601160045260246000fd5b636abf878960e11b60005260046000fd5b82630f5e455b60e11b6000526004523360245260446000fd5b83634660068b60e11b60005260045260246000fd5b600080fd5b346101cf5760203660031901126101cf576004356101f0610cc7565b5080600052600060205260ff600560406000200154161561028d57600052600160205260406000208054600019810190811161017a5761023661023c9161028993610bfa565b50610cf8565b6040519182918291909160a060c0820193805183526020810151602084015260408101516040840152606081015160608401526080810151608084015281600180821b0391015116910152565b0390f35b634660068b60e11b60005260045260246000fd5b346101cf5760203660031901126101cf576001600160a01b036102c2610a59565b1660005260026020526020604060002054604051908152f35b346101cf5760203660031901126101cf5760043560005260016020526020604060002054604051908152f35b346101cf5760403660031901126101cf57610320610cc7565b50600435600052600160205261028961023c6102366024356040600020610bfa565b346101cf5760203660031901126101cf576001600160a01b03610363610a59565b16600052600260205260406000206040518060208354918281520190819360005260206000209060005b8181106103e657505050816103a3910382610afa565b6040519182916020830190602084525180915260408301919060005b8181106103cd575050500390f35b82518452859450602093840193909201916001016103bf565b825484526020909301926001928301920161038d565b346101cf5760e03660031901126101cf5760243560043560443567ffffffffffffffff81116101cf57610433903690600401610ab0565b909260643567ffffffffffffffff81116101cf57610455903690600401610ab0565b6084359560c4359260a4359287156108175785156101905786156108065787600052600060205260ff600560406000200154166107f15760008881526020819052604090208054336001600160a01b0319918216811783556001830180549092161790554260028201556003810167ffffffffffffffff891161066a576104dc8154610b1c565b601f81116107a9575b50886000601f82116001146107465760009161073b575b508960011b906000198b60031b1c19161790555b600481019067ffffffffffffffff831161066a5761052e8254610b1c565b601f81116106f3575b5060009183601f811160011461068b57600593600091610680575b508460011b906000198660031b1c19161790555b01600160ff198254161790558760005260016020526105b660406000206040519061059082610ade565b8882528b60208301528660408301528760608301524260808301523360a0830152610c16565b336000526002602052604060002092835490600160401b82101561066a5760018201808655821015610654577fb5a73895b04ab2f4e9381a968c01dc7b1e5058ed6a2e65ca84ad88e0da16f926988a61062e9361063c976000526020600020015560405198895260c060208a015260c0890191610ca6565b918683036040880152610ca6565b956060840152608083015260a08201528033940390a3005b634e487b7160e01b600052603260045260246000fd5b634e487b7160e01b600052604160045260246000fd5b90508501358d610552565b50808352602083208385601f1981165b8087106106d55760059650106106bb575b5050600184811b019055610566565b860135600019600387901b60f8161c191690558c806106ac565b8883013584556020968701966001909401939092019187915061069b565b826000526020600020601f850160051c81019160208610610731575b601f0160051c01905b8181106107255750610537565b60008155600101610718565b909150819061070f565b90508501358c6104fc565b8281526020812091508a601f198116825b81811061078e575010610774575b5050600189811b019055610510565b86013560001960038c901b60f8161c191690558b80610765565b8984013585556001909401936020938401938e935001610757565b816000526020600020601f8b0160051c81019160208c106107e7575b601f0160051c01905b8181106107db57506104e5565b600081556001016107ce565b90915081906107c5565b87633be57b3960e11b60005260045260246000fd5b632ef1310560e01b60005260046000fd5b63013cb82960e71b60005260046000fd5b346101cf5760203660031901126101cf57600060a060405161084981610ade565b8281528260208201528260408201526060808201526060608082015201526004356000526000602052604060002060405161088381610ade565b81546001600160a01b03908116825260018301541660208201908152600283015460408301908152909261093f9061092c6108c060038301610b56565b6060860190815260ff60056108d760048601610b56565b94608089019586520154169460a0870195151586526040519788976020895260018060a01b03905116602089015260018060a01b0390511660408801525160608701525160c0608087015260e0860190610a6f565b9051848203601f190160a0860152610a6f565b9051151560c08301520390f35b346101cf5760203660031901126101cf576004356000526000602052602060ff600560406000200154166040519015158152f35b346101cf5760403660031901126101cf576024356001600160a01b03811690600435908290036101cf57806000526000602052604060002060ff60058201541615610a445760010180546001600160a01b0316919033839003610a2b578315610a1a5780546001600160a01b031916841790557f6d2d726f6a61597c71e0b3bd3516ae99b5b7ba9cace0bf0bee575f1c848e63d8600080a4005b63d92e233d60e01b60005260046000fd5b50631573eb1360e11b6000526004523360245260446000fd5b50634660068b60e11b60005260045260246000fd5b600435906001600160a01b03821682036101cf57565b919082519283825260005b848110610a9b575050826000602080949584010152601f8019910116010190565b80602080928401015182828601015201610a7a565b9181601f840112156101cf5782359167ffffffffffffffff83116101cf57602083818601950101116101cf57565b60c0810190811067ffffffffffffffff82111761066a57604052565b90601f8019910116810190811067ffffffffffffffff82111761066a57604052565b90600182811c92168015610b4c575b6020831014610b3657565b634e487b7160e01b600052602260045260246000fd5b91607f1691610b2b565b9060405191826000825492610b6a84610b1c565b8084529360018116908115610bd85750600114610b91575b50610b8f92500383610afa565b565b90506000929192526020600020906000915b818310610bbc575050906020610b8f9282010138610b82565b6020919350806001915483858901015201910190918492610ba3565b905060209250610b8f94915060ff191682840152151560051b82010138610b82565b8054821015610654576000526006602060002091020190600090565b8054600160401b81101561066a57610c3391600182018155610bfa565b919091610c9057805182556020810151600183015560408101516002830155606081015160038301556080810151600483015560a0015160059190910180546001600160a01b0319166001600160a01b0392909216919091179055565b634e487b7160e01b600052600060045260246000fd5b908060209392818452848401376000828201840152601f01601f1916010190565b60405190610cd482610ade565b600060a0838281528260208201528260408201528260608201528260808201520152565b90604051610d0581610ade565b82548152600183015460208201526002830154604082015260038301546060820152600483015460808201526005909201546001600160a01b031660a083015256fea26469706673582212207dc56c6202f064e7f4d281e519b422eccfb1d023c26568edade421be2aeea67464736f6c634300081c0033"
+}
