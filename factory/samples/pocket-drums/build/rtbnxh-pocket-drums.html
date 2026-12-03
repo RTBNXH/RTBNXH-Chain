@@ -1,0 +1,310 @@
+<!--
+  RTBNXH Pocket Drums — an RTBNXH ecosystem application (single-file inscription build)
+  name: RTBNXH Pocket Drums
+  type: audio
+  version: 1.0.0
+  creator: 0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5
+  content-sha256: b8faa865cb781b7dc06df2b2b3fdc09d41fb0c0af3f732f8d9b4409e4f6bee76
+  built-by: RTBNXH Application Factory (factory/factory.js)
+  rules: fully self-contained; no external requests; inscribable (<= 65536 bytes decoded)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTBNXH Pocket Drums</title>
+<style>
+  :root { --bg:#0d0d0f; --panel:#17171b; --line:#2c2c33; --ink:#f2f2f4; --dim:#9a9aa5; --red:#e5322d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:14px 16px 10px; border-bottom:2px solid var(--red); }
+  header h1 { margin:0; font-size:20px; letter-spacing:.4px; }
+  header p { margin:4px 0 0; color:var(--dim); font-size:12px; }
+  main { padding:14px 16px 20px; max-width:720px; margin:0 auto; }
+  #app { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  #selftest-status { margin-top:12px; font-size:12px; color:var(--dim); }
+  button { background:var(--red); color:#fff; border:0; border-radius:6px; padding:8px 14px; font-weight:600; cursor:pointer; }
+  button.secondary { background:#26262d; color:var(--ink); border:1px solid var(--line); }
+  input[type="range"] { accent-color: var(--red); }
+</style>
+</head>
+<body>
+<header>
+  <h1>RTBNXH Pocket Drums</h1>
+  <p>A pocket drum machine for RTBNXH: 8 steps, three synthesized Web Audio voices (kick, snare, hat), play/stop and tempo control. No samples, no network, one file. &middot; v1.0.0 &middot; by 0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5</p>
+</header>
+<main>
+  <div id="app">
+<div class="pd">
+  <div class="pd-controls">
+    <button id="pd-play" type="button">Play</button>
+    <label class="pd-tempo-label">Tempo
+      <input id="pd-tempo" type="range" min="60" max="180" step="1" value="120">
+      <span id="pd-bpm">120</span> BPM
+    </label>
+  </div>
+  <div id="pd-grid" aria-label="step grid"></div>
+  <p class="pd-hint">Tap steps to toggle them. Kick, snare and hat are synthesized live with Web Audio &mdash; no samples, no files.</p>
+</div>
+<style>
+  .pd-controls { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:12px; }
+  .pd-tempo-label { font-size:13px; color:var(--dim); display:flex; align-items:center; gap:8px; }
+  #pd-bpm { color:var(--ink); font-weight:700; min-width:2ch; text-align:right; }
+  #pd-grid { display:flex; flex-direction:column; gap:6px; }
+  .pd-row { display:flex; align-items:center; gap:6px; }
+  .pd-row-name { width:52px; font-size:12px; color:var(--dim); text-transform:uppercase; letter-spacing:.6px; }
+  .pd-step { flex:1; height:34px; padding:0; background:#26262d; border:1px solid var(--line); border-radius:6px; }
+  .pd-step.on { background:#5a1512; border-color:var(--red); }
+  .pd-step.now { outline:2px solid #fff; outline-offset:-2px; }
+  .pd-hint { color:var(--dim); font-size:12px; margin:12px 0 0; }
+</style>
+
+  </div>
+  <div id="selftest-status">self-test: not run yet</div>
+</main>
+<script>
+'use strict';
+/* RTBNXH app shell: provides the ecosystem self-test hook. The application
+   implementation (injected by the factory below) registers itself as
+   window.__APP_IMPL__ = { name, voices?, selftest(ctx) -> {checks:[{name,pass,detail}] } }. */
+window.__APP_META__ = {
+  name: 'RTBNXH Pocket Drums', type: 'audio', version: '1.0.0', creator: '0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5'
+};
+window.__APP_SELFTEST__ = function () {
+  var checks = [];
+  function ck(name, pass, detail) { checks.push({ name: name, pass: !!pass, detail: String(detail == null ? '' : detail) }); }
+  ck('meta present', !!(window.__APP_META__ && window.__APP_META__.name), window.__APP_META__ && window.__APP_META__.name);
+  ck('app mount present', !!document.getElementById('app'), '#app');
+  ck('implementation registered', !!window.__APP_IMPL__, window.__APP_IMPL__ ? 'yes' : 'missing __APP_IMPL__');
+  var impl = { checks: [], stubbed: [] };
+  if (window.__APP_IMPL__ && typeof window.__APP_IMPL__.selftest === 'function') {
+    try { impl = window.__APP_IMPL__.selftest() || impl; }
+    catch (e) { ck('implementation self-test runs', false, e && e.message); }
+  }
+  (impl.checks || []).forEach(function (c) { ck(c.name, c.pass, c.detail); });
+  var pass = checks.every(function (c) { return c.pass; });
+  var el = document.getElementById('selftest-status');
+  if (el) el.textContent = 'self-test: ' + (pass ? 'PASS' : 'FAIL') + ' (' + checks.filter(function(c){return c.pass;}).length + '/' + checks.length + ' checks)';
+  return { pass: pass, app: window.__APP_META__.name, version: window.__APP_META__.version, checks: checks, stubbed: impl.stubbed || [] };
+};
+</script>
+<script>
+'use strict';
+/* RTBNXH Pocket Drums — Web Audio 8-step drum machine.
+   Kick / snare / hat are synthesized from oscillators and noise; there are
+   no audio files and no network calls. When no Web Audio API exists
+   (e.g. the jsdom test harness), a minimal stub context is used so the
+   exact same voice and scheduler code paths run; the self-test reports
+   that the context was stubbed. */
+(function () {
+  'use strict';
+
+  /* ---- minimal Web Audio stub (only when the real API is absent) ---- */
+  function FakeParam(v) { this.value = v; }
+  FakeParam.prototype.setValueAtTime = function (v) { this.value = v; return this; };
+  FakeParam.prototype.linearRampToValueAtTime = function (v) { this.value = v; return this; };
+  FakeParam.prototype.exponentialRampToValueAtTime = function (v) { this.value = v; return this; };
+  function FakeNode(kind) {
+    this.kind = kind; this.connections = [];
+    this.gain = new FakeParam(1); this.frequency = new FakeParam(440);
+    this.Q = new FakeParam(1); this.type = ''; this.buffer = null;
+  }
+  FakeNode.prototype.connect = function (dest) { this.connections.push(dest); return dest; };
+  FakeNode.prototype.start = function () {}; FakeNode.prototype.stop = function () {};
+  function FakeAudioContext() {
+    this.currentTime = 0; this.sampleRate = 44100; this.state = 'running';
+    this.destination = new FakeNode('destination');
+  }
+  FakeAudioContext.prototype.createOscillator = function () { return new FakeNode('oscillator'); };
+  FakeAudioContext.prototype.createGain = function () { return new FakeNode('gain'); };
+  FakeAudioContext.prototype.createBiquadFilter = function () { return new FakeNode('filter'); };
+  FakeAudioContext.prototype.createBufferSource = function () { return new FakeNode('bufferSource'); };
+  FakeAudioContext.prototype.createBuffer = function (ch, len) {
+    var data = new Float32Array(len);
+    return { getChannelData: function () { return data; } };
+  };
+  FakeAudioContext.prototype.resume = function () { return Promise.resolve(); };
+
+  /* ---- state ---- */
+  var PD = {
+    ctx: null, stubbed: false, noiseBuf: null,
+    playing: false, step: 0, bpm: 120, timer: null,
+    pattern: {
+      kick:  [1, 0, 0, 0, 1, 0, 0, 0],
+      snare: [0, 0, 1, 0, 0, 0, 1, 0],
+      hat:   [1, 0, 1, 0, 1, 0, 1, 0]
+    }
+  };
+
+  function getCtx() {
+    if (PD.ctx) return PD.ctx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) { PD.ctx = new AC(); PD.stubbed = false; }
+    else { PD.ctx = new FakeAudioContext(); PD.stubbed = true; }
+    return PD.ctx;
+  }
+
+  function noiseBuffer(ctx) {
+    if (PD.noiseBuf) return PD.noiseBuf;
+    var len = Math.floor(ctx.sampleRate * 0.5);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    PD.noiseBuf = buf;
+    return buf;
+  }
+
+  /* ---- voices: each returns the array of nodes it built ---- */
+  function voiceKick(ctx, t) {
+    var osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(150, t);
+    osc.frequency.exponentialRampToValueAtTime(40, t + 0.12);
+    g.gain.setValueAtTime(0.9, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(t); osc.stop(t + 0.25);
+    return [osc, g];
+  }
+  function voiceSnare(ctx, t) {
+    var noise = ctx.createBufferSource(); noise.buffer = noiseBuffer(ctx);
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.7, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+    noise.connect(bp); bp.connect(g); g.connect(ctx.destination);
+    noise.start(t); noise.stop(t + 0.2);
+    var osc = ctx.createOscillator(), og = ctx.createGain();
+    osc.type = 'triangle'; osc.frequency.value = 190;
+    og.gain.setValueAtTime(0.4, t);
+    og.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+    osc.connect(og); og.connect(ctx.destination);
+    osc.start(t); osc.stop(t + 0.1);
+    return [noise, bp, g, osc, og];
+  }
+  function voiceHat(ctx, t) {
+    var noise = ctx.createBufferSource(); noise.buffer = noiseBuffer(ctx);
+    var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7000;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.32, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+    noise.connect(hp); hp.connect(g); g.connect(ctx.destination);
+    noise.start(t); noise.stop(t + 0.06);
+    return [noise, hp, g];
+  }
+  PD.voices = { kick: voiceKick, snare: voiceSnare, hat: voiceHat };
+
+  /* ---- scheduler: one tick plays the current step, then advances ---- */
+  PD.tick = function () {
+    var ctx = getCtx();
+    var t = ctx.currentTime + 0.01;
+    var s = PD.step;
+    if (PD.pattern.kick[s]) voiceKick(ctx, t);
+    if (PD.pattern.snare[s]) voiceSnare(ctx, t);
+    if (PD.pattern.hat[s]) voiceHat(ctx, t);
+    markNow(s);
+    PD.step = (PD.step + 1) % 8;
+    return s;
+  };
+  function stepMs() { return 60000 / PD.bpm / 2; } /* 8th notes */
+  PD.play = function () {
+    var ctx = getCtx();
+    if (ctx.resume) ctx.resume();
+    if (PD.playing) return;
+    PD.playing = true;
+    PD.timer = setInterval(PD.tick, stepMs());
+    setPlayLabel();
+  };
+  PD.stop = function () {
+    PD.playing = false;
+    if (PD.timer) clearInterval(PD.timer);
+    PD.timer = null;
+    markNow(-1);
+    setPlayLabel();
+  };
+
+  /* ---- UI ---- */
+  var rowEls = {};
+  function buildGrid() {
+    var grid = document.getElementById('pd-grid');
+    if (!grid) return;
+    ['kick', 'snare', 'hat'].forEach(function (voice) {
+      var row = document.createElement('div'); row.className = 'pd-row';
+      var name = document.createElement('span'); name.className = 'pd-row-name'; name.textContent = voice;
+      row.appendChild(name);
+      rowEls[voice] = [];
+      for (var s = 0; s < 8; s++) {
+        (function (v, step) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'pd-step' + (PD.pattern[v][step] ? ' on' : '');
+          b.setAttribute('aria-label', v + ' step ' + (step + 1));
+          b.addEventListener('click', function () {
+            PD.pattern[v][step] = PD.pattern[v][step] ? 0 : 1;
+            b.className = 'pd-step' + (PD.pattern[v][step] ? ' on' : '');
+            if (PD.pattern[v][step]) PD.voices[v](getCtx(), getCtx().currentTime + 0.01);
+          });
+          rowEls[v].push(b); row.appendChild(b);
+        })(voice, s);
+      }
+      grid.appendChild(row);
+    });
+  }
+  function markNow(step) {
+    Object.keys(rowEls).forEach(function (v) {
+      rowEls[v].forEach(function (b, i) {
+        b.classList.toggle('now', i === step);
+      });
+    });
+  }
+  function setPlayLabel() {
+    var b = document.getElementById('pd-play');
+    if (b) b.textContent = PD.playing ? 'Stop' : 'Play';
+  }
+  function wire() {
+    buildGrid();
+    var play = document.getElementById('pd-play');
+    if (play) play.addEventListener('click', function () { PD.playing ? PD.stop() : PD.play(); });
+    var tempo = document.getElementById('pd-tempo');
+    if (tempo) tempo.addEventListener('input', function () {
+      PD.bpm = parseInt(tempo.value, 10) || 120;
+      var out = document.getElementById('pd-bpm');
+      if (out) out.textContent = String(PD.bpm);
+      if (PD.playing) { clearInterval(PD.timer); PD.timer = setInterval(PD.tick, stepMs()); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
+
+  /* ---- implementation self-test (run by the shell's __APP_SELFTEST__) ---- */
+  window.__APP_IMPL__ = {
+    name: 'RTBNXH Pocket Drums',
+    selftest: function () {
+      var checks = [];
+      function ck(n, p, d) { checks.push({ name: n, pass: !!p, detail: String(d == null ? '' : d) }); }
+      var ctx = null;
+      try { ctx = getCtx(); } catch (e) { /* reported below */ }
+      ck('AudioContext creation path exists', !!ctx, PD.stubbed ? 'stub AudioContext (no Web Audio in this environment)' : 'real AudioContext');
+      ['kick', 'snare', 'hat'].forEach(function (v) {
+        try {
+          var nodes = PD.voices[v](ctx, ctx.currentTime);
+          var wired = nodes.length > 0 && nodes[nodes.length - 1].connections.indexOf(ctx.destination) !== -1;
+          ck('voice ' + v + ' produces a node graph', wired, nodes.length + ' nodes, tail connected to destination');
+        } catch (e) { ck('voice ' + v + ' produces a node graph', false, e && e.message); }
+      });
+      var before = PD.step;
+      PD.tick(); PD.tick();
+      ck('step scheduler advances', PD.step === (before + 2) % 8, 'step ' + before + ' -> ' + PD.step + ' after 2 ticks');
+      ck('pattern is 8 steps x 3 voices',
+        ['kick', 'snare', 'hat'].every(function (v) { return PD.pattern[v].length === 8; }), 'kick/snare/hat rows');
+      ck('tempo control present and settable', !!document.getElementById('pd-tempo') && PD.bpm >= 60 && PD.bpm <= 180, 'bpm=' + PD.bpm);
+      ck('play/stop controls present', !!document.getElementById('pd-play'), '#pd-play');
+      return { checks: checks, stubbed: PD.stubbed ? ['AudioContext (environment has no Web Audio API; stub node graph used)'] : [] };
+    }
+  };
+  window.__POCKET_DRUMS__ = PD;
+})();
+
+</script>
+</body>
+</html>

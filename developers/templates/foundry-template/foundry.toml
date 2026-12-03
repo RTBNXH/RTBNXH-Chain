@@ -1,0 +1,19 @@
+# RTBNXH Foundry template.
+# The chain ID is NOT final: 31337 below is the local devnet's labeled
+# placeholder. Set YOUR_CHAIN_ID / YOUR_RPC_URL for a real network when
+# one exists — never invent a production chain ID.
+[profile.default]
+src = "src"
+out = "out"
+test = "test"
+solc_version = "0.8.28"
+optimizer = true
+optimizer_runs = 200
+
+[rpc_endpoints]
+rtbnxh_local = "http://127.0.0.1:8545"
+# rtbnxh = "${YOUR_RPC_URL}"
+
+[etherscan]
+# Contract verification targets the network's Blockscout instance once a
+# real network exists; its URL is an OWNER_DECISION, not invented here.

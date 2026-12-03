@@ -1,0 +1,48 @@
+# RTBNXH — Prometheus scrape configuration
+# Nitro exposes go-ethereum-style metrics on its metrics server
+# (--metrics-server.port=6070) at /debug/metrics/prometheus.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["prometheus:9090"]
+
+  # Sequencer + validator + batch poster (single launch node).
+  - job_name: nitro-node
+    metrics_path: /debug/metrics/prometheus
+    static_configs:
+      - targets: ["nitro-node:6070"]
+        labels:
+          role: sequencer-validator
+
+  # Archive/RPC node — only present when the "rpc-node" compose profile runs.
+  # Prometheus simply reports this target down while the profile is off;
+  # that is expected at launch size, not an alert condition by itself.
+  - job_name: nitro-rpc
+    metrics_path: /debug/metrics/prometheus
+    static_configs:
+      - targets: ["nitro-rpc:6070"]
+        labels:
+          role: archive-rpc
+
+  # Blockscout backend exposes application metrics on its API port.
+  - job_name: blockscout
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["blockscout:4000"]
+
+  # Indexer database health/size. The exporter only covers indexer-db.
+  # To watch the Blockscout database too, add a second exporter service
+  # with DATA_SOURCE_NAME pointed at blockscout-db and a target here.
+  - job_name: postgres-indexer
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+
+  - job_name: grafana
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["grafana:3000"]

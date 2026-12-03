@@ -1,0 +1,17 @@
+{
+  "name": "rtbnxh-hardhat-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hardhat template for building on RTBNXH. Local development only; chain ID 31337 is the devnet placeholder.",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "3.1.0",
+    "chai": "4.5.0",
+    "ethers": "6.16.0",
+    "hardhat": "2.28.6",
+    "@nomicfoundation/hardhat-chai-matchers": "2.1.0"
+  }
+}

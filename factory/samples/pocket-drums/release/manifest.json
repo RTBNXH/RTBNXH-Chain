@@ -1,0 +1,46 @@
+{
+  "name": "RTBNXH Pocket Drums",
+  "slug": "rtbnxh-pocket-drums",
+  "type": "audio",
+  "version": "1.0.0",
+  "description": "A pocket drum machine for RTBNXH: 8 steps, three synthesized Web Audio voices (kick, snare, hat), play/stop and tempo control. No samples, no network, one file.",
+  "features": [
+    "8-step sequencer with toggleable steps per voice",
+    "Kick, snare and hat synthesized live with Web Audio (oscillators + filtered noise)",
+    "Play/stop transport",
+    "Tempo control, 60-180 BPM (8th-note steps)",
+    "Built-in self-test via window.__APP_SELFTEST__"
+  ],
+  "creator": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+  "file": "rtbnxh-pocket-drums.html",
+  "mimeType": "text/html",
+  "sha256": "b8faa865cb781b7dc06df2b2b3fdc09d41fb0c0af3f732f8d9b4409e4f6bee76",
+  "bytes": 14370,
+  "capBytes": 65536,
+  "hashRule": "sha256 over file bytes with the header content-sha256 token replaced by UNSIGNED",
+  "builtAt": "2026-12-01T22:54:44.707Z",
+  "builtBy": "RTBNXH Application Factory v1.0.0",
+  "testResults": {
+    "passed": 7,
+    "total": 7,
+    "selftestPassed": true,
+    "selftestStubbed": [
+      "AudioContext (environment has no Web Audio API; stub node graph used)"
+    ]
+  },
+  "securityResults": {
+    "passed": 9,
+    "total": 9
+  },
+  "status": "OWNER_APPROVED",
+  "approvalGate": "OWNER-APPROVAL-GATED: the factory stops here. It never inscribes, registers, or publishes. Inscription and registration happen only after explicit owner approval, outside this pipeline. APPROVED 2026-12-02: owner (Ivan) approved this app in chat on 2026-12-02. Inscription and registration proceed at network launch, outside this pipeline.",
+  "approval": {
+    "approvedBy": "owner (Ivan)",
+    "approvedAt": "2026-12-02",
+    "approvalSource": "owner instruction in chat, 2026-12-02"
+  },
+  "launchQueue": {
+    "position": 1,
+    "note": "FIRST in the inscription queue for the RTBNXH testnet launch — to be inscribed and registered immediately after the deployment battery, per the WS10-proven flow."
+  }
+}

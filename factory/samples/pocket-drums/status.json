@@ -1,0 +1,53 @@
+{
+  "app": "RTBNXH Pocket Drums",
+  "slug": "rtbnxh-pocket-drums",
+  "status": "OWNER_APPROVED",
+  "history": [
+    {
+      "stage": "INTAKE",
+      "ok": true,
+      "at": "2026-12-01T22:54:42.449Z"
+    },
+    {
+      "stage": "SCAFFOLD",
+      "ok": true,
+      "at": "2026-12-01T22:54:42.508Z"
+    },
+    {
+      "stage": "BUILD",
+      "ok": true,
+      "at": "2026-12-01T22:54:42.511Z"
+    },
+    {
+      "stage": "TEST",
+      "ok": true,
+      "at": "2026-12-01T22:54:44.704Z"
+    },
+    {
+      "stage": "SECURITY",
+      "ok": true,
+      "at": "2026-12-01T22:54:44.706Z"
+    },
+    {
+      "stage": "PACKAGE",
+      "ok": true,
+      "at": "2026-12-01T22:54:44.708Z"
+    },
+    {
+      "stage": "OWNER_APPROVAL",
+      "ok": true,
+      "at": "2026-12-02T13:16:04.036Z"
+    }
+  ],
+  "sha256": "b8faa865cb781b7dc06df2b2b3fdc09d41fb0c0af3f732f8d9b4409e4f6bee76",
+  "bytes": 14370,
+  "approval": {
+    "approvedBy": "owner (Ivan)",
+    "approvedAt": "2026-12-02",
+    "approvalSource": "owner instruction in chat, 2026-12-02"
+  },
+  "launchQueue": {
+    "position": 1,
+    "note": "FIRST in the inscription queue for the RTBNXH testnet launch — to be inscribed and registered immediately after the deployment battery, per the WS10-proven flow."
+  }
+}

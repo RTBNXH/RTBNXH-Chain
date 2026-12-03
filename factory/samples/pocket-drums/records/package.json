@@ -1,0 +1,11 @@
+{
+  "stage": "PACKAGE",
+  "ok": true,
+  "at": "2026-12-01T22:54:44.708Z",
+  "releaseDir": "/home/hatch/workspace/rtbnxh-chain-build/repo/factory/samples/pocket-drums/release",
+  "files": [
+    "rtbnxh-pocket-drums.html",
+    "manifest.json",
+    "registration.json"
+  ]
+}

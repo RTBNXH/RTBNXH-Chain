@@ -1,0 +1,30 @@
+{
+  "appId": "rtbnxh-app-b8faa865cb781b7d",
+  "name": "RTBNXH Pocket Drums",
+  "type": "audio",
+  "version": "1.0.0",
+  "description": "A pocket drum machine for RTBNXH: 8 steps, three synthesized Web Audio voices (kick, snare, hat), play/stop and tempo control. No samples, no network, one file.",
+  "creator": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+  "contentSha256": "b8faa865cb781b7dc06df2b2b3fdc09d41fb0c0af3f732f8d9b4409e4f6bee76",
+  "bytes": 14370,
+  "mimeType": "text/html",
+  "compatibility": "single-file HTML; modern browser with Web Audio (for audio type); no external requests",
+  "testStatus": "passed 7/7",
+  "securityStatus": "passed 9/9",
+  "inscriptionId": null,
+  "inscriptionTx": null,
+  "network": "RTBNXH",
+  "status": "awaiting-inscription",
+  "requiresOwnerApproval": true,
+  "flow": "Owner approves -> the app file is inscribed (inscription is the source artifact) -> the inscription ID is recorded here -> this registration payload is submitted to the AppRegistry naming that inscription. This payload alone registers nothing.",
+  "approval": {
+    "status": "OWNER_APPROVED",
+    "approvedBy": "owner (Ivan)",
+    "approvedAt": "2026-12-02",
+    "approvalSource": "owner instruction in chat, 2026-12-02"
+  },
+  "launchQueue": {
+    "position": 1,
+    "note": "FIRST in the inscription queue for the RTBNXH testnet launch — to be inscribed and registered immediately after the deployment battery, per the WS10-proven flow."
+  }
+}

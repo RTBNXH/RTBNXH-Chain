@@ -1,0 +1,22 @@
+{
+  "stage": "INTAKE",
+  "ok": true,
+  "at": "2026-12-01T22:54:42.449Z",
+  "concept": {
+    "name": "RTBNXH Pocket Drums",
+    "type": "audio",
+    "description": "A pocket drum machine for RTBNXH: 8 steps, three synthesized Web Audio voices (kick, snare, hat), play/stop and tempo control. No samples, no network, one file.",
+    "features": [
+      "8-step sequencer with toggleable steps per voice",
+      "Kick, snare and hat synthesized live with Web Audio (oscillators + filtered noise)",
+      "Play/stop transport",
+      "Tempo control, 60-180 BPM (8th-note steps)",
+      "Built-in self-test via window.__APP_SELFTEST__"
+    ],
+    "creator": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+    "version": "1.0.0",
+    "codeFile": "src/app.js",
+    "bodyFile": "src/body.html",
+    "endpoints": []
+  }
+}

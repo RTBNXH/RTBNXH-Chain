@@ -1,0 +1,54 @@
+{
+  "stage": "SECURITY",
+  "ok": true,
+  "at": "2026-12-01T22:54:44.706Z",
+  "checks": [
+    {
+      "name": "no-eval",
+      "pass": true,
+      "detail": "eval( must not appear"
+    },
+    {
+      "name": "no-function-constructor",
+      "pass": true,
+      "detail": "new Function( must not appear"
+    },
+    {
+      "name": "no-external-script-src",
+      "pass": true,
+      "detail": "all scripts are inline"
+    },
+    {
+      "name": "no-external-stylesheet",
+      "pass": true,
+      "detail": "no <link> tags; all styles are inline"
+    },
+    {
+      "name": "no-external-media-src",
+      "pass": true,
+      "detail": "no remote media sources"
+    },
+    {
+      "name": "no-remote-resource-urls",
+      "pass": true,
+      "detail": "no http(s) src/href attributes"
+    },
+    {
+      "name": "no-network-calls-to-unconfigured-endpoints",
+      "pass": true,
+      "detail": "no fetch/XHR/WebSocket/EventSource/sendBeacon usage"
+    },
+    {
+      "name": "no-secret-storage",
+      "pass": true,
+      "detail": "no localStorage/sessionStorage writes"
+    },
+    {
+      "name": "no-dynamic-code-import",
+      "pass": true,
+      "detail": "no importScripts / remote dynamic import"
+    }
+  ],
+  "passed": 9,
+  "total": 9
+}

@@ -1,0 +1,191 @@
+# =============================================================================
+# RTBNXH — HIGH-AVAILABILITY overlay for infrastructure/docker-compose.yml
+# =============================================================================
+# STATUS: DESIGN-ONLY for a Docker host. This file is config-validated
+# (`docker compose config`) but has NEVER RUN — the authoring VM cannot
+# execute containers at all (see docs/phase5/ha-summary.md). First boot
+# on a real host is a rehearsal, not a launch.
+#
+# Usage (from infrastructure/):
+#   docker compose -f docker-compose.yml -f ha/docker-compose.ha.yml \
+#       --profile rpc-node --profile ha up -d
+#
+# What it adds on top of the base launch stack:
+#   1. nitro-rpc-2   — a SECOND independent read-replica RPC node
+#                      following the sequencer feed (the base stack's
+#                      nitro-rpc, profile "rpc-node", is the first).
+#   2. rpc-lb        — HAProxy in front of both replicas; the ONLY
+#                      public RPC/WS entry point in HA mode. Replica
+#                      ports stay unpublished (see `expose` notes).
+#   3. parent-rpc-proxy — the TESTED Node failover proxy
+#                      (ha/rpc-failover-proxy.js) pointed at two
+#                      parent-chain RPC providers. In HA mode set
+#                      PARENT_CHAIN_RPC_URL=http://parent-rpc-proxy:8550
+#                      in .env so every Nitro service inherits parent
+#                      RPC redundancy without config surgery.
+#   4. backup-cron   — sidecar running ha/backup-cron.sh daily:
+#                      pg_dump of both databases + replica volume tar,
+#                      14-day retention, checksums. (Design + schedule;
+#                      the restore DRILL is runbooks/restore-database.md
+#                      plus ha/backup-restore.md.)
+#
+# What it does NOT do: there is no second sequencer. Orbit's sequencer
+# is a single-writer role; HA for it is fast recovery + a warm standby
+# procedure (ha-design.md §3), not active-active. Nothing in this file
+# changes that, and nothing here should be described as a decentralized
+# or highly-available SEQUENCER — the HA claim covers the read path
+# (RPC/WS/explorer/indexer) only.
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # Second read replica. Mirrors base `nitro-rpc` flag-for-flag; only the
+  # identity (container/volume/ports) differs. Feed input is the
+  # sequencer's feed, same as replica 1 — replicas never talk to each
+  # other, so either can die without affecting the other.
+  # ---------------------------------------------------------------------------
+  nitro-rpc-2:
+    image: offchainlabs/nitro-node:${NITRO_IMAGE_TAG:-v3.9.4}
+    container_name: rtbnxh-nitro-rpc-2
+    restart: unless-stopped
+    profiles: ["ha"]
+    command:
+      - --parent-chain.connection.url=${PARENT_CHAIN_RPC_URL:?set PARENT_CHAIN_RPC_URL in .env}
+      - --parent-chain.blob-client.beacon-url=${PARENT_CHAIN_BEACON_URL:-}
+      - --chain.info-json=["/config/chain-info.json"]
+      - --chain.id=${RTBNXH_CHAIN_ID:?set RTBNXH_CHAIN_ID in .env}
+      - --node.feed.input.url=${SEQUENCER_FEED_URL:-ws://nitro-node:9642}
+      - --node.feed.output.enable=true
+      - --node.feed.output.port=9642
+      - --execution.rpc.addr=0.0.0.0
+      - --http.addr=0.0.0.0
+      - --http.port=8545
+      - --http.api=net,web3,eth
+      - --http.corsdomain=*
+      - --http.vhosts=*
+      - --ws.addr=0.0.0.0
+      - --ws.port=8546
+      - --ws.api=net,web3,eth
+      - --ws.origins=*
+      - --metrics
+      - --metrics-server.addr=0.0.0.0
+      - --metrics-server.port=6070
+    # No published ports: in HA mode all public traffic enters via
+    # rpc-lb. `expose` documents the container-network surface only.
+    expose:
+      - "8545"
+      - "8546"
+      - "9642"
+    volumes:
+      - nitro-rpc2-data:/home/user/.arbitrum
+      - ./config/nitro:/config:ro
+    depends_on:
+      nitro-node:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8545"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  # ---------------------------------------------------------------------------
+  # HAProxy load balancer — public RPC/WS entry point in HA mode.
+  # NOTE for the operator: when running HA mode, do NOT also publish the
+  # base nitro-rpc service's host ports (RPC_NODE_RPC_PORT etc.) outside
+  # a trusted network; the replicas are meant to be reachable only via
+  # this balancer and the internal container network.
+  # ---------------------------------------------------------------------------
+  rpc-lb:
+    image: haproxy:3.0-alpine
+    container_name: rtbnxh-rpc-lb
+    restart: unless-stopped
+    profiles: ["ha"]
+    volumes:
+      - ./ha/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "${HA_RPC_PORT:-8545}:8545"
+      - "${HA_WS_PORT:-8546}:8546"
+      - "127.0.0.1:${HA_PROXY_STATS_PORT:-8404}:8404"
+    depends_on:
+      - nitro-rpc
+      - nitro-rpc-2
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8404/stats"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # ---------------------------------------------------------------------------
+  # Parent-chain RPC redundancy. Runs the same zero-dependency failover
+  # proxy that is TESTED locally (ha/FAILOVER-TEST.md), pointed at two
+  # independent parent RPC providers. Nitro itself accepts only one
+  # parent URL; in HA mode that URL is this proxy.
+  # ---------------------------------------------------------------------------
+  parent-rpc-proxy:
+    image: node:22-alpine
+    container_name: rtbnxh-parent-rpc-proxy
+    restart: unless-stopped
+    profiles: ["ha"]
+    command: ["node", "/app/rpc-failover-proxy.js"]
+    environment:
+      RPC_UPSTREAMS: "${PARENT_CHAIN_RPC_URL_PRIMARY:?set PARENT_CHAIN_RPC_URL_PRIMARY in .env},${PARENT_CHAIN_RPC_URL_FALLBACK:?set PARENT_CHAIN_RPC_URL_FALLBACK in .env}"
+      RPC_PROXY_PORT: "8550"
+      HEALTH_INTERVAL_MS: "${PARENT_PROXY_HEALTH_INTERVAL_MS:-2000}"
+      HEALTH_TIMEOUT_MS: "${PARENT_PROXY_HEALTH_TIMEOUT_MS:-1500}"
+      FAILBACK_CHECKS: "${PARENT_PROXY_FAILBACK_CHECKS:-3}"
+    volumes:
+      - ./ha/rpc-failover-proxy.js:/app/rpc-failover-proxy.js:ro
+    expose:
+      - "8550"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8550/__health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ---------------------------------------------------------------------------
+  # Backup sidecar. postgres:16-alpine ships pg_dump + busybox crond.
+  # Runs backup-cron.sh at 03:15 UTC daily and once at container start.
+  # Output lands in the backup-data volume — which the OPERATOR must
+  # sync off-host (rclone/rsync); a volume on the same host is a copy,
+  # not a backup (see ha/backup-restore.md).
+  # ---------------------------------------------------------------------------
+  backup-cron:
+    image: postgres:16-alpine
+    container_name: rtbnxh-backup-cron
+    restart: unless-stopped
+    profiles: ["ha"]
+    environment:
+      INDEXER_DB_USER: ${INDEXER_DB_USER:-rtbnxh_indexer}
+      INDEXER_DB_PASSWORD: ${INDEXER_DB_PASSWORD:?set INDEXER_DB_PASSWORD in .env}
+      INDEXER_DB_NAME: ${INDEXER_DB_NAME:-rtbnxh_indexer}
+      BLOCKSCOUT_DB_USER: ${BLOCKSCOUT_DB_USER:-blockscout}
+      BLOCKSCOUT_DB_PASSWORD: ${BLOCKSCOUT_DB_PASSWORD:?set BLOCKSCOUT_DB_PASSWORD in .env}
+      BLOCKSCOUT_DB_NAME: ${BLOCKSCOUT_DB_NAME:-blockscout}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
+      BACKUP_DIR: /backups
+    volumes:
+      - ./ha/backup-cron.sh:/usr/local/bin/backup-cron.sh:ro
+      - backup-data:/backups
+      - nitro-rpc2-data:/nitro-rpc-data:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        chmod +x /usr/local/bin/backup-cron.sh
+        echo '15 3 * * * /usr/local/bin/backup-cron.sh >> /backups/backup.log 2>&1' | crontab -
+        /usr/local/bin/backup-cron.sh || echo 'initial backup run failed (see above); cron remains scheduled'
+        crond -f -l 8
+    depends_on:
+      indexer-db:
+        condition: service_healthy
+      blockscout-db:
+        condition: service_healthy
+
+volumes:
+  nitro-rpc2-data:
+    name: rtbnxh-nitro-rpc2-data
+  backup-data:
+    name: rtbnxh-backup-data

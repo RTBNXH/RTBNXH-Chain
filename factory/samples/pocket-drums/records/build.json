@@ -1,0 +1,11 @@
+{
+  "stage": "BUILD",
+  "ok": true,
+  "at": "2026-12-01T22:54:42.511Z",
+  "file": "/home/hatch/workspace/rtbnxh-chain-build/repo/factory/samples/pocket-drums/build/rtbnxh-pocket-drums.html",
+  "sha256": "b8faa865cb781b7dc06df2b2b3fdc09d41fb0c0af3f732f8d9b4409e4f6bee76",
+  "bytes": 14370,
+  "capBytes": 65536,
+  "withinCap": true,
+  "hashRule": "sha256 over file bytes with the header content-sha256 token replaced by UNSIGNED"
+}

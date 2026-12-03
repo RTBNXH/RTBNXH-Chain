@@ -1,0 +1,379 @@
+# =============================================================================
+# RTBNXH — single-host LAUNCH topology (Docker Compose)
+# =============================================================================
+# This stack runs the whole chain support system on ONE Docker host:
+# the Nitro node (sequencer + validator/staker + batch poster in one process),
+# Blockscout explorer, the RTBNXH inscription indexer database, Redis,
+# and Prometheus + Grafana monitoring.
+#
+# WHY ONE NODE AT LAUNCH: a brand-new Orbit chain starts with one operator
+# (this mirrors Robinhood Chain, which runs a single centralized sequencer).
+# Nitro roles are flag-selected inside one binary, so at launch size it is
+# normal and supported to run sequencer + staker + batch poster in a single
+# nitro-node process, driven by the command flags below.
+#
+# PRODUCTION SPLIT (see README.md "Path to production topology"): the moment
+# traffic or risk justifies it, split by role onto separate hosts:
+#   Host A: nitro-node with --node.sequencer=true ONLY (never public-facing,
+#           holds the batch-poster / staker wallets)
+#   Host B: nitro-rpc full/archive node (this file's `nitro-rpc` profile
+#           service) serving public RPC + Blockscout + the indexer, consuming
+#           Host A's sequencer feed; add a feed relay in front of the public.
+# The compose file is written so that split is a flag/host change, not a
+# rewrite: every role toggle and endpoint below is an env var.
+#
+# SECRETS: every key/password in this file is an environment-variable
+# reference resolved
+# from .env (copy .env.example). NO real keys live in this repository.
+# The sequencer has no wallet. The BATCH POSTER and STAKER wallets sign
+# parent-chain (L1/L2-parent) transactions and must be FUNDED with the parent
+# chain's gas token before the node can post batches or make assertions.
+# Funding those wallets requires explicit OWNER APPROVAL (see .env.example).
+# An unfunded batch poster = batches never land = the chain halts at the
+# parent. Do not start this stack against a real parent chain until the
+# rollup is deployed and the funding decision is made.
+#
+# PREREQUISITE: config/nitro/chain-info.json must exist before first start.
+# It is produced by the Arbitrum Orbit rollup deployment step (createRollup)
+# and contains the rollup address + chain config for THIS chain. It is not
+# committed with real values; see config/nitro/README-chain-info.md.
+# =============================================================================
+
+name: rtbnxh
+
+services:
+  # ---------------------------------------------------------------------------
+  # Nitro node — sequencer + validator (staker) + batch poster, one process.
+  # ---------------------------------------------------------------------------
+  nitro-node:
+    image: offchainlabs/nitro-node:${NITRO_IMAGE_TAG:-v3.9.4}
+    container_name: rtbnxh-nitro-node
+    restart: unless-stopped
+    command:
+      # --- parent chain connection (settlement parent is an OWNER DECISION:
+      #     Ethereum => L2, Arbitrum One => L3; only the URLs/chain-info change)
+      - --parent-chain.connection.url=${PARENT_CHAIN_RPC_URL:?set PARENT_CHAIN_RPC_URL in .env}
+      - --parent-chain.blob-client.beacon-url=${PARENT_CHAIN_BEACON_URL:-}
+      # --- chain identity (chain-info.json comes from the rollup deployment)
+      - --chain.info-json=["/config/chain-info.json"]
+      - --chain.id=${RTBNXH_CHAIN_ID:?set RTBNXH_CHAIN_ID in .env}
+      # --- sequencer role
+      - --node.sequencer=true
+      - --execution.sequencer.enable=true
+      # --- validator role (staker: watches parent chain, makes/defends
+      #     assertions). Wallet key is an env reference, never a literal.
+      - --node.staker.enable=true
+      - --node.staker.strategy=MakeNodes
+      - --node.staker.parent-chain-wallet.private-key=${VALIDATOR_PRIVATE_KEY:?set VALIDATOR_PRIVATE_KEY in .env}
+      # --- batch poster role (posts sequencer batches to the parent chain).
+      - --node.batch-poster.enable=true
+      - --node.batch-poster.parent-chain-wallet.private-key=${BATCH_POSTER_PRIVATE_KEY:?set BATCH_POSTER_PRIVATE_KEY in .env}
+      # --- sequencer feed output (full nodes / relays / live-tx page consume
+      #     this; there is NO public mempool on a sequencer chain)
+      - --node.feed.output.enable=true
+      - --node.feed.output.port=9642
+      # --- RPC / WS surface
+      - --execution.rpc.addr=0.0.0.0
+      - --http.addr=0.0.0.0
+      - --http.port=8545
+      - --http.api=net,web3,eth
+      - --http.corsdomain=*
+      - --http.vhosts=*
+      - --ws.addr=0.0.0.0
+      - --ws.port=8546
+      - --ws.api=net,web3,eth
+      - --ws.origins=*
+      # --- metrics for Prometheus (go-ethereum style, /debug/metrics/prometheus)
+      - --metrics
+      - --metrics-server.addr=0.0.0.0
+      - --metrics-server.port=6070
+    environment:
+      # Nitro reads no secrets from environment; keys arrive via the command
+      # flags above, which Compose expands from .env at `up` time. The .env
+      # file itself must be mode 600 and never committed (see .gitignore note
+      # in README.md).
+      TZ: ${TZ:-UTC}
+    ports:
+      # RPC/WS are published for launch convenience on a single host. In the
+      # production split, DO NOT publish these on the sequencer host — public
+      # traffic goes to the nitro-rpc host behind a rate-limiting proxy.
+      - "${NITRO_RPC_PORT:-8545}:8545"
+      - "${NITRO_WS_PORT:-8546}:8546"
+      # Sequencer feed: bind to localhost by default; a feed relay on the
+      # RPC host should be the public consumer, never the sequencer itself.
+      - "127.0.0.1:${NITRO_FEED_PORT:-9642}:9642"
+    volumes:
+      - nitro-chain-data:/home/user/.arbitrum
+      - ./config/nitro:/config:ro
+    healthcheck:
+      # TCP-level liveness on the RPC port (the nitro image ships no curl).
+      # Real health = Prometheus metrics + eth_blockNumber advancing; see
+      # runbooks/sequencer-outage.md.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8545"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  # ---------------------------------------------------------------------------
+  # OPTIONAL (profile "rpc-node"): non-sequencer full/archive node.
+  # This is the production-split building block: serves public RPC and feeds
+  # Blockscout + the indexer, following the sequencer via its feed. Enable
+  # with: docker compose --profile rpc-node up -d
+  # On a single launch host it stays off; the sequencer node serves RPC.
+  # ---------------------------------------------------------------------------
+  nitro-rpc:
+    image: offchainlabs/nitro-node:${NITRO_IMAGE_TAG:-v3.9.4}
+    container_name: rtbnxh-nitro-rpc
+    restart: unless-stopped
+    profiles: ["rpc-node"]
+    command:
+      - --parent-chain.connection.url=${PARENT_CHAIN_RPC_URL:?set PARENT_CHAIN_RPC_URL in .env}
+      - --parent-chain.blob-client.beacon-url=${PARENT_CHAIN_BEACON_URL:-}
+      - --chain.info-json=["/config/chain-info.json"]
+      - --chain.id=${RTBNXH_CHAIN_ID:?set RTBNXH_CHAIN_ID in .env}
+      # Follow the sequencer instead of sequencing:
+      - --node.feed.input.url=${SEQUENCER_FEED_URL:-ws://nitro-node:9642}
+      # Relay the feed onward so public subscribers never touch the sequencer:
+      - --node.feed.output.enable=true
+      - --node.feed.output.port=9642
+      - --execution.rpc.addr=0.0.0.0
+      - --http.addr=0.0.0.0
+      - --http.port=8545
+      - --http.api=net,web3,eth
+      - --http.corsdomain=*
+      - --http.vhosts=*
+      - --ws.addr=0.0.0.0
+      - --ws.port=8546
+      - --ws.api=net,web3,eth
+      - --ws.origins=*
+      - --metrics
+      - --metrics-server.addr=0.0.0.0
+      - --metrics-server.port=6070
+    ports:
+      - "${RPC_NODE_RPC_PORT:-8547}:8545"
+      - "${RPC_NODE_WS_PORT:-8548}:8546"
+      - "${RPC_NODE_FEED_PORT:-9643}:9642"
+    volumes:
+      - nitro-rpc-data:/home/user/.arbitrum
+      - ./config/nitro:/config:ro
+    depends_on:
+      nitro-node:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8545"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  # ---------------------------------------------------------------------------
+  # Blockscout — its own Postgres. Requires an ARCHIVE node with tracing:
+  # point BLOCKSCOUT_NODE_RPC_URL at nitro-node at launch, at nitro-rpc after
+  # the split. A pruned/slow node stalls the explorer indexer no matter how
+  # much CPU Blockscout gets.
+  # ---------------------------------------------------------------------------
+  blockscout-db:
+    image: postgres:16-alpine
+    container_name: rtbnxh-blockscout-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${BLOCKSCOUT_DB_USER:-blockscout}
+      POSTGRES_PASSWORD: ${BLOCKSCOUT_DB_PASSWORD:?set BLOCKSCOUT_DB_PASSWORD in .env}
+      POSTGRES_DB: ${BLOCKSCOUT_DB_NAME:-blockscout}
+    volumes:
+      - blockscout-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${BLOCKSCOUT_DB_USER:-blockscout} -d ${BLOCKSCOUT_DB_NAME:-blockscout}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  blockscout:
+    image: blockscout/blockscout:${BLOCKSCOUT_VERSION:-8.0.0}
+    container_name: rtbnxh-blockscout
+    restart: unless-stopped
+    command: ["bash", "-c", "/app/bin/blockscout eval \"Elixir.Explorer.Release.migrate\" && /app/bin/blockscout start"]
+    environment:
+      ETHEREUM_JSONRPC_HTTP_URL: ${BLOCKSCOUT_NODE_RPC_URL:-http://nitro-node:8545}
+      ETHEREUM_JSONRPC_TRACE_URL: ${BLOCKSCOUT_NODE_TRACE_URL:-http://nitro-node:8545}
+      ETHEREUM_JSONRPC_WS_URL: ${BLOCKSCOUT_NODE_WS_URL:-ws://nitro-node:8546}
+      CHAIN_ID: ${RTBNXH_CHAIN_ID:?set RTBNXH_CHAIN_ID in .env}
+      COIN_NAME: ${CHAIN_CURRENCY_SYMBOL:-ETH}
+      DATABASE_URL: postgresql://${BLOCKSCOUT_DB_USER:-blockscout}:${BLOCKSCOUT_DB_PASSWORD:?set BLOCKSCOUT_DB_PASSWORD in .env}@blockscout-db:5432/${BLOCKSCOUT_DB_NAME:-blockscout}
+      SECRET_KEY_BASE: ${BLOCKSCOUT_SECRET_KEY_BASE:?set BLOCKSCOUT_SECRET_KEY_BASE in .env}
+      ECTO_USE_SSL: "false"
+      PORT: "4000"
+      # Indexer tuning: keep the fetcher gentle against a launch-size node.
+      INDEXER_DISABLE_PENDING_TRANSACTIONS_FETCHER: "true"
+    ports:
+      - "${BLOCKSCOUT_API_PORT:-4000}:4000"
+    depends_on:
+      blockscout-db:
+        condition: service_healthy
+      nitro-node:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/4000"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+
+  blockscout-frontend:
+    image: blockscout/frontend:${BLOCKSCOUT_FRONTEND_VERSION:-v2.4.0}
+    container_name: rtbnxh-blockscout-frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_HOST: ${BLOCKSCOUT_PUBLIC_API_HOST:-localhost:4000}
+      NEXT_PUBLIC_API_PROTOCOL: ${BLOCKSCOUT_PUBLIC_API_PROTOCOL:-http}
+      NEXT_PUBLIC_NETWORK_NAME: ${CHAIN_NAME:-RTBNXH}
+      NEXT_PUBLIC_NETWORK_SHORT_NAME: ${CHAIN_SHORT_NAME:-RTBNXH}
+      NEXT_PUBLIC_NETWORK_ID: ${RTBNXH_CHAIN_ID:?set RTBNXH_CHAIN_ID in .env}
+      NEXT_PUBLIC_NETWORK_CURRENCY_NAME: ${CHAIN_CURRENCY_NAME:-Ether}
+      NEXT_PUBLIC_NETWORK_CURRENCY_SYMBOL: ${CHAIN_CURRENCY_SYMBOL:-ETH}
+      NEXT_PUBLIC_NETWORK_CURRENCY_DECIMALS: "18"
+      NEXT_PUBLIC_IS_TESTNET: ${CHAIN_IS_TESTNET:-false}
+    ports:
+      - "${BLOCKSCOUT_FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      blockscout:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/3000"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  # ---------------------------------------------------------------------------
+  # RTBNXH inscription indexer database (the indexer's own Postgres 16).
+  # The indexer service itself lives in ../indexer (its own build); this is
+  # its database. Published on localhost ONLY — it is not a public service.
+  # ---------------------------------------------------------------------------
+  indexer-db:
+    image: postgres:16-alpine
+    container_name: rtbnxh-indexer-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${INDEXER_DB_USER:-rtbnxh_indexer}
+      POSTGRES_PASSWORD: ${INDEXER_DB_PASSWORD:?set INDEXER_DB_PASSWORD in .env}
+      POSTGRES_DB: ${INDEXER_DB_NAME:-rtbnxh_indexer}
+    ports:
+      - "127.0.0.1:${INDEXER_DB_PORT:-5433}:5432"
+    volumes:
+      - indexer-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${INDEXER_DB_USER:-rtbnxh_indexer} -d ${INDEXER_DB_NAME:-rtbnxh_indexer}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # Redis — Blockscout cache/queues and indexer job scratch. Append-only
+  # persistence on; treat as cache, never as the record of truth.
+  # ---------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: rtbnxh-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # Monitoring
+  # ---------------------------------------------------------------------------
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:v0.16.0
+    container_name: rtbnxh-postgres-exporter
+    restart: unless-stopped
+    environment:
+      DATA_SOURCE_NAME: postgresql://${INDEXER_DB_USER:-rtbnxh_indexer}:${INDEXER_DB_PASSWORD:?set INDEXER_DB_PASSWORD in .env}@indexer-db:5432/${INDEXER_DB_NAME:-rtbnxh_indexer}?sslmode=disable
+    depends_on:
+      indexer-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:9187/metrics"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    container_name: rtbnxh-prometheus
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-30d}
+      - --web.enable-lifecycle
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      - nitro-node
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:9090/-/healthy"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    container_name: rtbnxh-grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_INSTALL_PLUGINS: ""
+    ports:
+      - "${GRAFANA_PORT:-3001}:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./config/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./config/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  nitro-chain-data:
+    name: rtbnxh-nitro-chain-data
+  nitro-rpc-data:
+    name: rtbnxh-nitro-rpc-data
+  blockscout-db-data:
+    name: rtbnxh-blockscout-db-data
+  indexer-db-data:
+    name: rtbnxh-indexer-db-data
+  redis-data:
+    name: rtbnxh-redis-data
+  prometheus-data:
+    name: rtbnxh-prometheus-data
+  grafana-data:
+    name: rtbnxh-grafana-data
+
+networks:
+  default:
+    name: rtbnxh-net
+    driver: bridge

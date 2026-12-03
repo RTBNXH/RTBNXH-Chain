@@ -1,0 +1,107 @@
+{
+  "stage": "TEST",
+  "ok": true,
+  "at": "2026-12-01T22:54:44.704Z",
+  "checks": [
+    {
+      "name": "size within inscription cap",
+      "pass": true,
+      "detail": "14370 / 65536 bytes"
+    },
+    {
+      "name": "header comment carries name/version/creator",
+      "pass": true,
+      "detail": "first comment block inspected"
+    },
+    {
+      "name": "content hash verifies",
+      "pass": true,
+      "detail": "sha256 b8faa865cb78…"
+    },
+    {
+      "name": "no external URLs anywhere in file",
+      "pass": true,
+      "detail": "none found"
+    },
+    {
+      "name": "parses and loads with zero page script errors",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "self-test hook present",
+      "pass": true,
+      "detail": "window.__APP_SELFTEST__"
+    },
+    {
+      "name": "app self-test passes",
+      "pass": true,
+      "detail": "11/11 inner checks"
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "selftest": {
+    "pass": true,
+    "checks": [
+      {
+        "name": "meta present",
+        "pass": true,
+        "detail": "RTBNXH Pocket Drums"
+      },
+      {
+        "name": "app mount present",
+        "pass": true,
+        "detail": "#app"
+      },
+      {
+        "name": "implementation registered",
+        "pass": true,
+        "detail": "yes"
+      },
+      {
+        "name": "AudioContext creation path exists",
+        "pass": true,
+        "detail": "stub AudioContext (no Web Audio in this environment)"
+      },
+      {
+        "name": "voice kick produces a node graph",
+        "pass": true,
+        "detail": "2 nodes, tail connected to destination"
+      },
+      {
+        "name": "voice snare produces a node graph",
+        "pass": true,
+        "detail": "5 nodes, tail connected to destination"
+      },
+      {
+        "name": "voice hat produces a node graph",
+        "pass": true,
+        "detail": "3 nodes, tail connected to destination"
+      },
+      {
+        "name": "step scheduler advances",
+        "pass": true,
+        "detail": "step 0 -> 2 after 2 ticks"
+      },
+      {
+        "name": "pattern is 8 steps x 3 voices",
+        "pass": true,
+        "detail": "kick/snare/hat rows"
+      },
+      {
+        "name": "tempo control present and settable",
+        "pass": true,
+        "detail": "bpm=120"
+      },
+      {
+        "name": "play/stop controls present",
+        "pass": true,
+        "detail": "#pd-play"
+      }
+    ],
+    "stubbed": [
+      "AudioContext (environment has no Web Audio API; stub node graph used)"
+    ]
+  }
+}
