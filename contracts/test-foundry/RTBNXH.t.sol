@@ -80,8 +80,7 @@ contract RTBNXHFoundryTest is RTBNXHTestBase {
     // ---- genesis allocation — FOUNDER_BPS = 50 (0.5%) ----
 
     function test_Founder50_FreedHalfGoesToEcosystem() public {
-        RTBNXH_Founder50 t50 =
-            new RTBNXH_Founder50(ecosystem, treasury, community, liquidity, grants, founder);
+        RTBNXH_Founder50 t50 = new RTBNXH_Founder50(ecosystem, treasury, community, liquidity, grants, founder);
         assertEq(t50.FOUNDER_BPS(), 50);
         assertEq(t50.ECOSYSTEM_BPS(), 3950); // 39.5%
         assertEq(t50.balanceOf(founder), 105_000 ether); // 0.5%

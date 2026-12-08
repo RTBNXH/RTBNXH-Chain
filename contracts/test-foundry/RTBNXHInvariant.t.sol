@@ -49,9 +49,7 @@ contract RTBNXHHandler is Test {
         token.transfer(to, amt);
     }
 
-    function approveAndTransferFrom(uint256 ownerSeed, uint256 spenderSeed, uint256 amount)
-        external
-    {
+    function approveAndTransferFrom(uint256 ownerSeed, uint256 spenderSeed, uint256 amount) external {
         address owner = actors[bound(ownerSeed, 0, actors.length - 1)];
         address spender = actors[bound(spenderSeed, 0, actors.length - 1)];
         uint256 amt = bound(amount, 0, token.balanceOf(owner));
@@ -92,13 +90,8 @@ contract RTBNXHInvariantTest is Test {
 
     // Genesis bucket amounts (FOUNDER_BPS = 100), in vault order:
     // ecosystem, treasury, community, grants, founder.
-    uint256[5] internal bucketAmounts = [
-        8_190_000 ether,
-        6_300_000 ether,
-        2_100_000 ether,
-        2_100_000 ether,
-        210_000 ether
-    ];
+    uint256[5] internal bucketAmounts =
+        [8_190_000 ether, 6_300_000 ether, 2_100_000 ether, 2_100_000 ether, 210_000 ether];
 
     function setUp() public {
         uint64 start = uint64(block.timestamp);
@@ -123,13 +116,9 @@ contract RTBNXHInvariantTest is Test {
         }
         // Deploy the token first (consumes `nonce`) with the predicted
         // vault addresses as its allocation buckets.
-        token = new RTBNXH(
-            vaultAddrs[0], vaultAddrs[1], vaultAddrs[2], liquidity, vaultAddrs[3], vaultAddrs[4]
-        );
+        token = new RTBNXH(vaultAddrs[0], vaultAddrs[1], vaultAddrs[2], liquidity, vaultAddrs[3], vaultAddrs[4]);
         for (uint256 i = 0; i < 5; i++) {
-            vs[i] = new VestingVault(
-                token, beneficiaries[i], multisig, start, cliffs[i], linears[i]
-            );
+            vs[i] = new VestingVault(token, beneficiaries[i], multisig, start, cliffs[i], linears[i]);
             require(address(vs[i]) == vaultAddrs[i], "vault address prediction failed");
             vaults[i] = vs[i];
         }

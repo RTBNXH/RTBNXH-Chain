@@ -67,9 +67,7 @@ abstract contract TokenFuzzBase is Test {
 contract RTBNXHFuzzTest is TokenFuzzBase {
     // ---- transfer conservation & bounds ----
 
-    function testFuzz_TransferWithinBalanceConserves(uint256 fromSeed, uint256 toSeed, uint256 amount)
-        public
-    {
+    function testFuzz_TransferWithinBalanceConserves(uint256 fromSeed, uint256 toSeed, uint256 amount) public {
         address from = actors[bound(fromSeed, 0, actors.length - 1)];
         address to = actors[bound(toSeed, 0, actors.length - 1)];
         uint256 amt = bound(amount, 0, token.balanceOf(from));
@@ -90,18 +88,14 @@ contract RTBNXHFuzzTest is TokenFuzzBase {
         assertLe(token.balanceOf(to), SUPPLY);
     }
 
-    function testFuzz_TransferAboveBalanceReverts(uint256 fromSeed, uint256 toSeed, uint256 excess)
-        public
-    {
+    function testFuzz_TransferAboveBalanceReverts(uint256 fromSeed, uint256 toSeed, uint256 excess) public {
         address from = actors[bound(fromSeed, 0, actors.length - 1)];
         address to = actors[bound(toSeed, 0, actors.length - 1)];
         uint256 bal = token.balanceOf(from);
         uint256 amt = bal + bound(excess, 1, SUPPLY);
 
         vm.prank(from);
-        vm.expectRevert(
-            abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, from, bal, amt)
-        );
+        vm.expectRevert(abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, from, bal, amt));
         token.transfer(to, amt);
         assertEq(_sumTracked(), SUPPLY);
     }
@@ -127,9 +121,7 @@ contract RTBNXHFuzzTest is TokenFuzzBase {
         vm.prank(spender);
         if (spend > allowance) {
             vm.expectRevert(
-                abi.encodeWithSelector(
-                    IERC20Errors.ERC20InsufficientAllowance.selector, spender, allowance, spend
-                )
+                abi.encodeWithSelector(IERC20Errors.ERC20InsufficientAllowance.selector, spender, allowance, spend)
             );
             token.transferFrom(owner, recipient, spend);
             assertEq(token.balanceOf(recipient), 0);
@@ -142,9 +134,7 @@ contract RTBNXHFuzzTest is TokenFuzzBase {
         }
     }
 
-    function testFuzz_InfiniteAllowanceIsNotDecremented(uint256 ownerSeed, uint256 spendSeed)
-        public
-    {
+    function testFuzz_InfiniteAllowanceIsNotDecremented(uint256 ownerSeed, uint256 spendSeed) public {
         address owner = actors[bound(ownerSeed, 0, actors.length - 1)];
         address spender = makeAddr("spenderInf");
         address recipient = makeAddr("recipientInf");
@@ -356,7 +346,7 @@ contract VestingVaultFuzzTest is Test {
         uint64 cliff = uint64(bound(cliffSeed, 0, 100_000));
         uint64 linear = uint64(bound(linearSeed, 0, 100_000));
         uint256 amount = bound(amountSeed, 1, 10_000_000 ether);
-        (, VestingVault vault, ) = _deployVault(cliff, linear, amount);
+        (, VestingVault vault,) = _deployVault(cliff, linear, amount);
 
         vm.warp(uint256(vault.vestingEnd()) + bound(overshootSeed, 0, 100_000));
         vm.prank(stranger); // permissionless caller still pays only the beneficiary
