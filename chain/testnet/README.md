@@ -1,1 +1,119 @@
-IyBSVEJOWEgg4oCUIFB1YmxpYyBUZXN0bmV0IERlcGxveW1lbnQgUGFja2FnZQoKRGVwbG95bWVudCBzdGF0ZTogKipERVBMT1lFRCAyMDI2LTEyLTAyKiog4oCUIHJvbGx1cCBgMHg4NmU2ZmQwMzNlRjQ2RDUxNTg2MWExZmIxNTY4Y2ExMjQxMkY0RjcwYCBvbiBBcmJpdHJ1bSBTZXBvbGlhIChjaGFpbiBJRCAqKjc4MjY5NCoqKSwgY3JlYXRlUm9sbHVwIHR4IGAweDhjZTdlNmY5OWE4MDRiMjlmYTJlOTdmMDY1NzJmZDlhOGExM2JiNzJjOTM4NzIzNTVjY2RhYTI3ZmYyZmI4NGFgIGF0IHBhcmVudCBibG9jayAzMzQsNjExLDk2NS4gQ29uZmlnIHJlLXNjb3BlZCBmb3IgdGhlIGZ1bmRlZCBhbW91bnQgKHZhbGlkYXRvciBiYXNlIHN0YWtlIDEuMCDihpIgMC4wMSBFVEgpOyBkZXBsb3llciBiYWxhbmNlIGFmdGVyIGRlcGxveW1lbnQgMC4xMDYxMzg5NDAzMDk4NzIgRVRILiBGdWxsIHJlY29yZDogREVQTE9ZTUVOVC1NQU5JRkVTVC5tZCAoMjAyNi0xMi0wMiBhZGRlbmR1bSwgwqdBMeKAk0E3KSBhbmQgYGdlbmVyYXRlZC9kZXBsb3ltZW50LW91dHB1dC5qc29uYC4gKipUaGUgbmV0d29yayBpcyBub3QgeWV0IHJ1bm5pbmc6IG5vZGUgYnJpbmctdXAgbmVlZHMgYSByZWFsIERvY2tlciBob3N0IChvd25lci1oZWxkKS4qKiBUaGUgZHJ5LXJ1biB0cmFuc2NyaXB0IGJlbG93IGlzIHRoZSBwcmUtZGVwbG95bWVudCBmdW5kaW5nLWdhdGUgcmVjb3JkLgoKIyMgVG9wb2xvZ3kgKG93bmVyLWNvbmZpcm1lZCkKCnwgfCB8CnwtLS18LS0tfAp8IEFyY2hpdGVjdHVyZSB8IEFyYml0cnVtIE9yYml0ICoqTDMqKiAoUm9sbHVwIG1vZGUpIHwKfCBQYXJlbnQgY2hhaW4gfCAqKkFyYml0cnVtIFNlcG9saWEqKiAoY2hhaW4gSUQgNDIxNjE0KSB8CnwgTmF0aXZlIGdhcyBjdXJyZW5jeSB8ICoqRVRIKiogKGBuYXRpdmVUb2tlbmAgPSB6ZXJvIGFkZHJlc3Mg4oCUIG5vIGN1c3RvbSBmZWUgdG9rZW4sIG5vIGZlZSBwcmljZXIpIHwKfCBEYXRhIGF2YWlsYWJpbGl0eSB8ICoqUm9sbHVwIERBKio6IGBEYXRhQXZhaWxhYmlsaXR5Q29tbWl0dGVlOiBmYWxzZWAg4oCUIGFsbCB0cmFuc2FjdGlvbiBkYXRhIGlzIHBvc3RlZCB0byBBcmJpdHJ1bSBTZXBvbGlhLiBUaGlzIGlzIHRoZSBTREsncyBzdGFuZGFyZCByb2xsdXAgbW9kZSBmb3IgYW4gTDMgb24gYW4gQXJiaXRydW0gcGFyZW50OyBpdCBpcyBkZWxpYmVyYXRlbHkgKm5vdCogQW55VHJ1c3QvREFDIChubyBjb21taXR0ZWUgdHJ1c3QgYXNzdW1wdGlvbiwgaGlnaGVyIHBvc3RpbmcgY29zdCkuIHwKfCBTZXF1ZW5jZXIgLyBiYXRjaCBwb3N0ZXIgLyB2YWxpZGF0b3IgfCBBbGwgdGhyZWUgcm9sZXMgPSB0aGUgZGVwbG95ZXIgYWRkcmVzcyBvbiB0ZXN0bmV0IChzZWUgdHJ1c3Qgbm90ZSkgfAp8IE93bmVyIHwgRGVwbG95ZXIgYWRkcmVzcyBvbiB0ZXN0bmV0IChzZWUgdHJ1c3Qgbm90ZSkgfAoKKipUcnVzdCBub3RlLCBzdGF0ZWQgcGxhaW5seToqKiBvbiB0aGlzIHRlc3RuZXQgb25lIGFkZHJlc3MgaXMgdGhlIGNoYWluCm93bmVyLCB0aGUgb25seSBzZXF1ZW5jZXIsIHRoZSBvbmx5IGJhdGNoIHBvc3RlciwgYW5kIHRoZSBvbmx5IHZhbGlkYXRvci4KVGhhdCBpcyBhIHNpbmdsZS1vcGVyYXRvciB0ZXN0IG5ldHdvcmssIG5vdCBhIGRlY2VudHJhbGl6ZWQgb25lIOKAlCB0aGUgc2FtZQpob25lc3R5IHJ1bGUgQURSLTAwMSBhcHBsaWVzIHRvIHRoZSBtYWlubmV0IGRlc2lnbi4gKipQcm9kdWN0aW9uIG11c3QqKgpzZXBhcmF0ZSB0aGVzZSByb2xlcyAobXVsdGlzaWcgb3duZXIsIGRpc3RpbmN0IHBvc3Rlci9zdGFrZXIga2V5cywgYW4KaW5kZXBlbmRlbnQgdmFsaWRhdG9yKSBiZWZvcmUgYW55IG1haW5uZXQgc3RlcC4KCiMjIFByb3Bvc2VkIGNoYWluIElEOiA3ODI2OTQgKFBST1BPU0VEIOKAlCBub3QgeWV0IGEgcmVhbCBjaGFpbiBJRCkKCi0gNzgyNjk0IGlzIHRoZSB0ZWxlcGhvbmUta2V5cGFkIHNwZWxsaW5nIG9mIFJUQk5YSCAoUj03LCBUPTgsIEI9MiwgTj02LCBYPTksIEg9NCkuCi0gVmVyaWZpZWQgKiphYnNlbnQqKiBmcm9tIHRoZSBjaGFpbmlkLm5ldHdvcmsgcmVnaXN0cnkKICAoaHR0cHM6Ly9jaGFpbmlkLm5ldHdvcmsvY2hhaW5zLmpzb24g4oCUIDIsOTEzIHJlZ2lzdGVyZWQgY2hhaW4gSURzKSBvbgogIDIwMjYtMTItMDEuIFJlZ2lzdHJ5IHF1ZXJ5IHNjcmlwdCBvdXRwdXQgaXMgcmVwcm9kdWNpYmxlOgogIGBjdXJsIC1zIGh0dHBzOi8vY2hhaW5pZC5uZXR3b3JrL2NoYWlucy5qc29uYCBhbmQgc2VhcmNoIGZvciBgNzgyNjk0YC4KLSBJdCBiZWNvbWVzIGEgcmVhbCBjaGFpbiBJRCBvbmx5IHdoZW4gYGNyZWF0ZVJvbGx1cGAgaXMgZXhlY3V0ZWQgd2l0aCBpdC4KICBCZWZvcmUgYW55IHB1YmxpYyBhbm5vdW5jZW1lbnQsIHRoZSBJRCBzaG91bGQgYWxzbyBiZSByZWdpc3RlcmVkIGluIHRoZQogIGV0aGVyZXVtLWxpc3RzL2NoYWlucyByZWdpc3RyeSBzbyB3YWxsZXRzIGFuZCB0b29saW5nIHJlc29sdmUgaXQuCgojIyBWZXJzaW9ucyAoaW5zdGFsbGVkIGFuZCB2YWxpZGF0ZWQgMjAyNi0xMi0wMSkKCnwgQ29tcG9uZW50IHwgVmVyc2lvbiB8CnwtLS18LS0tfAp8IEBhcmJpdHJ1bS9jaGFpbi1zZGsgfCAqKjAuMjguMCoqIChpbnN0YWxsZWQgaW4gdGhpcyBkaXJlY3RvcnkpIHwKfCBAYXJiaXRydW0vbml0cm8tY29udHJhY3RzIChTREsgZGVwZW5kZW5jeSkgfCBeMy4yLjAg4oaSIFJvbGx1cENyZWF0b3IgKip2My4yKiogfAp8IEFyYk9TIHwgKio1MSoqIChgSW5pdGlhbEFyYk9TVmVyc2lvbjogNTFgOyB3YXNtIG1vZHVsZSByb290ID0gY29uc2Vuc3VzIHJlbGVhc2UgNTEuMSwgZnJvbSB0aGUgU0RLIGRlZmF1bHRzKSB8CnwgdmllbSAoU0RLLWJ1bmRsZWQpIHwgMS4yMS4zIHwKCiMjIFZhbGlkYXRlZCBjb25maWd1cmF0aW9uIChgZ2VuZXJhdGVkL2ApCgpQcm9kdWNlZCBieSBgbm9kZSBidWlsZC1jb25maWcuanNgLCB3aGljaCBjYWxscyB0aGUgU0RLJ3Mgb3duCmBwcmVwYXJlQ2hhaW5Db25maWdgICsgYGNyZWF0ZVJvbGx1cFByZXBhcmVEZXBsb3ltZW50UGFyYW1zQ29uZmlnYCBhZ2FpbnN0CnRoZSBsaXZlIEFyYml0cnVtIFNlcG9saWEgUlBDIOKAlCB0aGUgY29uZmlnIGluIGBnZW5lcmF0ZWQvZGVwbG95bWVudC1wYXJhbXMuanNvbmAKaXMgdGhlIFNESydzIG91dHB1dCwgbm90IGEgaGFuZCB0cmFuc2NyaXB0aW9uOgoKLSBgY2hhaW5Db25maWcuYXJiaXRydW1gOiBFbmFibGVBcmJPUyB0cnVlLCAqKkRhdGFBdmFpbGFiaWxpdHlDb21taXR0ZWUgZmFsc2UqKiwKICBJbml0aWFsQXJiT1NWZXJzaW9uIDUxLCBJbml0aWFsQ2hhaW5Pd25lciA9IGRlcGxveWVyLCBNYXhDb2RlU2l6ZSAyNDU3Ni4KLSBgY29uZmlybVBlcmlvZEJsb2Nrc2AgKioxNTAqKiwgYGNoYWxsZW5nZUdyYWNlUGVyaW9kQmxvY2tzYCAqKjE0NDAwKiosCiAgYG1pbmltdW1Bc3NlcnRpb25QZXJpb2RgICoqNzUqKiwgYHZhbGlkYXRvckFma0Jsb2Nrc2AgKioyMDE2MDAqKiDigJQgdGhlIFNESydzCiAgZGVmYXVsdHMgZm9yIHRoZSBBcmJpdHJ1bSBTZXBvbGlhIHBhcmVudCBibG9jayB0aW1lLgotIGBtYXhEYXRhU2l6ZWAgKioxMDQ4NTcqKiAoU0RLIHZhbHVlIGZvciBhbiBMMiBwYXJlbnQpLgotIGBiYXNlU3Rha2VgICoqMSBFVEgqKjsgYHN0YWtlVG9rZW5gID0gV0VUSCBvbiBBcmJpdHJ1bSBTZXBvbGlhCiAgKDB4OTgwQjYyRGE4M2VGZjNENDU3NkM2NDc5OTNiMGMxRDdmYWYxN2M3MykgcGVyIFNESyBkZWZhdWx0cy4KLSBgbmF0aXZlVG9rZW5gID0gYDB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGAgKEVUSCBnYXMpLgoKIyMgRnVuZGluZyB0YXJnZXQ6IDEuNSBTZXBvbGlhIEVUSCAoRVNUSU1BVEUpCgpQYXJlbnQgZ2FzIHByaWNlIG9ic2VydmVkIDIwMjYtMTItMDE6IH4wLjAyMCBnd2VpIChBcmJpdHJ1bSBTZXBvbGlhIFJQQykuCgp8IEl0ZW0gfCBBbW91bnQgfCBCYXNpcyB8CnwtLS18LS0tfC0tLXwKfCBSZXRyeWFibGUtdGlja2V0IGNhbGwgdmFsdWUgcGFpZCB3aXRoIGNyZWF0ZVJvbGx1cCB8IDAuMTI1IEVUSCB8IFNESyBkZWZhdWx0IGVzdGltYXRlIChgY3JlYXRlUm9sbHVwR2V0UmV0cnlhYmxlc0ZlZXNXaXRoRGVmYXVsdHNgKS4gSXRzIGxpdmUgZXN0aW1hdGUgcGF0aCByZXF1aXJlcyBhIGZ1bmRlZCBhY2NvdW50LCBzbyBhdCB6ZXJvIGJhbGFuY2UgdGhlIFNESyBmYWxscyBiYWNrIHRvIHRoaXMgZGVmYXVsdCDigJQgcmVjb3JkZWQgYXMgYW4gZXN0aW1hdGUsIG5vdCBhIG1lYXN1cmVtZW50LiB8CnwgY3JlYXRlUm9sbHVwIHRyYW5zYWN0aW9uIGdhcyB8IDAuMDEwIEVUSCB8IEFsbG93YW5jZS4gQXQgfjAuMDIgZ3dlaSB0aGlzIGNvdmVycyB+NTAwTSBnYXMg4oCUIGZhciBhYm92ZSBhbnkgcGxhdXNpYmxlIGNyZWF0ZVJvbGx1cCBjb25zdW1wdGlvbiBvbiBhbiBMMiBwYXJlbnQuIChUd28gZGlyZWN0IGV0aF9lc3RpbWF0ZUdhcyBhdHRlbXB0cyBmYWlsZWQgYWdhaW5zdCB0aGUgemVyby1iYWxhbmNlIGFjY291bnQgLyBlbmNvZGVyIHNoYXBlOyB0aGUgYWxsb3dhbmNlIHJlcGxhY2VzIGEgbWVhc3VyZW1lbnQsIGFuZCBpcyBsYWJlbGVkIGFzIHN1Y2guKSB8CnwgVmFsaWRhdG9yIGJhc2Ugc3Rha2UgfCAxLjAwMCBFVEggfCBgYmFzZVN0YWtlYCBmcm9tIHRoZSB2YWxpZGF0ZWQgY29uZmlnOyBkZW5vbWluYXRlZCBpbiB0aGUgV0VUSCBzdGFrZSB0b2tlbjsgbG9ja2VkIHdoaWxlIHRoZSBzdGFrZXIgaXMgYWN0aXZlLCByZWNvdmVyYWJsZSBvbiB3aXRoZHJhd2FsLiB8CnwgQmF0Y2gtcG9zdGVyIG9wZXJhdGluZyBidWZmZXIgfCAwLjI1MCBFVEggfCBPbmdvaW5nIGJhdGNoIHBvc3RpbmcgdG8gQXJiaXRydW0gU2Vwb2xpYSBhdCB0ZXN0bmV0IGdhcyBwcmljZXMuIHwKfCBTZXF1ZW5jZXIvb3BzICsgY29udGluZ2VuY3kgfCAwLjExNSBFVEggfCBSZXRyeWFibGUgcmVkZW1wdGlvbnMsIGNvbmZpZyB1cGRhdGVzLCBtaXN0YWtlcy4gfAp8ICoqVG90YWwqKiB8ICoqMS41MDAgU2Vwb2xpYSBFVEgqKiB8IEZ1bmQgdGhlIGRlcGxveWVyIHRvIGF0IGxlYXN0IHRoaXMgYmVmb3JlIHJ1bm5pbmcgYC0tZXhlY3V0ZWAuIHwKCiMjIERyeS1ydW4gcHJvb2YgKHRoZSBnYXRlIHdvcmtzKQoKYGBgCiQgbm9kZSBkZXBsb3ktdGVzdG5ldC5qcyAtLWRyeS1ydW4KUlRCTlhIIHRlc3RuZXQgZGVwbG95bWVudCDigJQgbW9kZTogRFJZLVJVTiAobm8gc3VibWlzc2lvbikK4pyTIGNvbmZpZyBsb2FkZWQ6IHByb3Bvc2VkIGNoYWluIElEIDc4MjY5NCwgcGFyZW50IDQyMTYxNArinJMgcGFyZW50IFJQQyByZWFjaGFibGU6IEFyYml0cnVtIFNlcG9saWEsIGdhcyBwcmljZSAwLjAyMDAxNiBnd2VpCiAgZGVwbG95ZXIgMHhmMmNjZjhDMmM3MTVBZDBlMTQ3NzQ1RjlDYzhhMzZlN2RDZjgzNkM1CiAgYmFsYW5jZTogIDAgU2Vwb2xpYSBFVEgKICByZXF1aXJlZDogMS41IFNlcG9saWEgRVRIIChmdW5kaW5nIHRhcmdldCwgZXN0aW1hdGUpCuKclyBGVU5ESU5HIEdBVEU6IGJhbGFuY2UgaXMgc2hvcnQgYnkgMS41IFNlcG9saWEgRVRILiBSZWZ1c2luZyB0byBwcm9jZWVkLgooZXhpdCBjb2RlIDIpCmBgYAoKIyMgUmVtYWluaW5nIHByZXJlcXVpc2l0ZXMgKGluIG9yZGVyKQoKMS4gKipPd25lciBnbyoqIGZvciB0aGUgdGVzdG5ldCBkZXBsb3ltZW50IGl0c2VsZi4KMi4gKipGdW5kIHRoZSBkZXBsb3llcioqIGAweGYyY2NmOEMyYzcxNUFkMGUxNDc3NDVGOUNjOGEzNmU3ZENmODM2QzVgIHdpdGgKICAgKiriiaUgMS41IFNlcG9saWEgRVRIIG9uIEFyYml0cnVtIFNlcG9saWEqKiAoZmF1Y2V0IG9yIGJyaWRnZSBmcm9tIFNlcG9saWEgTDEpLgozLiAqKkEgRG9ja2VyIGhvc3QqKiB0byBydW4gdGhlIE5pdHJvIG5vZGUgKHRoaXMgVk0gaGFzIG5vIERvY2tlcjsgdGhlIG5vZGUKICAgY29uZmlnIGlzIGdlbmVyYXRlZCBieSB0aGUgZGVwbG95bWVudCBzY3JpcHQgZm9yIHRoYXQgaG9zdCkuCjQuIFRoZSBkZXBsb3llcidzIHByaXZhdGUga2V5IGF2YWlsYWJsZSAqKmluIHRoZSBlbnZpcm9ubWVudCBvbmx5KioKICAgKGBERVBMT1lFUl9QUklWQVRFX0tFWWApIGF0IGV4ZWN1dGlvbiB0aW1lIOKAlCBuZXZlciBpbiBhIGZpbGUgb3IgdGhlIHJlcG8uCgojIyBFeGVjdXRpb24gKyBwb3N0LWRlcGxveW1lbnQgc3RlcHMgKGluIG9yZGVyKQoKMS4gYERFUExPWUVSX1BSSVZBVEVfS0VZPeKApiBub2RlIGRlcGxveS10ZXN0bmV0LmpzIC0tZXhlY3V0ZWAKICAg4oaSIGNhcHR1cmVzIHRoZSBjcmVhdGVSb2xsdXAgdHggaGFzaCArIGNvcmUgY29udHJhY3RzIGludG8KICAgYGdlbmVyYXRlZC9kZXBsb3ltZW50LW91dHB1dC5qc29uYCBhbmQgZ2VuZXJhdGVzIHRoZSBOaXRybyBub2RlIGNvbmZpZwogICBpbnRvIGBnZW5lcmF0ZWQvbm9kZS1jb25maWcvYC4KMi4gU3RhcnQgdGhlIE5pdHJvIG5vZGUgb24gdGhlIERvY2tlciBob3N0IHdpdGggdGhhdCBjb25maWcgKHNlcXVlbmNlciArCiAgIGJhdGNoIHBvc3RlciArIHN0YWtlciByb2xlcyk7IGNvbmZpcm0gYmxvY2sgcHJvZHVjdGlvbiBhbmQgYmF0Y2ggcG9zdGluZwogICB0byBBcmJpdHJ1bSBTZXBvbGlhLgozLiBQb2ludCBCbG9ja3Njb3V0IChpbmZyYXN0cnVjdHVyZSBzdGFjaykgYXQgdGhlIG5vZGUgUlBDOyB2ZXJpZnkgdGhlCiAgIGdlbmVzaXMgYmxvY2sgYW5kIHRoZSBmaXJzdCB0cmFuc2FjdGlvbnMgcmVuZGVyLgo0LiBQb2ludCB0aGUgcmVmZXJlbmNlIGluZGV4ZXIgYXQgdGhlIG5vZGUgdW5kZXIgYSAqKm5ldyBjaGFpbiBuYW1lc3BhY2UqKgogICAoY2hhaW4gSUQgNzgyNjk0KSDigJQgUm9iaW5ob29kIENoYWluIHJlZmVyZW5jZSByZWNvcmRzIHN0YXkgdW50b3VjaGVkIGFuZAogICBzZXBhcmF0ZS4KNS4gUG9pbnQgdGhlIHBsYXRmb3JtICsgdHgtbW9uaXRvciBhdCB0aGUgdGVzdG5ldCBSUEMgKGNvbmZpZyB2YWx1ZXMgb25seSkuCjYuIFJlZ2lzdGVyIGNoYWluIElEIDc4MjY5NCBpbiBldGhlcmV1bS1saXN0cy9jaGFpbnM7IHB1Ymxpc2ggdGhlIFJQQyArCiAgIGV4cGxvcmVyIGVuZHBvaW50cyBpbiB0aGUgcmVwbyBSRUFETUUuCgojIyBGaWxlcwoKLSBgYnVpbGQtY29uZmlnLmpzYCDigJQgYnVpbGRzICsgdmFsaWRhdGVzIHRoZSBjb25maWcgd2l0aCBTREsgaGVscGVycyAoZHJ5LXJ1bjsgc3VibWl0cyBub3RoaW5nKS4KLSBgZGVwbG95LXRlc3RuZXQuanNgIOKAlCBnYXRlZCBkZXBsb3ltZW50IHNjcmlwdCAoZHJ5LXJ1biBkZWZhdWx0OyBgLS1leGVjdXRlYCByZXF1aXJlZCB0byBzdWJtaXQ7IGtleSBmcm9tIGVudiBvbmx5KS4KLSBgZ2VuZXJhdGVkL2NoYWluLWNvbmZpZy5qc29uYCwgYGdlbmVyYXRlZC9kZXBsb3ltZW50LXBhcmFtcy5qc29uYCwgYGdlbmVyYXRlZC92YWxpZGF0aW9uLXJlcG9ydC5qc29uYCDigJQgU0RLLXByb2R1Y2VkIGNvbmZpZ3VyYXRpb24gKyB0aGUgbGl2ZSBwYXJlbnQtY2hhaW4gb2JzZXJ2YXRpb25zIGl0IHdhcyBidWlsdCBhZ2FpbnN0Lgo=
+# RTBNXH — Public Testnet Deployment Package
+
+Deployment state: **DEPLOYED 2026-12-02** — rollup `0x86e6fd033eF46D515861a1fb1568ca12412F4F70` on Arbitrum Sepolia (chain ID **782694**), createRollup tx `0x8ce7e6f99a804b29fa2e97f06572fd9a8a13bb72c93872355ccdaa27ff2fb84a` at parent block 334,611,965. Config re-scoped for the funded amount (validator base stake 1.0 → 0.01 ETH); deployer balance after deployment 0.106138940309872 ETH. Full record: DEPLOYMENT-MANIFEST.md (2026-12-02 addendum, §A1–A7) and `generated/deployment-output.json`. **The network is not yet running: node bring-up needs a real Docker host (owner-held).** The dry-run transcript below is the pre-deployment funding-gate record.
+
+## Topology (owner-confirmed)
+
+| | |
+|---|---|
+| Architecture | Arbitrum Orbit **L3** (Rollup mode) |
+| Parent chain | **Arbitrum Sepolia** (chain ID 421614) |
+| Native gas currency | **ETH** (`nativeToken` = zero address — no custom fee token, no fee pricer) |
+| Data availability | **Rollup DA**: `DataAvailabilityCommittee: false` — all transaction data is posted to Arbitrum Sepolia. This is the SDK's standard rollup mode for an L3 on an Arbitrum parent; it is deliberately *not* AnyTrust/DAC (no committee trust assumption, higher posting cost). |
+| Sequencer / batch poster / validator | All three roles = the deployer address on testnet (see trust note) |
+| Owner | Deployer address on testnet (see trust note) |
+
+**Trust note, stated plainly:** on this testnet one address is the chain
+owner, the only sequencer, the only batch poster, and the only validator.
+That is a single-operator test network, not a decentralized one — the same
+honesty rule ADR-001 applies to the mainnet design. **Production must**
+separate these roles (multisig owner, distinct poster/staker keys, an
+independent validator) before any mainnet step.
+
+## Proposed chain ID: 782694 (PROPOSED — not yet a real chain ID)
+
+- 782694 is the telephone-keypad spelling of RTBNXH (R=7, T=8, B=2, N=6, X=9, H=4).
+- Verified **absent** from the chainid.network registry
+  (https://chainid.network/chains.json — 2,913 registered chain IDs) on
+  2026-12-01. Registry query script output is reproducible:
+  `curl -s https://chainid.network/chains.json` and search for `782694`.
+- It becomes a real chain ID only when `createRollup` is executed with it.
+  Before any public announcement, the ID should also be registered in the
+  ethereum-lists/chains registry so wallets and tooling resolve it.
+
+## Versions (installed and validated 2026-12-01)
+
+| Component | Version |
+|---|---|
+| @arbitrum/chain-sdk | **0.28.0** (installed in this directory) |
+| @arbitrum/nitro-contracts (SDK dependency) | ^3.2.0 → RollupCreator **v3.2** |
+| ArbOS | **51** (`InitialArbOSVersion: 51`; wasm module root = consensus release 51.1, from the SDK defaults) |
+| viem (SDK-bundled) | 1.21.3 |
+
+## Validated configuration (`generated/`)
+
+Produced by `node build-config.js`, which calls the SDK's own
+`prepareChainConfig` + `createRollupPrepareDeploymentParamsConfig` against
+the live Arbitrum Sepolia RPC — the config in `generated/deployment-params.json`
+is the SDK's output, not a hand transcription:
+
+- `chainConfig.arbitrum`: EnableArbOS true, **DataAvailabilityCommittee false**,
+  InitialArbOSVersion 51, InitialChainOwner = deployer, MaxCodeSize 24576.
+- `confirmPeriodBlocks` **150**, `challengeGracePeriodBlocks` **14400**,
+  `minimumAssertionPeriod` **75**, `validatorAfkBlocks` **201600** — the SDK's
+  defaults for the Arbitrum Sepolia parent block time.
+- `maxDataSize` **104857** (SDK value for an L2 parent).
+- `baseStake` **1 ETH**; `stakeToken` = WETH on Arbitrum Sepolia
+  (0x980B62Da83eFf3D4576C647993b0c1D7faf17c73) per SDK defaults.
+- `nativeToken` = `0x0000000000000000000000000000000000000000` (ETH gas).
+
+## Funding target: 1.5 Sepolia ETH (ESTIMATE)
+
+Parent gas price observed 2026-12-01: ~0.020 gwei (Arbitrum Sepolia RPC).
+
+| Item | Amount | Basis |
+|---|---|---|
+| Retryable-ticket call value paid with createRollup | 0.125 ETH | SDK default estimate (`createRollupGetRetryablesFeesWithDefaults`). Its live estimate path requires a funded account, so at zero balance the SDK falls back to this default — recorded as an estimate, not a measurement. |
+| createRollup transaction gas | 0.010 ETH | Allowance. At ~0.02 gwei this covers ~500M gas — far above any plausible createRollup consumption on an L2 parent. (Two direct eth_estimateGas attempts failed against the zero-balance account / encoder shape; the allowance replaces a measurement, and is labeled as such.) |
+| Validator base stake | 1.000 ETH | `baseStake` from the validated config; denominated in the WETH stake token; locked while the staker is active, recoverable on withdrawal. |
+| Batch-poster operating buffer | 0.250 ETH | Ongoing batch posting to Arbitrum Sepolia at testnet gas prices. |
+| Sequencer/ops + contingency | 0.115 ETH | Retryable redemptions, config updates, mistakes. |
+| **Total** | **1.500 Sepolia ETH** | Fund the deployer to at least this before running `--execute`. |
+
+## Dry-run proof (the gate works)
+
+```
+$ node deploy-testnet.js --dry-run
+RTBNXH testnet deployment — mode: DRY-RUN (no submission)
+✓ config loaded: proposed chain ID 782694, parent 421614
+✓ parent RPC reachable: Arbitrum Sepolia, gas price 0.020016 gwei
+  deployer 0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5
+  balance:  0 Sepolia ETH
+  required: 1.5 Sepolia ETH (funding target, estimate)
+✗ FUNDING GATE: balance is short by 1.5 Sepolia ETH. Refusing to proceed.
+(exit code 2)
+```
+
+## Remaining prerequisites (in order)
+
+1. **Owner go** for the testnet deployment itself.
+2. **Fund the deployer** `0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5` with
+   **≥ 1.5 Sepolia ETH on Arbitrum Sepolia** (faucet or bridge from Sepolia L1).
+3. **A Docker host** to run the Nitro node (this VM has no Docker; the node
+   config is generated by the deployment script for that host).
+4. The deployer's private key available **in the environment only**
+   (`DEPLOYER_PRIVATE_KEY`) at execution time — never in a file or the repo.
+
+## Execution + post-deployment steps (in order)
+
+1. `DEPLOYER_PRIVATE_KEY=… node deploy-testnet.js --execute`
+   → captures the createRollup tx hash + core contracts into
+   `generated/deployment-output.json` and generates the Nitro node config
+   into `generated/node-config/`.
+2. Start the Nitro node on the Docker host with that config (sequencer +
+   batch poster + staker roles); confirm block production and batch posting
+   to Arbitrum Sepolia.
+3. Point Blockscout (infrastructure stack) at the node RPC; verify the
+   genesis block and the first transactions render.
+4. Point the reference indexer at the node under a **new chain namespace**
+   (chain ID 782694) — Robinhood Chain reference records stay untouched and
+   separate.
+5. Point the platform + tx-monitor at the testnet RPC (config values only).
+6. Register chain ID 782694 in ethereum-lists/chains; publish the RPC +
+   explorer endpoints in the repo README.
+
+## Files
+
+- `build-config.js` — builds + validates the config with SDK helpers (dry-run; submits nothing).
+- `deploy-testnet.js` — gated deployment script (dry-run default; `--execute` required to submit; key from env only).
+- `generated/chain-config.json`, `generated/deployment-params.json`, `generated/validation-report.json` — SDK-produced configuration + the live parent-chain observations it was built against.

@@ -1,1 +1,168 @@
-LyoqCiAqIFJUQk5YSCB0ZXN0bmV0IOKAlCBidWlsZCArIHZhbGlkYXRlIHRoZSBjcmVhdGVSb2xsdXAgY29uZmlndXJhdGlvbi4KICoKICogVXNlcyBPTkxZIHRoZSBvZmZpY2lhbCBAYXJiaXRydW0vY2hhaW4tc2RrIGhlbHBlcnMsIGluIGRyeS1ydW4gZmFzaGlvbjoKICogcHJlcGFyZXMgdGhlIGNoYWluIGNvbmZpZyBhbmQgdGhlIGRlcGxveW1lbnQtcGFyYW1zIGNvbmZpZywgcmVzb2x2ZXMKICogbWF4RGF0YVNpemUgZm9yIHRoZSBBcmJpdHJ1bSBTZXBvbGlhIHBhcmVudCwgY29tcHV0ZXMgdGhlIHJldHJ5YWJsZS10aWNrZXQKICogY2FsbCB2YWx1ZSBjcmVhdGVSb2xsdXAgd2lsbCByZXF1aXJlLCBhbmQgZXN0aW1hdGVzIHRoZSBjcmVhdGVSb2xsdXAgZ2FzLgogKiBTdWJtaXRzIE5PVEhJTkcuIE91dHB1dHMgbGFuZCBpbiAuL2dlbmVyYXRlZC8gKG5vIHNlY3JldHMgYW55d2hlcmUpLgogKgogKiBUb3BvbG9neSAob3duZXItY29uZmlybWVkLCBQaGFzZSA0IGRpcmVjdGl2ZSDCpzIgKyBBRFItMDAxKToKICogICBBcmJpdHJ1bSBPcmJpdCBMMyDCtyBwYXJlbnQgQXJiaXRydW0gU2Vwb2xpYSAoNDIxNjE0KSDCtyBnYXMgPSBFVEgKICogICAobmF0aXZlVG9rZW4gPSB6ZXJvIGFkZHJlc3MpIMK3IFJvbGx1cCBtb2RlIERBIChEYXRhQXZhaWxhYmlsaXR5Q29tbWl0dGVlCiAqICAgPSBmYWxzZSDigJQgZGF0YSBwb3N0ZWQgdG8gdGhlIHBhcmVudCBjaGFpbjsgTk9UIEFueVRydXN0L0RBQykuCiAqCiAqIFJFLVNDT1BFIDIwMjYtMTItMDIgKG93bmVyIGZ1bmRpbmcpOiBiYXNlU3Rha2UgaXMgc2V0IGV4cGxpY2l0bHkgdG8KICogMC4wMSBFVEggYmVsb3cg4oCUIGEgbWluaW1hbCB0ZXN0bmV0IHZhbHVlLiBUaGUgU0RLIGRlZmF1bHQgKDEgRVRIKSB3YXMKICogc2l6ZWQgZm9yIGEgMS41IEVUSCBmdW5kaW5nIHRhcmdldCB0aGUgb3duZXIgc3VwZXJzZWRlZCB3aXRoIHRoZSBhY3R1YWwKICogZnVuZGluZyBzZW50ICgwLjEzMSBFVEggKyAwLjEgRVRIIHRvcC11cCkuIFRoZSBzdGFrZSBpcyBhIHBhcmFtZXRlciBvZgogKiB0aGUgcm9sbHVwIHdlIG9wZXJhdGU7IG9uIHRoaXMgc2luZ2xlLW9wZXJhdG9yIHRlc3RuZXQgYSBtaW5pbWFsIHN0YWtlCiAqIGlzIHN1ZmZpY2llbnQuIEV2ZXJ5IG90aGVyIHBhcmFtZXRlciBpcyB1bmNoYW5nZWQuIFNlZQogKiBERVBMT1lNRU5ULU1BTklGRVNULm1kIGFkZGVuZHVtICgyMDI2LTEyLTAyKSBmb3IgdGhlIGZ1bGwgcmVjb3JkLgogKi8KY29uc3QgZnMgPSByZXF1aXJlKCdmcycpOwpjb25zdCBwYXRoID0gcmVxdWlyZSgncGF0aCcpOwpjb25zdCB7IGNyZWF0ZVB1YmxpY0NsaWVudCwgaHR0cCwgemVyb0FkZHJlc3MsIGZvcm1hdEV0aGVyLCBwYXJzZUV0aGVyIH0gPSByZXF1aXJlKCd2aWVtJyk7CmNvbnN0IHsgYXJiaXRydW1TZXBvbGlhIH0gPSByZXF1aXJlKCd2aWVtL2NoYWlucycpOwpjb25zdCB7CiAgcHJlcGFyZUNoYWluQ29uZmlnLAogIGNyZWF0ZVJvbGx1cFByZXBhcmVEZXBsb3ltZW50UGFyYW1zQ29uZmlnLAogIGNyZWF0ZVJvbGx1cEdldFJldHJ5YWJsZXNGZWVzV2l0aERlZmF1bHRzLAogIGNyZWF0ZVJvbGx1cFByZXBhcmVUcmFuc2FjdGlvblJlcXVlc3QsCn0gPSByZXF1aXJlKCdAYXJiaXRydW0vY2hhaW4tc2RrJyk7Ci8vIE5vdCByZS1leHBvcnRlZCBmcm9tIHRoZSBwYWNrYWdlIHJvb3QgaW4gMC4yOC4wIGFuZCB0aGUgZXhwb3J0cyBtYXAgYmxvY2tzCi8vIHRoZSBzdWJwYXRoLCBzbyByZXF1aXJlIHRoZSBTREsncyBvd24gZGlzdCBmaWxlIGJ5IHBhdGguCmNvbnN0IHsgY3JlYXRlUm9sbHVwR2V0TWF4RGF0YVNpemUgfSA9IHJlcXVpcmUoJy4vbm9kZV9tb2R1bGVzL0BhcmJpdHJ1bS9jaGFpbi1zZGsvZGlzdC9jcmVhdGVSb2xsdXBHZXRNYXhEYXRhU2l6ZScpOwoKY29uc3QgREVQTE9ZRVIgPSAnMHhmMmNjZjhDMmM3MTVBZDBlMTQ3NzQ1RjlDYzhhMzZlN2RDZjgzNkM1JzsKY29uc3QgUEFSRU5UX0NIQUlOX0lEID0gNDIxNjE0OyAvLyBBcmJpdHJ1bSBTZXBvbGlhCmNvbnN0IFBBUkVOVF9SUEMgPSBwcm9jZXNzLmVudi5QQVJFTlRfUlBDX1VSTCB8fCAnaHR0cHM6Ly9zZXBvbGlhLXJvbGx1cC5hcmJpdHJ1bS5pby9ycGMnOwovLyBQUk9QT1NFRCBjaGFpbiBJRCDigJQgdmVyaWZpZWQgYWJzZW50IGZyb20gdGhlIGNoYWluaWQubmV0d29yayByZWdpc3RyeSBvbgovLyAyMDI2LTEyLTAxIChzZWUgUkVBRE1FKS4gVDkgc3BlbGxpbmcgb2YgUlRCTlhIOiBSNyBUOCBCMiBONiBYOSBINC4KLy8gSXQgYmVjb21lcyBhIHJlYWwgY2hhaW4gSUQgb25seSB3aGVuIHRoZSByb2xsdXAgaXMgZGVwbG95ZWQgd2l0aCBpdC4KY29uc3QgUlRCTlhIX1RFU1RORVRfQ0hBSU5fSUQgPSA3ODI2OTRuOwoKYXN5bmMgZnVuY3Rpb24gbWFpbigpIHsKICBjb25zdCBwdWJsaWNDbGllbnQgPSBjcmVhdGVQdWJsaWNDbGllbnQoewogICAgY2hhaW46IGFyYml0cnVtU2Vwb2xpYSwKICAgIHRyYW5zcG9ydDogaHR0cChQQVJFTlRfUlBDKSwKICB9KTsKCiAgY29uc3QgW2JhbGFuY2UsIGdhc1ByaWNlLCBibG9ja051bWJlcl0gPSBhd2FpdCBQcm9taXNlLmFsbChbCiAgICBwdWJsaWNDbGllbnQuZ2V0QmFsYW5jZSh7IGFkZHJlc3M6IERFUExPWUVSIH0pLAogICAgcHVibGljQ2xpZW50LmdldEdhc1ByaWNlKCksCiAgICBwdWJsaWNDbGllbnQuZ2V0QmxvY2tOdW1iZXIoKSwKICBdKTsKCiAgLy8gMS4gQ2hhaW4gY29uZmlnIOKAlCBSb2xsdXAgREEgKERBQyBkaXNhYmxlZCksIGRlcGxveWVyIGlzIGluaXRpYWwgb3duZXIuCiAgY29uc3QgY2hhaW5Db25maWcgPSBwcmVwYXJlQ2hhaW5Db25maWcoewogICAgY2hhaW5JZDogTnVtYmVyKFJUQk5YSF9URVNUTkVUX0NIQUlOX0lEKSwKICAgIGFyYml0cnVtOiB7CiAgICAgIEluaXRpYWxDaGFpbk93bmVyOiBERVBMT1lFUiwKICAgICAgRGF0YUF2YWlsYWJpbGl0eUNvbW1pdHRlZTogZmFsc2UsCiAgICB9LAogIH0pOwoKICAvLyAyLiBEZXBsb3ltZW50LXBhcmFtcyBjb25maWcgKGNvbmZpcm1QYXJhbXMgZXRjLiBkZWZhdWx0ZWQgYnkgdGhlIFNESwogIC8vICAgIGZvciB0aGUgQXJiaXRydW0gU2Vwb2xpYSBwYXJlbnQgYmxvY2sgdGltZSkuCiAgY29uc3QgY29uZmlnID0gY3JlYXRlUm9sbHVwUHJlcGFyZURlcGxveW1lbnRQYXJhbXNDb25maWcocHVibGljQ2xpZW50LCB7CiAgICBjaGFpbklkOiBSVEJOWEhfVEVTVE5FVF9DSEFJTl9JRCwKICAgIG93bmVyOiBERVBMT1lFUiwKICAgIGNoYWluQ29uZmlnLAogICAgLy8gUkUtU0NPUEUgMjAyNi0xMi0wMjogbWluaW1hbCB0ZXN0bmV0IGJhc2Ugc3Rha2UgKFNESyBkZWZhdWx0IGlzIDEgRVRIKS4KICAgIC8vIFBhc3NlZCB0aHJvdWdoIHRoZSBTREsncyBvd24gY29uZmlnIGhlbHBlciwgc28gdGhlIHJlc3VsdCByZW1haW5zCiAgICAvLyBTREstdmFsaWRhdGVkOyBzdGFrZVRva2VuIHN0YXlzIHRoZSBTREsgZGVmYXVsdCAoV0VUSCBvbiBBcmIgU2Vwb2xpYSkuCiAgICBiYXNlU3Rha2U6IHBhcnNlRXRoZXIoJzAuMDEnKSwKICB9KTsKCiAgLy8gMy4gbWF4RGF0YVNpemUgZm9yIGFuIEwyIHBhcmVudCAoQXJiaXRydW0gU2Vwb2xpYSkgcGVyIHRoZSBTREsuCiAgY29uc3QgbWF4RGF0YVNpemUgPSBjcmVhdGVSb2xsdXBHZXRNYXhEYXRhU2l6ZShQQVJFTlRfQ0hBSU5fSUQpOwoKICAvLyA0LiBGdWxsIGNyZWF0ZVJvbGx1cCBwYXJhbXMuCiAgY29uc3QgY3JlYXRlUm9sbHVwUGFyYW1zID0gewogICAgY29uZmlnLAogICAgYmF0Y2hQb3N0ZXJzOiBbREVQTE9ZRVJdLAogICAgdmFsaWRhdG9yczogW0RFUExPWUVSXSwKICAgIG5hdGl2ZVRva2VuOiB6ZXJvQWRkcmVzcywgLy8gRVRIIGdhcyDigJQgbm8gY3VzdG9tIGZlZSB0b2tlbiwgbm8gcHJpY2VyCiAgICBkZXBsb3lGYWN0b3JpZXNUb0wyOiB0cnVlLAogICAgbWF4RGF0YVNpemUsCiAgfTsKCiAgLy8gNS4gQ2FsbCB2YWx1ZSBjcmVhdGVSb2xsdXAgcmVxdWlyZXMgKHJldHJ5YWJsZSB0aWNrZXRzIGZvciB0aGUgTDIKICAvLyAgICBmYWN0b3J5IGRlcGxveW1lbnQsIHBhaWQgaW4gcGFyZW50IEVUSCBiZWNhdXNlIG5hdGl2ZVRva2VuID0gRVRIKS4KICAvLyAgICBUaGlzIGVxdWFscyBjcmVhdGVSb2xsdXBHZXRDYWxsVmFsdWUncyByZXN1bHQgd2hlbmV2ZXIKICAvLyAgICBkZXBsb3lGYWN0b3JpZXNUb0wyIGlzIHRydWUgYW5kIG5hdGl2ZVRva2VuIGlzIHRoZSB6ZXJvIGFkZHJlc3MuCiAgY29uc3QgY2FsbFZhbHVlID0gYXdhaXQgY3JlYXRlUm9sbHVwR2V0UmV0cnlhYmxlc0ZlZXNXaXRoRGVmYXVsdHMocHVibGljQ2xpZW50LCB7CiAgICBhY2NvdW50OiBERVBMT1lFUiwKICAgIG5hdGl2ZVRva2VuOiB6ZXJvQWRkcmVzcywKICB9KTsKCiAgLy8gNi4gR2FzIGVzdGltYXRlIGZvciB0aGUgY3JlYXRlUm9sbHVwIGNhbGwgaXRzZWxmICh2YWx1ZSBzdHJpcHBlZCBzbyB0aGUKICAvLyAgICB6ZXJvLWJhbGFuY2UgZGVwbG95ZXIgZG9lc24ndCB0cmlwIHRoZSB2YWx1ZSBjaGVjayBkdXJpbmcgZXN0aW1hdGlvbjsKICAvLyAgICBnYXMgdW5pdHMgYXJlIHdoYXQgd2Ugd2FudCkuCiAgbGV0IGNyZWF0ZVJvbGx1cEdhcyA9IG51bGw7CiAgbGV0IGNyZWF0ZVJvbGx1cEdhc0Vycm9yID0gbnVsbDsKICB0cnkgewogICAgY29uc3QgcmVxdWVzdCA9IGF3YWl0IGNyZWF0ZVJvbGx1cFByZXBhcmVUcmFuc2FjdGlvblJlcXVlc3QoewogICAgICBwYXJhbXM6IGNyZWF0ZVJvbGx1cFBhcmFtcywKICAgICAgcGFyZW50Q2hhaW5QdWJsaWNDbGllbnQ6IHB1YmxpY0NsaWVudCwKICAgIH0pOwogICAgY3JlYXRlUm9sbHVwR2FzID0gYXdhaXQgcHVibGljQ2xpZW50LmVzdGltYXRlR2FzKHsKICAgICAgYWNjb3VudDogREVQTE9ZRVIsCiAgICAgIHRvOiByZXF1ZXN0LnRvLAogICAgICBkYXRhOiByZXF1ZXN0LmRhdGEsCiAgICAgIHZhbHVlOiAwbiwKICAgIH0pOwogIH0gY2F0Y2ggKGUpIHsKICAgIGNyZWF0ZVJvbGx1cEdhc0Vycm9yID0gU3RyaW5nKGUgJiYgZS5tZXNzYWdlID8gZS5tZXNzYWdlIDogZSkuc2xpY2UoMCwgNDAwKTsKICB9CgogIGNvbnN0IGRlcGxveW1lbnRDb3N0V2VpID0gY3JlYXRlUm9sbHVwR2FzID8gY3JlYXRlUm9sbHVwR2FzICogZ2FzUHJpY2UgOiBudWxsOwoKICBjb25zdCBvdXQgPSB7CiAgICBnZW5lcmF0ZWRBdDogbmV3IERhdGUoKS50b0lTT1N0cmluZygpLAogICAgc2RrOiB7IG5hbWU6ICdAYXJiaXRydW0vY2hhaW4tc2RrJywgdmVyc2lvbjogSlNPTi5wYXJzZShmcy5yZWFkRmlsZVN5bmMocGF0aC5qb2luKF9fZGlybmFtZSwgJ25vZGVfbW9kdWxlcy9AYXJiaXRydW0vY2hhaW4tc2RrL3BhY2thZ2UuanNvbicpLCAndXRmOCcpKS52ZXJzaW9uIH0sCiAgICBwYXJlbnRDaGFpbjogewogICAgICBuYW1lOiAnQXJiaXRydW0gU2Vwb2xpYScsCiAgICAgIGNoYWluSWQ6IFBBUkVOVF9DSEFJTl9JRCwKICAgICAgcnBjOiBQQVJFTlRfUlBDLAogICAgICBibG9ja051bWJlcjogYmxvY2tOdW1iZXIudG9TdHJpbmcoKSwKICAgICAgZ2FzUHJpY2VXZWk6IGdhc1ByaWNlLnRvU3RyaW5nKCksCiAgICAgIGdhc1ByaWNlR3dlaTogTnVtYmVyKGdhc1ByaWNlKSAvIDFlOSwKICAgIH0sCiAgICBkZXBsb3llcjogewogICAgICBhZGRyZXNzOiBERVBMT1lFUiwKICAgICAgYmFsYW5jZVdlaTogYmFsYW5jZS50b1N0cmluZygpLAogICAgICBiYWxhbmNlRXRoOiBmb3JtYXRFdGhlcihiYWxhbmNlKSwKICAgICAgcm9sZXM6IFsnb3duZXInLCAnaW5pdGlhbENoYWluT3duZXInLCAnYmF0Y2hQb3N0ZXInLCAndmFsaWRhdG9yICh0ZXN0bmV0IG9ubHkg4oCUIHByb2R1Y3Rpb24gc2VwYXJhdGVzIHRoZXNlKSddLAogICAgfSwKICAgIHByb3Bvc2VkQ2hhaW5JZDogUlRCTlhIX1RFU1RORVRfQ0hBSU5fSUQudG9TdHJpbmcoKSwKICAgIGNoYWluQ29uZmlnLAogICAgY3JlYXRlUm9sbHVwUGFyYW1zOiB7CiAgICAgIGNvbmZpZywKICAgICAgYmF0Y2hQb3N0ZXJzOiBjcmVhdGVSb2xsdXBQYXJhbXMuYmF0Y2hQb3N0ZXJzLAogICAgICB2YWxpZGF0b3JzOiBjcmVhdGVSb2xsdXBQYXJhbXMudmFsaWRhdG9ycywKICAgICAgbmF0aXZlVG9rZW46IGNyZWF0ZVJvbGx1cFBhcmFtcy5uYXRpdmVUb2tlbiwKICAgICAgZGVwbG95RmFjdG9yaWVzVG9MMjogdHJ1ZSwKICAgICAgbWF4RGF0YVNpemU6IG1heERhdGFTaXplLnRvU3RyaW5nKCksCiAgICB9LAogICAgY2FsbFZhbHVlV2VpOiBjYWxsVmFsdWUudG9TdHJpbmcoKSwKICAgIGNhbGxWYWx1ZUV0aDogZm9ybWF0RXRoZXIoY2FsbFZhbHVlKSwKICAgIGNyZWF0ZVJvbGx1cEdhc0VzdGltYXRlOiBjcmVhdGVSb2xsdXBHYXMgPyBjcmVhdGVSb2xsdXBHYXMudG9TdHJpbmcoKSA6IG51bGwsCiAgICBjcmVhdGVSb2xsdXBHYXNFcnJvciwKICAgIGNyZWF0ZVJvbGx1cERlcGxveW1lbnRDb3N0RXRoOiBkZXBsb3ltZW50Q29zdFdlaSA/IGZvcm1hdEV0aGVyKGRlcGxveW1lbnRDb3N0V2VpKSA6IG51bGwsCiAgfTsKCiAgY29uc3QgYmlnSW50UmVwbGFjZXIgPSAoX2ssIHYpID0+ICh0eXBlb2YgdiA9PT0gJ2JpZ2ludCcgPyB2LnRvU3RyaW5nKCkgOiB2KTsKICBjb25zdCBkaXIgPSBwYXRoLmpvaW4oX19kaXJuYW1lLCAnZ2VuZXJhdGVkJyk7CiAgZnMubWtkaXJTeW5jKGRpciwgeyByZWN1cnNpdmU6IHRydWUgfSk7CiAgZnMud3JpdGVGaWxlU3luYyhwYXRoLmpvaW4oZGlyLCAnY2hhaW4tY29uZmlnLmpzb24nKSwgSlNPTi5zdHJpbmdpZnkoY2hhaW5Db25maWcsIGJpZ0ludFJlcGxhY2VyLCAyKSk7CiAgZnMud3JpdGVGaWxlU3luYyhwYXRoLmpvaW4oZGlyLCAnZGVwbG95bWVudC1wYXJhbXMuanNvbicpLCBKU09OLnN0cmluZ2lmeShvdXQuY3JlYXRlUm9sbHVwUGFyYW1zLCBiaWdJbnRSZXBsYWNlciwgMikpOwogIGZzLndyaXRlRmlsZVN5bmMocGF0aC5qb2luKGRpciwgJ3ZhbGlkYXRpb24tcmVwb3J0Lmpzb24nKSwgSlNPTi5zdHJpbmdpZnkob3V0LCBiaWdJbnRSZXBsYWNlciwgMikpOwogIGNvbnNvbGUubG9nKEpTT04uc3RyaW5naWZ5KG91dCwgYmlnSW50UmVwbGFjZXIsIDIpKTsKfQoKbWFpbigpLmNhdGNoKChlKSA9PiB7CiAgY29uc29sZS5lcnJvcignYnVpbGQtY29uZmlnIGZhaWxlZDonLCBlKTsKICBwcm9jZXNzLmV4aXQoMSk7Cn0pOwo=
+/**
+ * RTBNXH testnet — build + validate the createRollup configuration.
+ *
+ * Uses ONLY the official @arbitrum/chain-sdk helpers, in dry-run fashion:
+ * prepares the chain config and the deployment-params config, resolves
+ * maxDataSize for the Arbitrum Sepolia parent, computes the retryable-ticket
+ * call value createRollup will require, and estimates the createRollup gas.
+ * Submits NOTHING. Outputs land in ./generated/ (no secrets anywhere).
+ *
+ * Topology (owner-confirmed, Phase 4 directive §2 + ADR-001):
+ *   Arbitrum Orbit L3 · parent Arbitrum Sepolia (421614) · gas = ETH
+ *   (nativeToken = zero address) · Rollup mode DA (DataAvailabilityCommittee
+ *   = false — data posted to the parent chain; NOT AnyTrust/DAC).
+ *
+ * RE-SCOPE 2026-12-02 (owner funding): baseStake is set explicitly to
+ * 0.01 ETH below — a minimal testnet value. The SDK default (1 ETH) was
+ * sized for a 1.5 ETH funding target the owner superseded with the actual
+ * funding sent (0.131 ETH + 0.1 ETH top-up). The stake is a parameter of
+ * the rollup we operate; on this single-operator testnet a minimal stake
+ * is sufficient. Every other parameter is unchanged. See
+ * DEPLOYMENT-MANIFEST.md addendum (2026-12-02) for the full record.
+ */
+const fs = require('fs');
+const path = require('path');
+const { createPublicClient, http, zeroAddress, formatEther, parseEther } = require('viem');
+const { arbitrumSepolia } = require('viem/chains');
+const {
+  prepareChainConfig,
+  createRollupPrepareDeploymentParamsConfig,
+  createRollupGetRetryablesFeesWithDefaults,
+  createRollupPrepareTransactionRequest,
+} = require('@arbitrum/chain-sdk');
+// Not re-exported from the package root in 0.28.0 and the exports map blocks
+// the subpath, so require the SDK's own dist file by path.
+const { createRollupGetMaxDataSize } = require('./node_modules/@arbitrum/chain-sdk/dist/createRollupGetMaxDataSize');
+
+const DEPLOYER = '0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5';
+const PARENT_CHAIN_ID = 421614; // Arbitrum Sepolia
+const PARENT_RPC = process.env.PARENT_RPC_URL || 'https://sepolia-rollup.arbitrum.io/rpc';
+// PROPOSED chain ID — verified absent from the chainid.network registry on
+// 2026-12-01 (see README). T9 spelling of RTBNXH: R7 T8 B2 N6 X9 H4.
+// It becomes a real chain ID only when the rollup is deployed with it.
+const RTBNXH_TESTNET_CHAIN_ID = 782694n;
+
+async function main() {
+  const publicClient = createPublicClient({
+    chain: arbitrumSepolia,
+    transport: http(PARENT_RPC),
+  });
+
+  const [balance, gasPrice, blockNumber] = await Promise.all([
+    publicClient.getBalance({ address: DEPLOYER }),
+    publicClient.getGasPrice(),
+    publicClient.getBlockNumber(),
+  ]);
+
+  // 1. Chain config — Rollup DA (DAC disabled), deployer is initial owner.
+  const chainConfig = prepareChainConfig({
+    chainId: Number(RTBNXH_TESTNET_CHAIN_ID),
+    arbitrum: {
+      InitialChainOwner: DEPLOYER,
+      DataAvailabilityCommittee: false,
+    },
+  });
+
+  // 2. Deployment-params config (confirmParams etc. defaulted by the SDK
+  //    for the Arbitrum Sepolia parent block time).
+  const config = createRollupPrepareDeploymentParamsConfig(publicClient, {
+    chainId: RTBNXH_TESTNET_CHAIN_ID,
+    owner: DEPLOYER,
+    chainConfig,
+    // RE-SCOPE 2026-12-02: minimal testnet base stake (SDK default is 1 ETH).
+    // Passed through the SDK's own config helper, so the result remains
+    // SDK-validated; stakeToken stays the SDK default (WETH on Arb Sepolia).
+    baseStake: parseEther('0.01'),
+  });
+
+  // 3. maxDataSize for an L2 parent (Arbitrum Sepolia) per the SDK.
+  const maxDataSize = createRollupGetMaxDataSize(PARENT_CHAIN_ID);
+
+  // 4. Full createRollup params.
+  const createRollupParams = {
+    config,
+    batchPosters: [DEPLOYER],
+    validators: [DEPLOYER],
+    nativeToken: zeroAddress, // ETH gas — no custom fee token, no pricer
+    deployFactoriesToL2: true,
+    maxDataSize,
+  };
+
+  // 5. Call value createRollup requires (retryable tickets for the L2
+  //    factory deployment, paid in parent ETH because nativeToken = ETH).
+  //    This equals createRollupGetCallValue's result whenever
+  //    deployFactoriesToL2 is true and nativeToken is the zero address.
+  const callValue = await createRollupGetRetryablesFeesWithDefaults(publicClient, {
+    account: DEPLOYER,
+    nativeToken: zeroAddress,
+  });
+
+  // 6. Gas estimate for the createRollup call itself (value stripped so the
+  //    zero-balance deployer doesn't trip the value check during estimation;
+  //    gas units are what we want).
+  let createRollupGas = null;
+  let createRollupGasError = null;
+  try {
+    const request = await createRollupPrepareTransactionRequest({
+      params: createRollupParams,
+      parentChainPublicClient: publicClient,
+    });
+    createRollupGas = await publicClient.estimateGas({
+      account: DEPLOYER,
+      to: request.to,
+      data: request.data,
+      value: 0n,
+    });
+  } catch (e) {
+    createRollupGasError = String(e && e.message ? e.message : e).slice(0, 400);
+  }
+
+  const deploymentCostWei = createRollupGas ? createRollupGas * gasPrice : null;
+
+  const out = {
+    generatedAt: new Date().toISOString(),
+    sdk: { name: '@arbitrum/chain-sdk', version: JSON.parse(fs.readFileSync(path.join(__dirname, 'node_modules/@arbitrum/chain-sdk/package.json'), 'utf8')).version },
+    parentChain: {
+      name: 'Arbitrum Sepolia',
+      chainId: PARENT_CHAIN_ID,
+      rpc: PARENT_RPC,
+      blockNumber: blockNumber.toString(),
+      gasPriceWei: gasPrice.toString(),
+      gasPriceGwei: Number(gasPrice) / 1e9,
+    },
+    deployer: {
+      address: DEPLOYER,
+      balanceWei: balance.toString(),
+      balanceEth: formatEther(balance),
+      roles: ['owner', 'initialChainOwner', 'batchPoster', 'validator (testnet only — production separates these)'],
+    },
+    proposedChainId: RTBNXH_TESTNET_CHAIN_ID.toString(),
+    chainConfig,
+    createRollupParams: {
+      config,
+      batchPosters: createRollupParams.batchPosters,
+      validators: createRollupParams.validators,
+      nativeToken: createRollupParams.nativeToken,
+      deployFactoriesToL2: true,
+      maxDataSize: maxDataSize.toString(),
+    },
+    callValueWei: callValue.toString(),
+    callValueEth: formatEther(callValue),
+    createRollupGasEstimate: createRollupGas ? createRollupGas.toString() : null,
+    createRollupGasError,
+    createRollupDeploymentCostEth: deploymentCostWei ? formatEther(deploymentCostWei) : null,
+  };
+
+  const bigIntReplacer = (_k, v) => (typeof v === 'bigint' ? v.toString() : v);
+  const dir = path.join(__dirname, 'generated');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'chain-config.json'), JSON.stringify(chainConfig, bigIntReplacer, 2));
+  fs.writeFileSync(path.join(dir, 'deployment-params.json'), JSON.stringify(out.createRollupParams, bigIntReplacer, 2));
+  fs.writeFileSync(path.join(dir, 'validation-report.json'), JSON.stringify(out, bigIntReplacer, 2));
+  console.log(JSON.stringify(out, bigIntReplacer, 2));
+}
+
+main().catch((e) => {
+  console.error('build-config failed:', e);
+  process.exit(1);
+});
