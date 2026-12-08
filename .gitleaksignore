@@ -42,3 +42,12 @@
 # Faucet config string next to the empty example FAUCET_PRIVATE_KEY=
 8c3cc2ec7f35d535ef955e7b364615346fe6d007:developers/faucet/.env.example:generic-api-key:10
 994cfb2f51a239fdf931aa45e7c9d6421ec71153:developers/faucet/faucet.js:generic-api-key:33
+
+# Public Ethereum address — generated deployment reports (stakeToken),
+# re-exposed under commit ef255db when the generated JSONs were
+# republished raw (failed Security run #40, 2026-12-08). Same public
+# stake-token address as the entries above. The .gitleaks.toml
+# allowlist now covers this address in any future commit; these two
+# fingerprints cover this specific commit.
+ef255db485942e3c3dedc7d962563ef0dbc1dc53:chain/testnet/generated/validation-report.json:generic-api-key:87
+ef255db485942e3c3dedc7d962563ef0dbc1dc53:chain/testnet/generated/deployment-params.json:generic-api-key:30
