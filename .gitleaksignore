@@ -1,0 +1,44 @@
+# .gitleaksignore — known false positives for the RTBNXH-Chain secret scan.
+#
+# Every fingerprint below was triaged on 2026-12-08 against a full-history
+# gitleaks run (v8.30.1, default config): 16 hits, all from the
+# generic-api-key rule, NONE of them real credentials. They are:
+#   * public Ethereum contract/token addresses in generated deployment
+#     reports and the ops-center panels (public by design),
+#   * the well-known Hardhat/Anvil default development private keys used
+#     in local-only examples, benchmarks and the bridge rehearsal script
+#     (published by Hardhat/Anvil themselves; they control nothing off a
+#     local dev chain),
+#   * one local benchmark transaction hash (64-hex format trips the rule),
+#   * one faucet config string swept up next to an empty example
+#     FAUCET_PRIVATE_KEY= assignment in the .env.example / faucet.js.
+# Anything NOT listed here must still fail the scan. Add new fingerprints
+# only with a triage note in the commit that introduces them.
+
+# Public Ethereum addresses — generated deployment reports (stakeToken)
+4169270b8b0aba6c6c5cd07be082c6fb0e34fed9:chain/testnet/generated/deployment-params.json:generic-api-key:1
+84cd5f8c85ac5d1920daaa4afead61ac8ccf23df:chain/testnet/generated/deployment-params.json:generic-api-key:30
+84cd5f8c85ac5d1920daaa4afead61ac8ccf23df:chain/testnet/generated/run-stdout.json:generic-api-key:87
+84cd5f8c85ac5d1920daaa4afead61ac8ccf23df:chain/testnet/generated/validation-report.json:generic-api-key:87
+
+# Public Ethereum addresses — ops-center panels (tokenAddress)
+03206f5fdde4df2cadc0788aae42dbef3ee7d96b:services/ops-center/panels/deployments.json:generic-api-key:14
+03206f5fdde4df2cadc0788aae42dbef3ee7d96b:services/ops-center/tools/build-panels.js:generic-api-key:129
+
+# Public Ethereum address — benchmark script (TOKEN)
+84cd5f8c85ac5d1920daaa4afead61ac8ccf23df:benchmarks/scripts/phase-a.mjs:generic-api-key:9
+
+# Local benchmark transaction hash (TOKEN_DEPLOY_TX), not a key
+84cd5f8c85ac5d1920daaa4afead61ac8ccf23df:benchmarks/scripts/phase-a.mjs:generic-api-key:10
+
+# Hardhat/Anvil default development keys (public, local-only)
+994cfb2f51a239fdf931aa45e7c9d6421ec71153:developers/examples/env.js:generic-api-key:18
+994cfb2f51a239fdf931aa45e7c9d6421ec71153:developers/examples/env.js:generic-api-key:22
+84cd5f8c85ac5d1920daaa4afead61ac8ccf23df:benchmarks/scripts/phase-b.mjs:generic-api-key:15
+84cd5f8c85ac5d1920daaa4afead61ac8ccf23df:bridge/rehearsal/drive.sh:generic-api-key:20
+84cd5f8c85ac5d1920daaa4afead61ac8ccf23df:bridge/rehearsal/drive.sh:generic-api-key:21
+84cd5f8c85ac5d1920daaa4afead61ac8ccf23df:bridge/rehearsal/drive.sh:generic-api-key:22
+
+# Faucet config string next to the empty example FAUCET_PRIVATE_KEY=
+8c3cc2ec7f35d535ef955e7b364615346fe6d007:developers/faucet/.env.example:generic-api-key:10
+994cfb2f51a239fdf931aa45e7c9d6421ec71153:developers/faucet/faucet.js:generic-api-key:33
