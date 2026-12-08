@@ -27,9 +27,7 @@ contract RtbnxhFactory is IRtbnxhFactory {
 
     function createPair(address tokenA, address tokenB) external returns (address pair) {
         require(tokenA != tokenB, "RTBNXH Factory: identical addresses");
-        (address token0, address token1) = tokenA < tokenB
-            ? (tokenA, tokenB)
-            : (tokenB, tokenA);
+        (address token0, address token1) = tokenA < tokenB ? (tokenA, tokenB) : (tokenB, tokenA);
         require(token0 != address(0), "RTBNXH Factory: zero address");
         require(getPair[token0][token1] == address(0), "RTBNXH Factory: pair exists");
 

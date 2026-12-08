@@ -24,7 +24,7 @@ contract WETH is ERC20 {
 
     function withdraw(uint256 amount) public {
         _burn(msg.sender, amount);
-        (bool ok, ) = msg.sender.call{value: amount}("");
+        (bool ok,) = msg.sender.call{value: amount}("");
         require(ok, "RTBNXH WETH: ETH transfer failed");
         emit Withdrawal(msg.sender, amount);
     }

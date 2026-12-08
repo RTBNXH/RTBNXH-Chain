@@ -10,11 +10,7 @@ import {RtbnxhMath} from "./RtbnxhMath.sol";
 ///   amountOut = (amountIn * 997 * reserveOut) / (reserveIn * 1000 + amountIn * 997)
 library RtbnxhLibrary {
     /// @notice Returns the sorted (token0, token1) order used by pairs.
-    function sortTokens(address tokenA, address tokenB)
-        internal
-        pure
-        returns (address token0, address token1)
-    {
+    function sortTokens(address tokenA, address tokenB) internal pure returns (address token0, address token1) {
         require(tokenA != tokenB, "RTBNXH Library: identical addresses");
         (token0, token1) = tokenA < tokenB ? (tokenA, tokenB) : (tokenB, tokenA);
         require(token0 != address(0), "RTBNXH Library: zero address");
@@ -24,23 +20,14 @@ library RtbnxhLibrary {
     /// The init code hash is computed from the pair's creation code at
     /// compile/link time rather than hardcoded, so it can never drift from
     /// the deployed bytecode in this project.
-    function pairFor(address factory, address tokenA, address tokenB)
-        internal
-        pure
-        returns (address pair)
-    {
+    function pairFor(address factory, address tokenA, address tokenB) internal pure returns (address pair) {
         (address token0, address token1) = sortTokens(tokenA, tokenB);
         bytes32 initCodeHash = keccak256(type(RtbnxhPair).creationCode);
         pair = address(
             uint160(
                 uint256(
                     keccak256(
-                        abi.encodePacked(
-                            hex"ff",
-                            factory,
-                            keccak256(abi.encodePacked(token0, token1)),
-                            initCodeHash
-                        )
+                        abi.encodePacked(hex"ff", factory, keccak256(abi.encodePacked(token0, token1)), initCodeHash)
                     )
                 )
             )
@@ -52,21 +39,15 @@ library RtbnxhLibrary {
         view
         returns (uint256 reserveA, uint256 reserveB)
     {
-        (address token0, ) = sortTokens(tokenA, tokenB);
-        (uint112 reserve0, uint112 reserve1, ) = IRtbnxhPair(pairFor(factory, tokenA, tokenB))
-            .getReserves();
-        (reserveA, reserveB) = tokenA == token0
-            ? (uint256(reserve0), uint256(reserve1))
-            : (uint256(reserve1), uint256(reserve0));
+        (address token0,) = sortTokens(tokenA, tokenB);
+        (uint112 reserve0, uint112 reserve1,) = IRtbnxhPair(pairFor(factory, tokenA, tokenB)).getReserves();
+        (reserveA, reserveB) =
+            tokenA == token0 ? (uint256(reserve0), uint256(reserve1)) : (uint256(reserve1), uint256(reserve0));
     }
 
     /// @notice Equivalent amount of the other asset at the current price,
     /// ignoring the swap fee (for liquidity provisioning).
-    function quote(uint256 amountA, uint256 reserveA, uint256 reserveB)
-        internal
-        pure
-        returns (uint256 amountB)
-    {
+    function quote(uint256 amountA, uint256 reserveA, uint256 reserveB) internal pure returns (uint256 amountB) {
         require(amountA > 0, "RTBNXH Library: insufficient amount");
         require(reserveA > 0 && reserveB > 0, "RTBNXH Library: insufficient liquidity");
         amountB = (amountA * reserveB) / reserveA;

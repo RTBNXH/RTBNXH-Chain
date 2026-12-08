@@ -78,14 +78,7 @@ contract RtbnxhRouter {
         address to,
         uint256 deadline
     ) external ensure(deadline) returns (uint256 amountA, uint256 amountB, uint256 liquidity) {
-        (amountA, amountB) = _addLiquidity(
-            tokenA,
-            tokenB,
-            amountADesired,
-            amountBDesired,
-            amountAMin,
-            amountBMin
-        );
+        (amountA, amountB) = _addLiquidity(tokenA, tokenB, amountADesired, amountBDesired, amountAMin, amountBMin);
         address pair = RtbnxhLibrary.pairFor(factory, tokenA, tokenB);
         IERC20(tokenA).safeTransferFrom(msg.sender, pair, amountA);
         IERC20(tokenB).safeTransferFrom(msg.sender, pair, amountB);
@@ -99,20 +92,9 @@ contract RtbnxhRouter {
         uint256 amountETHMin,
         address to,
         uint256 deadline
-    )
-        external
-        payable
-        ensure(deadline)
-        returns (uint256 amountToken, uint256 amountETH, uint256 liquidity)
-    {
-        (amountToken, amountETH) = _addLiquidity(
-            token,
-            WETH,
-            amountTokenDesired,
-            msg.value,
-            amountTokenMin,
-            amountETHMin
-        );
+    ) external payable ensure(deadline) returns (uint256 amountToken, uint256 amountETH, uint256 liquidity) {
+        (amountToken, amountETH) =
+            _addLiquidity(token, WETH, amountTokenDesired, msg.value, amountTokenMin, amountETHMin);
         address pair = RtbnxhLibrary.pairFor(factory, token, WETH);
         IERC20(token).safeTransferFrom(msg.sender, pair, amountToken);
         IWETH(WETH).deposit{value: amountETH}();
@@ -120,7 +102,7 @@ contract RtbnxhRouter {
         liquidity = IRtbnxhPair(pair).mint(to);
         // Refund the difference if the optimal ETH amount was below msg.value.
         if (msg.value > amountETH) {
-            (bool ok, ) = msg.sender.call{value: msg.value - amountETH}("");
+            (bool ok,) = msg.sender.call{value: msg.value - amountETH}("");
             require(ok, "RTBNXH Router: ETH refund failed");
         }
     }
@@ -138,7 +120,7 @@ contract RtbnxhRouter {
         // Pull the LP tokens into the pair, then burn them there.
         IERC20(pair).safeTransferFrom(msg.sender, pair, liquidity);
         (uint256 amount0, uint256 amount1) = IRtbnxhPair(pair).burn(to);
-        (address token0, ) = RtbnxhLibrary.sortTokens(tokenA, tokenB);
+        (address token0,) = RtbnxhLibrary.sortTokens(tokenA, tokenB);
         (amountA, amountB) = tokenA == token0 ? (amount0, amount1) : (amount1, amount0);
         require(amountA >= amountAMin, "RTBNXH Router: insufficient A amount");
         require(amountB >= amountBMin, "RTBNXH Router: insufficient B amount");
@@ -153,17 +135,11 @@ contract RtbnxhRouter {
         uint256 deadline
     ) external ensure(deadline) returns (uint256 amountToken, uint256 amountETH) {
         (amountToken, amountETH) = removeLiquidity(
-            token,
-            WETH,
-            liquidity,
-            amountTokenMin,
-            amountETHMin,
-            address(this),
-            deadline
+            token, WETH, liquidity, amountTokenMin, amountETHMin, address(this), deadline
         );
         IERC20(token).safeTransfer(to, amountToken);
         IWETH(WETH).withdraw(amountETH);
-        (bool ok, ) = to.call{value: amountETH}("");
+        (bool ok,) = to.call{value: amountETH}("");
         require(ok, "RTBNXH Router: ETH transfer failed");
     }
 
@@ -176,20 +152,13 @@ contract RtbnxhRouter {
     function _swap(uint256[] memory amounts, address[] memory path, address to) internal {
         for (uint256 i = 0; i < path.length - 1; i++) {
             (address input, address output) = (path[i], path[i + 1]);
-            (address token0, ) = RtbnxhLibrary.sortTokens(input, output);
+            (address token0,) = RtbnxhLibrary.sortTokens(input, output);
             uint256 amountOut = amounts[i + 1];
-            (uint256 amount0Out, uint256 amount1Out) = input == token0
-                ? (uint256(0), amountOut)
-                : (amountOut, uint256(0));
-            address destination = i < path.length - 2
-                ? RtbnxhLibrary.pairFor(factory, output, path[i + 2])
-                : to;
-            IRtbnxhPair(RtbnxhLibrary.pairFor(factory, input, output)).swap(
-                amount0Out,
-                amount1Out,
-                destination,
-                new bytes(0)
-            );
+            (uint256 amount0Out, uint256 amount1Out) =
+                input == token0 ? (uint256(0), amountOut) : (amountOut, uint256(0));
+            address destination = i < path.length - 2 ? RtbnxhLibrary.pairFor(factory, output, path[i + 2]) : to;
+            IRtbnxhPair(RtbnxhLibrary.pairFor(factory, input, output))
+                .swap(amount0Out, amount1Out, destination, new bytes(0));
         }
     }
 
@@ -201,10 +170,7 @@ contract RtbnxhRouter {
         uint256 deadline
     ) external ensure(deadline) returns (uint256[] memory amounts) {
         amounts = RtbnxhLibrary.getAmountsOut(factory, amountIn, path);
-        require(
-            amounts[amounts.length - 1] >= amountOutMin,
-            "RTBNXH Router: insufficient output amount"
-        );
+        require(amounts[amounts.length - 1] >= amountOutMin, "RTBNXH Router: insufficient output amount");
         address firstPair = RtbnxhLibrary.pairFor(factory, path[0], path[1]);
         IERC20(path[0]).safeTransferFrom(msg.sender, firstPair, amounts[0]);
         _swap(amounts, path, to);
@@ -224,18 +190,15 @@ contract RtbnxhRouter {
         _swap(amounts, path, to);
     }
 
-    function swapExactETHForTokens(
-        uint256 amountOutMin,
-        address[] calldata path,
-        address to,
-        uint256 deadline
-    ) external payable ensure(deadline) returns (uint256[] memory amounts) {
+    function swapExactETHForTokens(uint256 amountOutMin, address[] calldata path, address to, uint256 deadline)
+        external
+        payable
+        ensure(deadline)
+        returns (uint256[] memory amounts)
+    {
         require(path[0] == WETH, "RTBNXH Router: invalid path");
         amounts = RtbnxhLibrary.getAmountsOut(factory, msg.value, path);
-        require(
-            amounts[amounts.length - 1] >= amountOutMin,
-            "RTBNXH Router: insufficient output amount"
-        );
+        require(amounts[amounts.length - 1] >= amountOutMin, "RTBNXH Router: insufficient output amount");
         IWETH(WETH).deposit{value: amounts[0]}();
         address firstPair = RtbnxhLibrary.pairFor(factory, path[0], path[1]);
         require(IERC20(WETH).transfer(firstPair, amounts[0]), "RTBNXH Router: WETH transfer failed");
@@ -256,7 +219,7 @@ contract RtbnxhRouter {
         IERC20(path[0]).safeTransferFrom(msg.sender, firstPair, amounts[0]);
         _swap(amounts, path, address(this));
         IWETH(WETH).withdraw(amounts[amounts.length - 1]);
-        (bool ok, ) = to.call{value: amounts[amounts.length - 1]}("");
+        (bool ok,) = to.call{value: amounts[amounts.length - 1]}("");
         require(ok, "RTBNXH Router: ETH transfer failed");
     }
 
@@ -269,15 +232,12 @@ contract RtbnxhRouter {
     ) external ensure(deadline) returns (uint256[] memory amounts) {
         require(path[path.length - 1] == WETH, "RTBNXH Router: invalid path");
         amounts = RtbnxhLibrary.getAmountsOut(factory, amountIn, path);
-        require(
-            amounts[amounts.length - 1] >= amountOutMin,
-            "RTBNXH Router: insufficient output amount"
-        );
+        require(amounts[amounts.length - 1] >= amountOutMin, "RTBNXH Router: insufficient output amount");
         address firstPair = RtbnxhLibrary.pairFor(factory, path[0], path[1]);
         IERC20(path[0]).safeTransferFrom(msg.sender, firstPair, amounts[0]);
         _swap(amounts, path, address(this));
         IWETH(WETH).withdraw(amounts[amounts.length - 1]);
-        (bool ok, ) = to.call{value: amounts[amounts.length - 1]}("");
+        (bool ok,) = to.call{value: amounts[amounts.length - 1]}("");
         require(ok, "RTBNXH Router: ETH transfer failed");
     }
 
@@ -285,11 +245,7 @@ contract RtbnxhRouter {
     // Pricing views (delegated to the library)
     // ------------------------------------------------------------------
 
-    function quote(uint256 amountA, uint256 reserveA, uint256 reserveB)
-        external
-        pure
-        returns (uint256 amountB)
-    {
+    function quote(uint256 amountA, uint256 reserveA, uint256 reserveB) external pure returns (uint256 amountB) {
         return RtbnxhLibrary.quote(amountA, reserveA, reserveB);
     }
 
@@ -309,19 +265,11 @@ contract RtbnxhRouter {
         return RtbnxhLibrary.getAmountIn(amountOut, reserveIn, reserveOut);
     }
 
-    function getAmountsOut(uint256 amountIn, address[] calldata path)
-        external
-        view
-        returns (uint256[] memory amounts)
-    {
+    function getAmountsOut(uint256 amountIn, address[] calldata path) external view returns (uint256[] memory amounts) {
         return RtbnxhLibrary.getAmountsOut(factory, amountIn, path);
     }
 
-    function getAmountsIn(uint256 amountOut, address[] calldata path)
-        external
-        view
-        returns (uint256[] memory amounts)
-    {
+    function getAmountsIn(uint256 amountOut, address[] calldata path) external view returns (uint256[] memory amounts) {
         return RtbnxhLibrary.getAmountsIn(factory, amountOut, path);
     }
 }

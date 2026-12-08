@@ -59,12 +59,7 @@ contract RtbnxhPair is ERC20, IRtbnxhPair {
     }
 
     event Mint(address indexed sender, uint256 amount0, uint256 amount1);
-    event Burn(
-        address indexed sender,
-        uint256 amount0,
-        uint256 amount1,
-        address indexed to
-    );
+    event Burn(address indexed sender, uint256 amount0, uint256 amount1, address indexed to);
     event Swap(
         address indexed sender,
         uint256 amount0In,
@@ -87,11 +82,7 @@ contract RtbnxhPair is ERC20, IRtbnxhPair {
         token1 = token1_;
     }
 
-    function getReserves()
-        public
-        view
-        returns (uint112 reserve0_, uint112 reserve1_, uint32 blockTimestampLast_)
-    {
+    function getReserves() public view returns (uint112 reserve0_, uint112 reserve1_, uint32 blockTimestampLast_) {
         reserve0_ = reserve0;
         reserve1_ = reserve1;
         blockTimestampLast_ = blockTimestampLast;
@@ -106,12 +97,8 @@ contract RtbnxhPair is ERC20, IRtbnxhPair {
             // * never overflows: reserve values are capped at uint112 and
             // the accumulator wraps by design (standard TWAP arithmetic).
             unchecked {
-                price0CumulativeLast +=
-                    uint256(UQ112x112.uqdiv(UQ112x112.encode(reserve1_), reserve0_)) *
-                    timeElapsed;
-                price1CumulativeLast +=
-                    uint256(UQ112x112.uqdiv(UQ112x112.encode(reserve0_), reserve1_)) *
-                    timeElapsed;
+                price0CumulativeLast += uint256(UQ112x112.uqdiv(UQ112x112.encode(reserve1_), reserve0_)) * timeElapsed;
+                price1CumulativeLast += uint256(UQ112x112.uqdiv(UQ112x112.encode(reserve0_), reserve1_)) * timeElapsed;
             }
         }
         reserve0 = uint112(balance0);
@@ -145,7 +132,7 @@ contract RtbnxhPair is ERC20, IRtbnxhPair {
 
     /// @notice Mint LP tokens for tokens already transferred into the pair.
     function mint(address to) external lock returns (uint256 liquidity) {
-        (uint112 reserve0_, uint112 reserve1_, ) = getReserves();
+        (uint112 reserve0_, uint112 reserve1_,) = getReserves();
         uint256 balance0 = IERC20(token0).balanceOf(address(this));
         uint256 balance1 = IERC20(token1).balanceOf(address(this));
         uint256 amount0 = balance0 - reserve0_;
@@ -157,10 +144,7 @@ contract RtbnxhPair is ERC20, IRtbnxhPair {
             liquidity = RtbnxhMath.sqrt(amount0 * amount1) - MINIMUM_LIQUIDITY;
             _mint(LOCK_ADDRESS, MINIMUM_LIQUIDITY); // permanently locked
         } else {
-            liquidity = RtbnxhMath.min(
-                (amount0 * supply) / reserve0_,
-                (amount1 * supply) / reserve1_
-            );
+            liquidity = RtbnxhMath.min((amount0 * supply) / reserve0_, (amount1 * supply) / reserve1_);
         }
         require(liquidity > 0, "RTBNXH Pair: insufficient liquidity minted");
         _mint(to, liquidity);
@@ -173,7 +157,7 @@ contract RtbnxhPair is ERC20, IRtbnxhPair {
     /// @notice Burn LP tokens held by the pair itself; sends the pro-rata
     /// share of both reserves to `to`.
     function burn(address to) external lock returns (uint256 amount0, uint256 amount1) {
-        (uint112 reserve0_, uint112 reserve1_, ) = getReserves();
+        (uint112 reserve0_, uint112 reserve1_,) = getReserves();
         address token0_ = token0;
         address token1_ = token1;
         uint256 balance0 = IERC20(token0_).balanceOf(address(this));
@@ -202,7 +186,7 @@ contract RtbnxhPair is ERC20, IRtbnxhPair {
     /// (flash swap) and must repay before this function returns.
     function swap(uint256 amount0Out, uint256 amount1Out, address to, bytes calldata data) external lock {
         require(amount0Out > 0 || amount1Out > 0, "RTBNXH Pair: insufficient output amount");
-        (uint112 reserve0_, uint112 reserve1_, ) = getReserves();
+        (uint112 reserve0_, uint112 reserve1_,) = getReserves();
         require(amount0Out < reserve0_ && amount1Out < reserve1_, "RTBNXH Pair: insufficient liquidity");
 
         uint256 balance0;
@@ -220,12 +204,8 @@ contract RtbnxhPair is ERC20, IRtbnxhPair {
             balance0 = IERC20(token0_).balanceOf(address(this));
             balance1 = IERC20(token1_).balanceOf(address(this));
         }
-        uint256 amount0In = balance0 > reserve0_ - amount0Out
-            ? balance0 - (reserve0_ - amount0Out)
-            : 0;
-        uint256 amount1In = balance1 > reserve1_ - amount1Out
-            ? balance1 - (reserve1_ - amount1Out)
-            : 0;
+        uint256 amount0In = balance0 > reserve0_ - amount0Out ? balance0 - (reserve0_ - amount0Out) : 0;
+        uint256 amount1In = balance1 > reserve1_ - amount1Out ? balance1 - (reserve1_ - amount1Out) : 0;
         require(amount0In > 0 || amount1In > 0, "RTBNXH Pair: insufficient input amount");
         {
             // 0.3% fee: adjusted balance = balance * 1000 - input * 3.
@@ -234,8 +214,7 @@ contract RtbnxhPair is ERC20, IRtbnxhPair {
             uint256 balance0Adjusted = balance0 * 1000 - amount0In * 3;
             uint256 balance1Adjusted = balance1 * 1000 - amount1In * 3;
             require(
-                balance0Adjusted * balance1Adjusted >=
-                    uint256(reserve0_) * reserve1_ * (1000 ** 2),
+                balance0Adjusted * balance1Adjusted >= uint256(reserve0_) * reserve1_ * (1000 ** 2),
                 "RTBNXH Pair: invariant K violated"
             );
         }
@@ -248,23 +227,12 @@ contract RtbnxhPair is ERC20, IRtbnxhPair {
     function skim(address to) external lock {
         address token0_ = token0;
         address token1_ = token1;
-        IERC20(token0_).safeTransfer(
-            to,
-            IERC20(token0_).balanceOf(address(this)) - reserve0
-        );
-        IERC20(token1_).safeTransfer(
-            to,
-            IERC20(token1_).balanceOf(address(this)) - reserve1
-        );
+        IERC20(token0_).safeTransfer(to, IERC20(token0_).balanceOf(address(this)) - reserve0);
+        IERC20(token1_).safeTransfer(to, IERC20(token1_).balanceOf(address(this)) - reserve1);
     }
 
     /// @notice Force reserves to match current balances.
     function sync() external lock {
-        _update(
-            IERC20(token0).balanceOf(address(this)),
-            IERC20(token1).balanceOf(address(this)),
-            reserve0,
-            reserve1
-        );
+        _update(IERC20(token0).balanceOf(address(this)), IERC20(token1).balanceOf(address(this)), reserve0, reserve1);
     }
 }
