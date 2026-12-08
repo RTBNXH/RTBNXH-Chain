@@ -75,7 +75,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: npm-audit-${{ strategy.job-index }}-${{ matrix.package }}
+          # FIX 2026-12-03: the name used to embed ${{ matrix.package }},
+          # so the three legs whose package contains a "/" (contracts/market,
+          # chain/devnet, chain/testnet) produced an artifact name with a
+          # slash — and upload-artifact v4 rejects "/" in names, failing
+          # the job even when the audit itself passed (0 criticals). The
+          # job index alone is unique per leg, so the name is now slash-free.
+          name: npm-audit-${{ strategy.job-index }}
           path: |
             ${{ matrix.package }}/audit-report.json
             ${{ matrix.package }}/audit-summary.txt
@@ -108,6 +114,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      # FIX 2026-12-03: Slither compiles the contracts through Hardhat,
+      # which resolves @openzeppelin imports from node_modules — and
+      # node_modules is never published, so on a bare runner the compile
+      # failed, no SARIF was produced, and the upload step then failed
+      # on its missing sarif_file input. Install first (same as ci.yml).
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: contracts/package-lock.json
+      - name: Install dependencies
+        working-directory: contracts
+        run: npm ci
       - name: Slither analysis
         uses: crytic/slither-action@f197989dea5b53e986d0f88c60a034ddd77ec9a8 # v0.4.0
         id: slither-gov
@@ -118,7 +138,10 @@ jobs:
           sarif: slither-governance.sarif
           slither-args: --exclude-dependencies --filter-paths "lib/|test|scripts"
       - name: Upload SARIF
-        if: always()
+        # FIX 2026-12-03: skip the upload when Slither produced no SARIF,
+        # so a real Slither failure reports as the Slither step failing
+        # instead of the confusing "sarif_file not supplied" upload error.
+        if: always() && steps.slither-gov.outputs.sarif != ''
         uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
         with:
           sarif_file: ${{ steps.slither-gov.outputs.sarif }}
@@ -132,6 +155,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      # FIX 2026-12-03: same missing-install cause as the governance job —
+      # Slither needs node_modules to compile the market contracts.
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: contracts/market/package-lock.json
+      - name: Install dependencies
+        working-directory: contracts/market
+        run: npm ci
       # ADVISORY (non-blocking) on purpose: the clean-room V2-design AMM
       # produces the same Slither profile as upstream Uniswap V2
       # (caller-specified `to` in router ETH-out functions, TWAP
@@ -150,7 +184,9 @@ jobs:
           sarif: slither-market.sarif
           slither-args: --exclude-dependencies --filter-paths "test|scripts"
       - name: Upload SARIF
-        if: always()
+        # FIX 2026-12-03: same guard as the governance job — skip when
+        # Slither produced no SARIF, so the job reports the real cause.
+        if: always() && steps.slither-market.outputs.sarif != ''
         uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
         with:
           sarif_file: ${{ steps.slither-market.outputs.sarif }}
