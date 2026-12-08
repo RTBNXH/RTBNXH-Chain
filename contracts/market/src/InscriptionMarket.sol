@@ -130,18 +130,12 @@ contract InscriptionMarket is ReentrancyGuard {
     /// itself is effected by the transaction under spec §4.2 — this
     /// function only keeps the contract's custody ledger.
     fallback() external {
-        require(
-            msg.data.length == 32,
-            "RTBNXH Market: deposit calldata must be exactly one 32-byte inscription ID"
-        );
+        require(msg.data.length == 32, "RTBNXH Market: deposit calldata must be exactly one 32-byte inscription ID");
         bytes32 inscriptionId;
         assembly {
             inscriptionId := calldataload(0)
         }
-        require(
-            custodianOf[inscriptionId] == address(0),
-            "RTBNXH Market: inscription already in custody"
-        );
+        require(custodianOf[inscriptionId] == address(0), "RTBNXH Market: inscription already in custody");
         custodianOf[inscriptionId] = msg.sender;
         emit InscriptionDeposited(inscriptionId, msg.sender);
     }
@@ -164,10 +158,7 @@ contract InscriptionMarket is ReentrancyGuard {
         require(activeListingOf[inscriptionId] == 0, "RTBNXH Market: inscription already listed");
         require(price > 0, "RTBNXH Market: price must be positive");
         require(royaltyBps <= MAX_ROYALTY_BPS, "RTBNXH Market: royalty exceeds 2500 bps cap");
-        require(
-            royaltyBps == 0 || royaltyRecipient != address(0),
-            "RTBNXH Market: royalty recipient is zero address"
-        );
+        require(royaltyBps == 0 || royaltyRecipient != address(0), "RTBNXH Market: royalty recipient is zero address");
 
         listingId = nextListingId++;
         listings[listingId] = Listing({
@@ -259,7 +250,7 @@ contract InscriptionMarket is ReentrancyGuard {
         uint256 amount = pendingWithdrawals[msg.sender];
         require(amount > 0, "RTBNXH Market: nothing to withdraw");
         pendingWithdrawals[msg.sender] = 0;
-        (bool ok, ) = msg.sender.call{value: amount}("");
+        (bool ok,) = msg.sender.call{value: amount}("");
         require(ok, "RTBNXH Market: ETH transfer failed");
         emit Withdrawn(msg.sender, amount);
     }
