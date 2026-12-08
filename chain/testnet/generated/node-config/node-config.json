@@ -1,1 +1,59 @@
-ewogICJjaGFpbiI6IHsKICAgICJpbmZvLWpzb24iOiAiW3tcImNoYWluLWlkXCI6NzgyNjk0LFwicGFyZW50LWNoYWluLWlkXCI6NDIxNjE0LFwicGFyZW50LWNoYWluLWlzLWFyYml0cnVtXCI6dHJ1ZSxcImNoYWluLW5hbWVcIjpcIlJUQk5YSCBUZXN0bmV0XCIsXCJjaGFpbi1jb25maWdcIjp7XCJjaGFpbklkXCI6NzgyNjk0LFwiaG9tZXN0ZWFkQmxvY2tcIjowLFwiZGFvRm9ya0Jsb2NrXCI6bnVsbCxcImRhb0ZvcmtTdXBwb3J0XCI6dHJ1ZSxcImVpcDE1MEJsb2NrXCI6MCxcImVpcDE1MEhhc2hcIjpcIjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMFwiLFwiZWlwMTU1QmxvY2tcIjowLFwiZWlwMTU4QmxvY2tcIjowLFwiYnl6YW50aXVtQmxvY2tcIjowLFwiY29uc3RhbnRpbm9wbGVCbG9ja1wiOjAsXCJwZXRlcnNidXJnQmxvY2tcIjowLFwiaXN0YW5idWxCbG9ja1wiOjAsXCJtdWlyR2xhY2llckJsb2NrXCI6MCxcImJlcmxpbkJsb2NrXCI6MCxcImxvbmRvbkJsb2NrXCI6MCxcImNsaXF1ZVwiOntcInBlcmlvZFwiOjAsXCJlcG9jaFwiOjB9LFwiYXJiaXRydW1cIjp7XCJFbmFibGVBcmJPU1wiOnRydWUsXCJBbGxvd0RlYnVnUHJlY29tcGlsZXNcIjpmYWxzZSxcIkRhdGFBdmFpbGFiaWxpdHlDb21taXR0ZWVcIjpmYWxzZSxcIkluaXRpYWxBcmJPU1ZlcnNpb25cIjo1MSxcIkluaXRpYWxDaGFpbk93bmVyXCI6XCIweGYyY2NmOEMyYzcxNUFkMGUxNDc3NDVGOUNjOGEzNmU3ZENmODM2QzVcIixcIkdlbmVzaXNCbG9ja051bVwiOjAsXCJNYXhDb2RlU2l6ZVwiOjI0NTc2LFwiTWF4SW5pdENvZGVTaXplXCI6NDkxNTJ9fSxcInJvbGx1cFwiOntcImJyaWRnZVwiOlwiMHgzNDk1YjUwYzcyYzEzNmU2QWZGYzBkN0ExMzk2NTBmMWM4MjQ3MjQ1XCIsXCJpbmJveFwiOlwiMHhDMGRBRDlENDQzNmI0OTZjMUMxY0FiMkQ2NzFhNTZkMTM2MTIwMjc4XCIsXCJzZXF1ZW5jZXItaW5ib3hcIjpcIjB4ODYzQjM4Q0IwRkZlNTEyNjdlNTAxYWZFYjg0ZjE0OTU4NThlMWQ5MFwiLFwicm9sbHVwXCI6XCIweDg2ZTZmZDAzM2VGNDZENTE1ODYxYTFmYjE1NjhjYTEyNDEyRjRGNzBcIixcInZhbGlkYXRvci13YWxsZXQtY3JlYXRvclwiOlwiMHhCN0ZFMzc3MTJlNDZGMjhDOGYyMkVjNGJBQTMzQTA5ZmI4QjUyQkQwXCIsXCJzdGFrZS10b2tlblwiOlwiMHg5ODBCNjJEYTgzZUZmM0Q0NTc2QzY0Nzk5M2IwYzFEN2ZhZjE3YzczXCIsXCJkZXBsb3llZC1hdFwiOjMzNDYxMTk2NX19XSIsCiAgICAibmFtZSI6ICJSVEJOWEggVGVzdG5ldCIKICB9LAogICJwYXJlbnQtY2hhaW4iOiB7CiAgICAiY29ubmVjdGlvbiI6IHsKICAgICAgInVybCI6ICJodHRwczovL3NlcG9saWEtcm9sbHVwLmFyYml0cnVtLmlvL3JwYyIKICAgIH0KICB9LAogICJodHRwIjogewogICAgImFkZHIiOiAiMC4wLjAuMCIsCiAgICAicG9ydCI6IDg0NDksCiAgICAidmhvc3RzIjogWwogICAgICAiKiIKICAgIF0sCiAgICAiY29yc2RvbWFpbiI6IFsKICAgICAgIioiCiAgICBdLAogICAgImFwaSI6IFsKICAgICAgImV0aCIsCiAgICAgICJuZXQiLAogICAgICAid2ViMyIsCiAgICAgICJhcmIiLAogICAgICAiZGVidWciCiAgICBdCiAgfSwKICAibm9kZSI6IHsKICAgICJzZXF1ZW5jZXIiOiB0cnVlLAogICAgImRlbGF5ZWQtc2VxdWVuY2VyIjogewogICAgICAiZW5hYmxlIjogdHJ1ZSwKICAgICAgInVzZS1tZXJnZS1maW5hbGl0eSI6IGZhbHNlLAogICAgICAiZmluYWxpemUtZGlzdGFuY2UiOiAxCiAgICB9LAogICAgImJhdGNoLXBvc3RlciI6IHsKICAgICAgIm1heC1jYWxsZGF0YS1iYXRjaC1zaXplIjogOTAwMDAsCiAgICAgICJlbmFibGUiOiBmYWxzZQogICAgfSwKICAgICJzdGFrZXIiOiB7CiAgICAgICJlbmFibGUiOiBmYWxzZSwKICAgICAgInN0cmF0ZWd5IjogIk1ha2VOb2RlcyIKICAgIH0sCiAgICAiZGFuZ2Vyb3VzIjogewogICAgICAibm8tc2VxdWVuY2VyLWNvb3JkaW5hdG9yIjogdHJ1ZSwKICAgICAgImRpc2FibGUtYmxvYi1yZWFkZXIiOiBmYWxzZQogICAgfQogIH0sCiAgImV4ZWN1dGlvbiI6IHsKICAgICJmb3J3YXJkaW5nLXRhcmdldCI6ICIiLAogICAgInNlcXVlbmNlciI6IHsKICAgICAgImVuYWJsZSI6IHRydWUsCiAgICAgICJtYXgtdHgtZGF0YS1zaXplIjogODUwMDAsCiAgICAgICJtYXgtYmxvY2stc3BlZWQiOiAiMjUwbXMiCiAgICB9LAogICAgImNhY2hpbmciOiB7CiAgICAgICJhcmNoaXZlIjogdHJ1ZQogICAgfQogIH0KfQ==
+{
+  "chain": {
+    "info-json": "[{\"chain-id\":782694,\"parent-chain-id\":421614,\"parent-chain-is-arbitrum\":true,\"chain-name\":\"RTBNXH Testnet\",\"chain-config\":{\"chainId\":782694,\"homesteadBlock\":0,\"daoForkBlock\":null,\"daoForkSupport\":true,\"eip150Block\":0,\"eip150Hash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"eip155Block\":0,\"eip158Block\":0,\"byzantiumBlock\":0,\"constantinopleBlock\":0,\"petersburgBlock\":0,\"istanbulBlock\":0,\"muirGlacierBlock\":0,\"berlinBlock\":0,\"londonBlock\":0,\"clique\":{\"period\":0,\"epoch\":0},\"arbitrum\":{\"EnableArbOS\":true,\"AllowDebugPrecompiles\":false,\"DataAvailabilityCommittee\":false,\"InitialArbOSVersion\":51,\"InitialChainOwner\":\"0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5\",\"GenesisBlockNum\":0,\"MaxCodeSize\":24576,\"MaxInitCodeSize\":49152}},\"rollup\":{\"bridge\":\"0x3495b50c72c136e6AfFc0d7A139650f1c8247245\",\"inbox\":\"0xC0dAD9D4436b496c1C1cAb2D671a56d136120278\",\"sequencer-inbox\":\"0x863B38CB0FFe51267e501afEb84f1495858e1d90\",\"rollup\":\"0x86e6fd033eF46D515861a1fb1568ca12412F4F70\",\"validator-wallet-creator\":\"0xB7FE37712e46F28C8f22Ec4bAA33A09fb8B52BD0\",\"stake-token\":\"0x980B62Da83eFf3D4576C647993b0c1D7faf17c73\",\"deployed-at\":334611965}}]",
+    "name": "RTBNXH Testnet"
+  },
+  "parent-chain": {
+    "connection": {
+      "url": "https://sepolia-rollup.arbitrum.io/rpc"
+    }
+  },
+  "http": {
+    "addr": "0.0.0.0",
+    "port": 8449,
+    "vhosts": [
+      "*"
+    ],
+    "corsdomain": [
+      "*"
+    ],
+    "api": [
+      "eth",
+      "net",
+      "web3",
+      "arb",
+      "debug"
+    ]
+  },
+  "node": {
+    "sequencer": true,
+    "delayed-sequencer": {
+      "enable": true,
+      "use-merge-finality": false,
+      "finalize-distance": 1
+    },
+    "batch-poster": {
+      "max-calldata-batch-size": 90000,
+      "enable": false
+    },
+    "staker": {
+      "enable": false,
+      "strategy": "MakeNodes"
+    },
+    "dangerous": {
+      "no-sequencer-coordinator": true,
+      "disable-blob-reader": false
+    }
+  },
+  "execution": {
+    "forwarding-target": "",
+    "sequencer": {
+      "enable": true,
+      "max-tx-data-size": 85000,
+      "max-block-speed": "250ms"
+    },
+    "caching": {
+      "archive": true
+    }
+  }
+}
