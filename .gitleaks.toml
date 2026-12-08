@@ -1,0 +1,32 @@
+# .gitleaks.toml — gitleaks configuration for RTBNXH-Chain.
+#
+# All default gitleaks rules stay enabled (see [extend] below). The only
+# addition is a global allowlist for ONE value: the RTBNXH stake-token
+# contract address. That address is a public on-chain contract address,
+# published by design in the generated testnet deployment reports
+# (chain/testnet/generated/*.json, the "stakeToken" field). It is not a
+# secret, private key, or credential. It trips the generic-api-key rule
+# only because a 40-hex-character address has high entropy.
+#
+# Why an allowlist instead of only .gitleaksignore fingerprints:
+# gitleaks scans per commit, and .gitleaksignore fingerprints are tied
+# to a specific commit hash. Every new commit that touches the
+# generated reports re-created this finding under a fresh fingerprint —
+# that is what failed Security run #40 on commit ef255db. A value-based
+# allowlist matches the address in any commit, permanently.
+#
+# Keep this allowlist narrow: the exact address value only (matched
+# case-insensitively, since Ethereum addresses appear in both
+# checksummed and lowercase forms). Do not add path exclusions, broad
+# regexes, or rule disabling here.
+
+title = "RTBNXH-Chain gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public on-chain contract address (RTBNXH stake token) — public by design, not a secret"
+regexes = [
+  '''(?i)0x980B62Da83eFf3D4576C647993b0c1D7faf17c73''',
+]
