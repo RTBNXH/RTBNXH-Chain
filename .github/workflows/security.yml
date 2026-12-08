@@ -4,7 +4,8 @@ name: Security
 # Slither static analysis, and CodeQL for the JavaScript services.
 #
 # Supply-chain hygiene: every action is pinned to a full commit SHA
-# (resolved from the GitHub API on 2026-12-01); Dependabot's
+# (resolved from the GitHub API on 2026-12-01; the setup-python pin
+# was resolved the same way on 2026-12-08); Dependabot's
 # github-actions ecosystem (see .github/dependabot.yml) proposes bumps.
 # Permissions are least-privilege: read-only by default, with
 # security-events: write granted only to the jobs that upload SARIF.
@@ -29,6 +30,12 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
+      # Known false positives (public contract/token addresses, the
+      # well-known Hardhat/Anvil default dev keys in local-only example
+      # and rehearsal material, one benchmark tx hash, one faucet config
+      # string) are fingerprinted in /.gitleaksignore at the repo root —
+      # triaged 2026-12-08; see the header in that file. Anything not
+      # listed there still fails this job.
       - name: gitleaks
         uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
         env:
@@ -36,6 +43,15 @@ jobs:
           # repository lives under a personal account. Set the secret if
           # the repo ever moves under an org.
           GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+          # FIX 2026-12-08: gitleaks-action v2.3.9 decides whether a
+          # license is required by querying the GitHub API for the
+          # account type. Unauthenticated, that call is rate-limited
+          # and the action aborts with a bogus "missing gitleaks
+          # license" error before scanning anything (run #34). Passing
+          # the workflow's own token makes the account check
+          # authenticated; a personal account then correctly needs no
+          # license.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   dependency-audit:
     name: Dependency audit (${{ matrix.package }})
@@ -128,23 +144,35 @@ jobs:
       - name: Install dependencies
         working-directory: contracts
         run: npm ci
-      - name: Slither analysis
-        uses: crytic/slither-action@f197989dea5b53e986d0f88c60a034ddd77ec9a8 # v0.4.0
-        id: slither-gov
+      # FIX 2026-12-08: crytic/slither-action@v0.4.0's Docker image ships
+      # Python <3.10, but slither-analyzer 0.11.6 requires Python >=3.10 —
+      # pip refused the pin ("No matching distribution found") and Slither
+      # never ran in CI (run #34). Run Slither directly on a modern
+      # Python instead: same pinned version (0.11.6), same target, same
+      # args, same fail-on-high gate (now the CLI's --fail-high), same
+      # SARIF output (the 0.11.6 CLI writes it natively via --sarif).
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
-          target: contracts
-          slither-version: 0.11.6
-          fail-on: high
-          sarif: slither-governance.sarif
-          slither-args: --exclude-dependencies --filter-paths "lib/|test|scripts"
+          python-version: '3.12'
+      - name: Install Slither
+        run: pip install slither-analyzer==0.11.6
+      # --compile-force-framework hardhat: contracts/ carries both
+      # Foundry and Hardhat configs, and crytic-compile prefers Foundry —
+      # but no forge binary exists on the runner, so the compile dies
+      # before analysis. This workflow's compile path has always been
+      # Hardhat (see the 2026-12-03 note above); force it explicitly.
+      - name: Slither analysis
+        run: slither contracts --compile-force-framework hardhat --exclude-dependencies --filter-paths "lib/|test|scripts" --sarif slither-governance.sarif --fail-high
       - name: Upload SARIF
-        # FIX 2026-12-03: skip the upload when Slither produced no SARIF,
-        # so a real Slither failure reports as the Slither step failing
-        # instead of the confusing "sarif_file not supplied" upload error.
-        if: always() && steps.slither-gov.outputs.sarif != ''
+        # Skip the upload when Slither produced no SARIF (hashFiles
+        # guard — Slither now runs as a plain step and has no action
+        # outputs to test), so a real Slither failure reports as the
+        # Slither step failing instead of a confusing upload error.
+        if: always() && hashFiles('slither-governance.sarif') != ''
         uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
         with:
-          sarif_file: ${{ steps.slither-gov.outputs.sarif }}
+          sarif_file: slither-governance.sarif
 
   slither-market:
     name: Slither (market + AMM contracts — advisory until triage)
@@ -166,6 +194,15 @@ jobs:
       - name: Install dependencies
         working-directory: contracts/market
         run: npm ci
+      # FIX 2026-12-08: same crytic/slither-action Python <3.10 breakage
+      # as the governance job — Slither runs directly on Python 3.12
+      # with the same pinned slither-analyzer 0.11.6 (see that job).
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install Slither
+        run: pip install slither-analyzer==0.11.6
       # ADVISORY (non-blocking) on purpose: the clean-room V2-design AMM
       # produces the same Slither profile as upstream Uniswap V2
       # (caller-specified `to` in router ETH-out functions, TWAP
@@ -173,23 +210,21 @@ jobs:
       # 23 Low — all attributable to that design pattern, pending formal
       # triage in the Phase 5 security findings register. Promote this
       # job to fail-on: high once the register records the triage.
+      # --fail-none is the CLI equivalent of the action's fail-on: none;
+      # continue-on-error keeps the step advisory regardless.
+      # --compile-force-framework hardhat for the same reason as the
+      # governance job (no forge binary on the runner).
       - name: Slither analysis (advisory)
-        uses: crytic/slither-action@f197989dea5b53e986d0f88c60a034ddd77ec9a8 # v0.4.0
-        id: slither-market
         continue-on-error: true
-        with:
-          target: contracts/market
-          slither-version: 0.11.6
-          fail-on: none
-          sarif: slither-market.sarif
-          slither-args: --exclude-dependencies --filter-paths "test|scripts"
+        run: slither contracts/market --compile-force-framework hardhat --exclude-dependencies --filter-paths "test|scripts" --sarif slither-market.sarif --fail-none
       - name: Upload SARIF
-        # FIX 2026-12-03: same guard as the governance job — skip when
-        # Slither produced no SARIF, so the job reports the real cause.
-        if: always() && steps.slither-market.outputs.sarif != ''
+        # Same hashFiles guard as the governance job — skip the upload
+        # when Slither produced no SARIF, so the job reports the real
+        # cause instead of a confusing upload error.
+        if: always() && hashFiles('slither-market.sarif') != ''
         uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
         with:
-          sarif_file: ${{ steps.slither-market.outputs.sarif }}
+          sarif_file: slither-market.sarif
 
   codeql:
     name: CodeQL (JavaScript services)
