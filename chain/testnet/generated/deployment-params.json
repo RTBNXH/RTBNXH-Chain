@@ -1,1 +1,61 @@
-ewogICJjb25maWciOiB7CiAgICAiYW55VHJ1c3RGYXN0Q29uZmlybWVyIjogIjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCIsCiAgICAiYnVmZmVyQ29uZmlnIjogewogICAgICAidGhyZXNob2xkIjogIjQyOTQ5NjcyOTYiLAogICAgICAibWF4IjogIjQyOTQ5NjcyOTYiLAogICAgICAicmVwbGVuaXNoUmF0ZUluQmFzaXMiOiAiNTAwIgogICAgfSwKICAgICJkYXRhQ29zdEVzdGltYXRlIjogIjAiLAogICAgImdlbmVzaXNBc3NlcnRpb25TdGF0ZSI6IHsKICAgICAgImdsb2JhbFN0YXRlIjogewogICAgICAgICJieXRlczMyVmFscyI6IFsKICAgICAgICAgICIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLAogICAgICAgICAgIjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCIKICAgICAgICBdLAogICAgICAgICJ1NjRWYWxzIjogWwogICAgICAgICAgIjAiLAogICAgICAgICAgIjAiCiAgICAgICAgXQogICAgICB9LAogICAgICAibWFjaGluZVN0YXR1cyI6IDEsCiAgICAgICJlbmRIaXN0b3J5Um9vdCI6ICIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiCiAgICB9LAogICAgImdlbmVzaXNJbmJveENvdW50IjogIjAiLAogICAgImxheWVyWmVyb0Jsb2NrRWRnZUhlaWdodCI6ICI2NzEwODg2NCIsCiAgICAibGF5ZXJaZXJvQmlnU3RlcEVkZ2VIZWlnaHQiOiAiNTI0Mjg4IiwKICAgICJsYXllclplcm9TbWFsbFN0ZXBFZGdlSGVpZ2h0IjogIjgzODg2MDgiLAogICAgIm51bUJpZ1N0ZXBMZXZlbCI6IDEsCiAgICAid2FzbU1vZHVsZVJvb3QiOiAiMHhjMmMwMmRmNTYxZDRhZmFmOWExZDY3ODVmNzAwOThlYzM4NzQ3NjVjNjM4ZTNjYjZkYmU4ZDNjODMzMzNlMTRjIiwKICAgICJzdGFrZVRva2VuIjogIjB4OTgwQjYyRGE4M2VGZjNENDU3NkM2NDc5OTNiMGMxRDdmYWYxN2M3MyIsCiAgICAiYmFzZVN0YWtlIjogIjEwMDAwMDAwMDAwMDAwMDAwIiwKICAgICJtaW5pU3Rha2VWYWx1ZXMiOiBbCiAgICAgICIwIiwKICAgICAgIjEiLAogICAgICAiMSIKICAgIF0sCiAgICAibG9zZXJTdGFrZUVzY3JvdyI6ICIweGYyY2NmOEMyYzcxNUFkMGUxNDc3NDVGOUNjOGEzNmU3ZENmODM2QzUiLAogICAgImNvbmZpcm1QZXJpb2RCbG9ja3MiOiAiMTUwIiwKICAgICJjaGFsbGVuZ2VHcmFjZVBlcmlvZEJsb2NrcyI6ICIxNDQwMCIsCiAgICAibWluaW11bUFzc2VydGlvblBlcmlvZCI6ICI3NSIsCiAgICAidmFsaWRhdG9yQWZrQmxvY2tzIjogIjIwMTYwMCIsCiAgICAic2VxdWVuY2VySW5ib3hNYXhUaW1lVmFyaWF0aW9uIjogewogICAgICAiZGVsYXlCbG9ja3MiOiAiMjg4MDAiLAogICAgICAiZnV0dXJlQmxvY2tzIjogIjMwMCIsCiAgICAgICJkZWxheVNlY29uZHMiOiAiMzQ1NjAwIiwKICAgICAgImZ1dHVyZVNlY29uZHMiOiAiMzYwMCIKICAgIH0sCiAgICAiY2hhaW5JZCI6ICI3ODI2OTQiLAogICAgIm93bmVyIjogIjB4ZjJjY2Y4QzJjNzE1QWQwZTE0Nzc0NUY5Q2M4YTM2ZTdkQ2Y4MzZDNSIsCiAgICAiY2hhaW5Db25maWciOiAie1wiY2hhaW5JZFwiOjc4MjY5NCxcImhvbWVzdGVhZEJsb2NrXCI6MCxcImRhb0ZvcmtCbG9ja1wiOm51bGwsXCJkYW9Gb3JrU3VwcG9ydFwiOnRydWUsXCJlaXAxNTBCbG9ja1wiOjAsXCJlaXAxNTBIYXNoXCI6XCIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBcIixcImVpcDE1NUJsb2NrXCI6MCxcImVpcDE1OEJsb2NrXCI6MCxcImJ5emFudGl1bUJsb2NrXCI6MCxcImNvbnN0YW50aW5vcGxlQmxvY2tcIjowLFwicGV0ZXJzYnVyZ0Jsb2NrXCI6MCxcImlzdGFuYnVsQmxvY2tcIjowLFwibXVpckdsYWNpZXJCbG9ja1wiOjAsXCJiZXJsaW5CbG9ja1wiOjAsXCJsb25kb25CbG9ja1wiOjAsXCJjbGlxdWVcIjp7XCJwZXJpb2RcIjowLFwiZXBvY2hcIjowfSxcImFyYml0cnVtXCI6e1wiRW5hYmxlQXJiT1NcIjp0cnVlLFwiQWxsb3dEZWJ1Z1ByZWNvbXBpbGVzXCI6ZmFsc2UsXCJEYXRhQXZhaWxhYmlsaXR5Q29tbWl0dGVlXCI6ZmFsc2UsXCJJbml0aWFsQXJiT1NWZXJzaW9uXCI6NTEsXCJJbml0aWFsQ2hhaW5Pd25lclwiOlwiMHhmMmNjZjhDMmM3MTVBZDBlMTQ3NzQ1RjlDYzhhMzZlN2RDZjgzNkM1XCIsXCJHZW5lc2lzQmxvY2tOdW1cIjowLFwiTWF4Q29kZVNpemVcIjoyNDU3NixcIk1heEluaXRDb2RlU2l6ZVwiOjQ5MTUyfX0iCiAgfSwKICAiYmF0Y2hQb3N0ZXJzIjogWwogICAgIjB4ZjJjY2Y4QzJjNzE1QWQwZTE0Nzc0NUY5Q2M4YTM2ZTdkQ2Y4MzZDNSIKICBdLAogICJ2YWxpZGF0b3JzIjogWwogICAgIjB4ZjJjY2Y4QzJjNzE1QWQwZTE0Nzc0NUY5Q2M4YTM2ZTdkQ2Y4MzZDNSIKICBdLAogICJuYXRpdmVUb2tlbiI6ICIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLAogICJkZXBsb3lGYWN0b3JpZXNUb0wyIjogdHJ1ZSwKICAibWF4RGF0YVNpemUiOiAiMTA0ODU3Igp9
+{
+  "config": {
+    "anyTrustFastConfirmer": "0x0000000000000000000000000000000000000000",
+    "bufferConfig": {
+      "threshold": "4294967296",
+      "max": "4294967296",
+      "replenishRateInBasis": "500"
+    },
+    "dataCostEstimate": "0",
+    "genesisAssertionState": {
+      "globalState": {
+        "bytes32Vals": [
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "u64Vals": [
+          "0",
+          "0"
+        ]
+      },
+      "machineStatus": 1,
+      "endHistoryRoot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "genesisInboxCount": "0",
+    "layerZeroBlockEdgeHeight": "67108864",
+    "layerZeroBigStepEdgeHeight": "524288",
+    "layerZeroSmallStepEdgeHeight": "8388608",
+    "numBigStepLevel": 1,
+    "wasmModuleRoot": "0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c",
+    "stakeToken": "0x980B62Da83eFf3D4576C647993b0c1D7faf17c73",
+    "baseStake": "10000000000000000",
+    "miniStakeValues": [
+      "0",
+      "1",
+      "1"
+    ],
+    "loserStakeEscrow": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+    "confirmPeriodBlocks": "150",
+    "challengeGracePeriodBlocks": "14400",
+    "minimumAssertionPeriod": "75",
+    "validatorAfkBlocks": "201600",
+    "sequencerInboxMaxTimeVariation": {
+      "delayBlocks": "28800",
+      "futureBlocks": "300",
+      "delaySeconds": "345600",
+      "futureSeconds": "3600"
+    },
+    "chainId": "782694",
+    "owner": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+    "chainConfig": "{\"chainId\":782694,\"homesteadBlock\":0,\"daoForkBlock\":null,\"daoForkSupport\":true,\"eip150Block\":0,\"eip150Hash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"eip155Block\":0,\"eip158Block\":0,\"byzantiumBlock\":0,\"constantinopleBlock\":0,\"petersburgBlock\":0,\"istanbulBlock\":0,\"muirGlacierBlock\":0,\"berlinBlock\":0,\"londonBlock\":0,\"clique\":{\"period\":0,\"epoch\":0},\"arbitrum\":{\"EnableArbOS\":true,\"AllowDebugPrecompiles\":false,\"DataAvailabilityCommittee\":false,\"InitialArbOSVersion\":51,\"InitialChainOwner\":\"0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5\",\"GenesisBlockNum\":0,\"MaxCodeSize\":24576,\"MaxInitCodeSize\":49152}}"
+  },
+  "batchPosters": [
+    "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5"
+  ],
+  "validators": [
+    "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5"
+  ],
+  "nativeToken": "0x0000000000000000000000000000000000000000",
+  "deployFactoriesToL2": true,
+  "maxDataSize": "104857"
+}

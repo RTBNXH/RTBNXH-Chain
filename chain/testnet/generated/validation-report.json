@@ -1,1 +1,124 @@
-ewogICJnZW5lcmF0ZWRBdCI6ICIyMDI2LTEyLTAzVDAzOjUzOjUxLjY0MloiLAogICJzZGsiOiB7CiAgICAibmFtZSI6ICJAYXJiaXRydW0vY2hhaW4tc2RrIiwKICAgICJ2ZXJzaW9uIjogIjAuMjguMCIKICB9LAogICJwYXJlbnRDaGFpbiI6IHsKICAgICJuYW1lIjogIkFyYml0cnVtIFNlcG9saWEiLAogICAgImNoYWluSWQiOiA0MjE2MTQsCiAgICAicnBjIjogImh0dHBzOi8vc2Vwb2xpYS1yb2xsdXAuYXJiaXRydW0uaW8vcnBjIiwKICAgICJibG9ja051bWJlciI6ICIzMzQ2MTA4ODEiLAogICAgImdhc1ByaWNlV2VpIjogIjIwMDAwMDAwIiwKICAgICJnYXNQcmljZUd3ZWkiOiAwLjAyCiAgfSwKICAiZGVwbG95ZXIiOiB7CiAgICAiYWRkcmVzcyI6ICIweGYyY2NmOEMyYzcxNUFkMGUxNDc3NDVGOUNjOGEzNmU3ZENmODM2QzUiLAogICAgImJhbGFuY2VXZWkiOiAiMTMxMDAwMDAwMDAwMDAwMDAwIiwKICAgICJiYWxhbmNlRXRoIjogIjAuMTMxIiwKICAgICJyb2xlcyI6IFsKICAgICAgIm93bmVyIiwKICAgICAgImluaXRpYWxDaGFpbk93bmVyIiwKICAgICAgImJhdGNoUG9zdGVyIiwKICAgICAgInZhbGlkYXRvciAodGVzdG5ldCBvbmx5IOKAlCBwcm9kdWN0aW9uIHNlcGFyYXRlcyB0aGVzZSkiCiAgICBdCiAgfSwKICAicHJvcG9zZWRDaGFpbklkIjogIjc4MjY5NCIsCiAgImNoYWluQ29uZmlnIjogewogICAgImNoYWluSWQiOiA3ODI2OTQsCiAgICAiaG9tZXN0ZWFkQmxvY2siOiAwLAogICAgImRhb0ZvcmtCbG9jayI6IG51bGwsCiAgICAiZGFvRm9ya1N1cHBvcnQiOiB0cnVlLAogICAgImVpcDE1MEJsb2NrIjogMCwKICAgICJlaXAxNTBIYXNoIjogIjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCIsCiAgICAiZWlwMTU1QmxvY2siOiAwLAogICAgImVpcDE1OEJsb2NrIjogMCwKICAgICJieXphbnRpdW1CbG9jayI6IDAsCiAgICAiY29uc3RhbnRpbm9wbGVCbG9jayI6IDAsCiAgICAicGV0ZXJzYnVyZ0Jsb2NrIjogMCwKICAgICJpc3RhbmJ1bEJsb2NrIjogMCwKICAgICJtdWlyR2xhY2llckJsb2NrIjogMCwKICAgICJiZXJsaW5CbG9jayI6IDAsCiAgICAibG9uZG9uQmxvY2siOiAwLAogICAgImNsaXF1ZSI6IHsKICAgICAgInBlcmlvZCI6IDAsCiAgICAgICJlcG9jaCI6IDAKICAgIH0sCiAgICAiYXJiaXRydW0iOiB7CiAgICAgICJFbmFibGVBcmJPUyI6IHRydWUsCiAgICAgICJBbGxvd0RlYnVnUHJlY29tcGlsZXMiOiBmYWxzZSwKICAgICAgIkRhdGFBdmFpbGFiaWxpdHlDb21taXR0ZWUiOiBmYWxzZSwKICAgICAgIkluaXRpYWxBcmJPU1ZlcnNpb24iOiA1MSwKICAgICAgIkluaXRpYWxDaGFpbk93bmVyIjogIjB4ZjJjY2Y4QzJjNzE1QWQwZTE0Nzc0NUY5Q2M4YTM2ZTdkQ2Y4MzZDNSIsCiAgICAgICJHZW5lc2lzQmxvY2tOdW0iOiAwLAogICAgICAiTWF4Q29kZVNpemUiOiAyNDU3NiwKICAgICAgIk1heEluaXRDb2RlU2l6ZSI6IDQ5MTUyCiAgICB9CiAgfSwKICAiY3JlYXRlUm9sbHVwUGFyYW1zIjogewogICAgImNvbmZpZyI6IHsKICAgICAgImFueVRydXN0RmFzdENvbmZpcm1lciI6ICIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLAogICAgICAiYnVmZmVyQ29uZmlnIjogewogICAgICAgICJ0aHJlc2hvbGQiOiAiNDI5NDk2NzI5NiIsCiAgICAgICAgIm1heCI6ICI0Mjk0OTY3Mjk2IiwKICAgICAgICAicmVwbGVuaXNoUmF0ZUluQmFzaXMiOiAiNTAwIgogICAgICB9LAogICAgICAiZGF0YUNvc3RFc3RpbWF0ZSI6ICIwIiwKICAgICAgImdlbmVzaXNBc3NlcnRpb25TdGF0ZSI6IHsKICAgICAgICAiZ2xvYmFsU3RhdGUiOiB7CiAgICAgICAgICAiYnl0ZXMzMlZhbHMiOiBbCiAgICAgICAgICAgICIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLAogICAgICAgICAgICAiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIgogICAgICAgICAgXSwKICAgICAgICAgICJ1NjRWYWxzIjogWwogICAgICAgICAgICAiMCIsCiAgICAgICAgICAgICIwIgogICAgICAgICAgXQogICAgICAgIH0sCiAgICAgICAgIm1hY2hpbmVTdGF0dXMiOiAxLAogICAgICAgICJlbmRIaXN0b3J5Um9vdCI6ICIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiCiAgICAgIH0sCiAgICAgICJnZW5lc2lzSW5ib3hDb3VudCI6ICIwIiwKICAgICAgImxheWVyWmVyb0Jsb2NrRWRnZUhlaWdodCI6ICI2NzEwODg2NCIsCiAgICAgICJsYXllclplcm9CaWdTdGVwRWRnZUhlaWdodCI6ICI1MjQyODgiLAogICAgICAibGF5ZXJaZXJvU21hbGxTdGVwRWRnZUhlaWdodCI6ICI4Mzg4NjA4IiwKICAgICAgIm51bUJpZ1N0ZXBMZXZlbCI6IDEsCiAgICAgICJ3YXNtTW9kdWxlUm9vdCI6ICIweGMyYzAyZGY1NjFkNGFmYWY5YTFkNjc4NWY3MDA5OGVjMzg3NDc2NWM2MzhlM2NiNmRiZThkM2M4MzMzM2UxNGMiLAogICAgICAic3Rha2VUb2tlbiI6ICIweDk4MEI2MkRhODNlRmYzRDQ1NzZDNjQ3OTkzYjBjMUQ3ZmFmMTdjNzMiLAogICAgICAiYmFzZVN0YWtlIjogIjEwMDAwMDAwMDAwMDAwMDAwIiwKICAgICAgIm1pbmlTdGFrZVZhbHVlcyI6IFsKICAgICAgICAiMCIsCiAgICAgICAgIjEiLAogICAgICAgICIxIgogICAgICBdLAogICAgICAibG9zZXJTdGFrZUVzY3JvdyI6ICIweGYyY2NmOEMyYzcxNUFkMGUxNDc3NDVGOUNjOGEzNmU3ZENmODM2QzUiLAogICAgICAiY29uZmlybVBlcmlvZEJsb2NrcyI6ICIxNTAiLAogICAgICAiY2hhbGxlbmdlR3JhY2VQZXJpb2RCbG9ja3MiOiAiMTQ0MDAiLAogICAgICAibWluaW11bUFzc2VydGlvblBlcmlvZCI6ICI3NSIsCiAgICAgICJ2YWxpZGF0b3JBZmtCbG9ja3MiOiAiMjAxNjAwIiwKICAgICAgInNlcXVlbmNlckluYm94TWF4VGltZVZhcmlhdGlvbiI6IHsKICAgICAgICAiZGVsYXlCbG9ja3MiOiAiMjg4MDAiLAogICAgICAgICJmdXR1cmVCbG9ja3MiOiAiMzAwIiwKICAgICAgICAiZGVsYXlTZWNvbmRzIjogIjM0NTYwMCIsCiAgICAgICAgImZ1dHVyZVNlY29uZHMiOiAiMzYwMCIKICAgICAgfSwKICAgICAgImNoYWluSWQiOiAiNzgyNjk0IiwKICAgICAgIm93bmVyIjogIjB4ZjJjY2Y4QzJjNzE1QWQwZTE0Nzc0NUY5Q2M4YTM2ZTdkQ2Y4MzZDNSIsCiAgICAgICJjaGFpbkNvbmZpZyI6ICJ7XCJjaGFpbklkXCI6NzgyNjk0LFwiaG9tZXN0ZWFkQmxvY2tcIjowLFwiZGFvRm9ya0Jsb2NrXCI6bnVsbCxcImRhb0ZvcmtTdXBwb3J0XCI6dHJ1ZSxcImVpcDE1MEJsb2NrXCI6MCxcImVpcDE1MEhhc2hcIjpcIjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMFwiLFwiZWlwMTU1QmxvY2tcIjowLFwiZWlwMTU4QmxvY2tcIjowLFwiYnl6YW50aXVtQmxvY2tcIjowLFwiY29uc3RhbnRpbm9wbGVCbG9ja1wiOjAsXCJwZXRlcnNidXJnQmxvY2tcIjowLFwiaXN0YW5idWxCbG9ja1wiOjAsXCJtdWlyR2xhY2llckJsb2NrXCI6MCxcImJlcmxpbkJsb2NrXCI6MCxcImxvbmRvbkJsb2NrXCI6MCxcImNsaXF1ZVwiOntcInBlcmlvZFwiOjAsXCJlcG9jaFwiOjB9LFwiYXJiaXRydW1cIjp7XCJFbmFibGVBcmJPU1wiOnRydWUsXCJBbGxvd0RlYnVnUHJlY29tcGlsZXNcIjpmYWxzZSxcIkRhdGFBdmFpbGFiaWxpdHlDb21taXR0ZWVcIjpmYWxzZSxcIkluaXRpYWxBcmJPU1ZlcnNpb25cIjo1MSxcIkluaXRpYWxDaGFpbk93bmVyXCI6XCIweGYyY2NmOEMyYzcxNUFkMGUxNDc3NDVGOUNjOGEzNmU3ZENmODM2QzVcIixcIkdlbmVzaXNCbG9ja051bVwiOjAsXCJNYXhDb2RlU2l6ZVwiOjI0NTc2LFwiTWF4SW5pdENvZGVTaXplXCI6NDkxNTJ9fSIKICAgIH0sCiAgICAiYmF0Y2hQb3N0ZXJzIjogWwogICAgICAiMHhmMmNjZjhDMmM3MTVBZDBlMTQ3NzQ1RjlDYzhhMzZlN2RDZjgzNkM1IgogICAgXSwKICAgICJ2YWxpZGF0b3JzIjogWwogICAgICAiMHhmMmNjZjhDMmM3MTVBZDBlMTQ3NzQ1RjlDYzhhMzZlN2RDZjgzNkM1IgogICAgXSwKICAgICJuYXRpdmVUb2tlbiI6ICIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLAogICAgImRlcGxveUZhY3Rvcmllc1RvTDIiOiB0cnVlLAogICAgIm1heERhdGFTaXplIjogIjEwNDg1NyIKICB9LAogICJjYWxsVmFsdWVXZWkiOiAiMTI1MDAwMDAwMDAwMDAwMDAwIiwKICAiY2FsbFZhbHVlRXRoIjogIjAuMTI1IiwKICAiY3JlYXRlUm9sbHVwR2FzRXN0aW1hdGUiOiBudWxsLAogICJjcmVhdGVSb2xsdXBHYXNFcnJvciI6ICJDYW5ub3QgcmVhZCBwcm9wZXJ0aWVzIG9mIHVuZGVmaW5lZCAocmVhZGluZyAnY2hhaW4nKSIsCiAgImNyZWF0ZVJvbGx1cERlcGxveW1lbnRDb3N0RXRoIjogbnVsbAp9
+{
+  "generatedAt": "2026-12-03T03:53:51.642Z",
+  "sdk": {
+    "name": "@arbitrum/chain-sdk",
+    "version": "0.28.0"
+  },
+  "parentChain": {
+    "name": "Arbitrum Sepolia",
+    "chainId": 421614,
+    "rpc": "https://sepolia-rollup.arbitrum.io/rpc",
+    "blockNumber": "334610881",
+    "gasPriceWei": "20000000",
+    "gasPriceGwei": 0.02
+  },
+  "deployer": {
+    "address": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+    "balanceWei": "131000000000000000",
+    "balanceEth": "0.131",
+    "roles": [
+      "owner",
+      "initialChainOwner",
+      "batchPoster",
+      "validator (testnet only — production separates these)"
+    ]
+  },
+  "proposedChainId": "782694",
+  "chainConfig": {
+    "chainId": 782694,
+    "homesteadBlock": 0,
+    "daoForkBlock": null,
+    "daoForkSupport": true,
+    "eip150Block": 0,
+    "eip150Hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "eip155Block": 0,
+    "eip158Block": 0,
+    "byzantiumBlock": 0,
+    "constantinopleBlock": 0,
+    "petersburgBlock": 0,
+    "istanbulBlock": 0,
+    "muirGlacierBlock": 0,
+    "berlinBlock": 0,
+    "londonBlock": 0,
+    "clique": {
+      "period": 0,
+      "epoch": 0
+    },
+    "arbitrum": {
+      "EnableArbOS": true,
+      "AllowDebugPrecompiles": false,
+      "DataAvailabilityCommittee": false,
+      "InitialArbOSVersion": 51,
+      "InitialChainOwner": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+      "GenesisBlockNum": 0,
+      "MaxCodeSize": 24576,
+      "MaxInitCodeSize": 49152
+    }
+  },
+  "createRollupParams": {
+    "config": {
+      "anyTrustFastConfirmer": "0x0000000000000000000000000000000000000000",
+      "bufferConfig": {
+        "threshold": "4294967296",
+        "max": "4294967296",
+        "replenishRateInBasis": "500"
+      },
+      "dataCostEstimate": "0",
+      "genesisAssertionState": {
+        "globalState": {
+          "bytes32Vals": [
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "u64Vals": [
+            "0",
+            "0"
+          ]
+        },
+        "machineStatus": 1,
+        "endHistoryRoot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "genesisInboxCount": "0",
+      "layerZeroBlockEdgeHeight": "67108864",
+      "layerZeroBigStepEdgeHeight": "524288",
+      "layerZeroSmallStepEdgeHeight": "8388608",
+      "numBigStepLevel": 1,
+      "wasmModuleRoot": "0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c",
+      "stakeToken": "0x980B62Da83eFf3D4576C647993b0c1D7faf17c73",
+      "baseStake": "10000000000000000",
+      "miniStakeValues": [
+        "0",
+        "1",
+        "1"
+      ],
+      "loserStakeEscrow": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+      "confirmPeriodBlocks": "150",
+      "challengeGracePeriodBlocks": "14400",
+      "minimumAssertionPeriod": "75",
+      "validatorAfkBlocks": "201600",
+      "sequencerInboxMaxTimeVariation": {
+        "delayBlocks": "28800",
+        "futureBlocks": "300",
+        "delaySeconds": "345600",
+        "futureSeconds": "3600"
+      },
+      "chainId": "782694",
+      "owner": "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5",
+      "chainConfig": "{\"chainId\":782694,\"homesteadBlock\":0,\"daoForkBlock\":null,\"daoForkSupport\":true,\"eip150Block\":0,\"eip150Hash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"eip155Block\":0,\"eip158Block\":0,\"byzantiumBlock\":0,\"constantinopleBlock\":0,\"petersburgBlock\":0,\"istanbulBlock\":0,\"muirGlacierBlock\":0,\"berlinBlock\":0,\"londonBlock\":0,\"clique\":{\"period\":0,\"epoch\":0},\"arbitrum\":{\"EnableArbOS\":true,\"AllowDebugPrecompiles\":false,\"DataAvailabilityCommittee\":false,\"InitialArbOSVersion\":51,\"InitialChainOwner\":\"0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5\",\"GenesisBlockNum\":0,\"MaxCodeSize\":24576,\"MaxInitCodeSize\":49152}}"
+    },
+    "batchPosters": [
+      "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5"
+    ],
+    "validators": [
+      "0xf2ccf8C2c715Ad0e147745F9Cc8a36e7dCf836C5"
+    ],
+    "nativeToken": "0x0000000000000000000000000000000000000000",
+    "deployFactoriesToL2": true,
+    "maxDataSize": "104857"
+  },
+  "callValueWei": "125000000000000000",
+  "callValueEth": "0.125",
+  "createRollupGasEstimate": null,
+  "createRollupGasError": "Cannot read properties of undefined (reading 'chain')",
+  "createRollupDeploymentCostEth": null
+}
